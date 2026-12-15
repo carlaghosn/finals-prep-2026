@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Biology Final Prep — Living Earth</title>
+<meta name="claude:search" content="An interactive biology study app for a high-school Living Earth (NGSS) first-semester final. It has study notes and self-grading multiple-choice quizzes with instant feedback and explanations across three units: Ecosystems/Ecology, Matter and Energy (photosynthesis and respiration), and Evolution and Natural Selection, plus a mixed practice final. A student reads the notes, takes quizzes, and sees a running score. Like a Quizlet or Khan Academy style review for a biology final exam.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{
+    --bg:#f4f7f6; --card:#ffffff; --ink:#1b2a2f; --muted:#5a6b72;
+    --green:#2e9e6b; --green-d:#1f7d52; --blue:#2f6fb0; --accent:#eaf5ef;
+    --wrong:#d9534f; --wrong-bg:#fdecea; --right-bg:#e8f6ef; --line:#e2e8e6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:linear-gradient(135deg,var(--green),var(--green-d));color:#fff;padding:22px 18px 18px}
+  header h1{margin:0 0 4px;font-size:1.5rem}
+  header p{margin:0;opacity:.92;font-size:.95rem}
+  .wrap{max-width:820px;margin:0 auto;padding:0 14px 60px}
+  nav{display:flex;flex-wrap:wrap;gap:8px;position:sticky;top:0;background:var(--bg);
+      padding:12px 0;z-index:5;border-bottom:1px solid var(--line)}
+  nav button{flex:1 1 auto;min-width:120px;border:1px solid var(--line);background:var(--card);
+      color:var(--ink);padding:10px 12px;border-radius:10px;font-size:.9rem;font-weight:600;cursor:pointer}
+  nav button.active{background:var(--green);color:#fff;border-color:var(--green)}
+  .panel{display:none;animation:fade .2s ease}
+  .panel.show{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+  .notes{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+  .notes h2{margin:.1em 0 .4em;font-size:1.15rem;color:var(--green-d)}
+  .notes h3{margin:1em 0 .3em;font-size:1rem;color:var(--blue)}
+  .notes ul{margin:.3em 0 .6em;padding-left:1.2em}
+  .notes li{margin:.25em 0}
+  details summary{cursor:pointer;font-weight:700;color:var(--green-d);padding:6px 0}
+  .q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+  .q .num{font-size:.8rem;color:var(--muted);font-weight:700;letter-spacing:.03em}
+  .q .stem{font-weight:600;margin:4px 0 12px}
+  .opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;
+       padding:11px 14px;border-radius:10px;margin:7px 0;cursor:pointer;font-size:.95rem;transition:.12s}
+  .opt:hover{border-color:var(--green)}
+  .opt.correct{background:var(--right-bg);border-color:var(--green);font-weight:600}
+  .opt.wrong{background:var(--wrong-bg);border-color:var(--wrong)}
+  .opt:disabled{cursor:default}
+  .explain{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--accent);
+           font-size:.9rem;display:none}
+  .explain.show{display:block}
+  .explain b{color:var(--green-d)}
+  .scorebar{position:sticky;bottom:0;background:#fff;border:1px solid var(--line);border-radius:12px;
+       padding:10px 14px;margin-top:16px;display:flex;justify-content:space-between;align-items:center;
+       box-shadow:0 2px 12px rgba(0,0,0,.06)}
+  .scorebar b{color:var(--green-d)}
+  .reset{border:none;background:var(--blue);color:#fff;padding:7px 12px;border-radius:8px;cursor:pointer;font-size:.85rem}
+  .tip{font-size:.85rem;color:var(--muted);margin:6px 2px}
+  .done{background:var(--green);color:#fff;text-align:center;padding:14px;border-radius:12px;margin:14px 0;font-weight:700;display:none}
+  .done.show{display:block}
+</style>
+</head>
+<body>
+<header>
+  <h1>🧬 Biology Final Prep — Living Earth</h1>
+  <p>Living Earth — read the notes, then take each quiz. Instant answers &amp; explanations.</p>
+  <a style="display:inline-block;margin-top:10px;color:#fff;text-decoration:none;font-size:.85rem;opacity:.9" href="../index.html">← Back to all subjects</a>
+</header>
+<div class="wrap">
+  <nav id="nav"></nav>
+
+  <!-- UNIT 1 -->
+  <section class="panel" data-panel="u1">
+    <div class="notes">
+      <h2>Unit 1 — Ecosystems &amp; Ecology</h2>
+      <details open><summary>📖 Study notes (tap to toggle)</summary>
+        <h3>Who's who in an ecosystem</h3>
+        <ul>
+          <li><b>Producers (autotrophs)</b> — make their own food by photosynthesis (plants, algae). Base of every food chain.</li>
+          <li><b>Consumers (heterotrophs)</b> — eat others. Herbivore (plants), carnivore (animals), omnivore (both).</li>
+          <li><b>Decomposers</b> — break down dead material and recycle nutrients (bacteria, fungi).</li>
+          <li><b>Biotic</b> = living factors; <b>Abiotic</b> = non-living (sunlight, water, temperature, soil).</li>
+        </ul>
+        <h3>Energy flow</h3>
+        <ul>
+          <li>Energy flows <b>one direction</b>: sun → producers → consumers. Matter cycles; energy does not.</li>
+          <li><b>10% rule:</b> only ~10% of energy passes to the next trophic level; the rest is lost as heat. That's why food chains are short and there are few top predators.</li>
+          <li><b>Energy pyramid:</b> most energy at the bottom (producers), least at the top.</li>
+        </ul>
+        <h3>Interactions &amp; populations</h3>
+        <ul>
+          <li><b>Symbiosis:</b> mutualism (both win +/+), commensalism (one wins, other unaffected +/0), parasitism (one wins, host harmed +/−).</li>
+          <li><b>Carrying capacity:</b> the max population an environment can support long-term.</li>
+          <li><b>Limiting factors:</b> food, water, space, predators, disease — they cap population growth.</li>
+          <li><b>Keystone species:</b> has a huge effect on its ecosystem relative to its numbers.</li>
+          <li><b>Biodiversity</b> makes ecosystems more <b>stable</b> and resilient to change.</li>
+        </ul>
+      </details>
+    </div>
+    <div class="quiz" data-quiz="u1"></div>
+  </section>
+
+  <!-- UNIT 2 -->
+  <section class="panel" data-panel="u2">
+    <div class="notes">
+      <h2>Unit 2 — Matter &amp; Energy (Photosynthesis &amp; Respiration)</h2>
+      <details open><summary>📖 Study notes (tap to toggle)</summary>
+        <h3>Photosynthesis</h3>
+        <ul>
+          <li>Happens in the <b>chloroplast</b> of producers.</li>
+          <li><b>Inputs:</b> carbon dioxide (CO₂) + water (H₂O) + light energy.</li>
+          <li><b>Outputs:</b> glucose (C₆H₁₂O₆ — sugar/food) + oxygen (O₂).</li>
+          <li>Turns light energy into stored chemical energy (sugar).</li>
+        </ul>
+        <h3>Cellular Respiration</h3>
+        <ul>
+          <li>Happens in the <b>mitochondria</b> of nearly all cells.</li>
+          <li><b>Inputs:</b> glucose + oxygen.</li>
+          <li><b>Outputs:</b> CO₂ + water + <b>ATP (usable energy)</b>.</li>
+          <li>Releases the energy stored in sugar so the cell can use it.</li>
+        </ul>
+        <h3>They're opposites (and linked)</h3>
+        <ul>
+          <li>The products of one are the reactants of the other — they form a cycle.</li>
+          <li><b>Conservation of matter:</b> atoms are rearranged, never created or destroyed.</li>
+          <li><b>Carbon cycle:</b> carbon moves among air (CO₂), living things, oceans, and fossil fuels. Burning fuel and respiration release CO₂; photosynthesis removes it.</li>
+          <li>A tree's mass comes mostly from <b>carbon in the air (CO₂)</b>, not from the soil.</li>
+        </ul>
+      </details>
+    </div>
+    <div class="quiz" data-quiz="u2"></div>
+  </section>
+
+  <!-- UNIT 3 -->
+  <section class="panel" data-panel="u3">
+    <div class="notes">
+      <h2>Unit 3 — Evolution &amp; Natural Selection</h2>
+      <details open><summary>📖 Study notes (tap to toggle)</summary>
+        <h3>Natural selection (Darwin)</h3>
+        <ul>
+          <li><b>Variation:</b> individuals in a population differ.</li>
+          <li><b>Overproduction:</b> more offspring are born than can survive.</li>
+          <li><b>Selection:</b> individuals with helpful traits survive and reproduce more ("survival of the fittest").</li>
+          <li><b>Heritability:</b> those helpful traits are passed to offspring, so the population changes over generations.</li>
+          <li><b>Adaptation:</b> a trait that improves survival/reproduction in an environment.</li>
+          <li><b>Fitness</b> = reproductive success (how many surviving offspring), not strength.</li>
+        </ul>
+        <h3>Evidence for evolution</h3>
+        <ul>
+          <li><b>Fossils</b> — show change over time.</li>
+          <li><b>Homologous structures</b> — same basic bone structure, different use (whale flipper, bat wing, human arm) = common ancestor.</li>
+          <li><b>Vestigial structures</b> — leftover parts with reduced function (appendix).</li>
+          <li><b>DNA &amp; molecular</b> — more similar DNA = more closely related.</li>
+          <li><b>Embryology</b> — similar early development.</li>
+        </ul>
+        <h3>Key ideas</h3>
+        <ul>
+          <li><b>Artificial selection:</b> humans breed for traits (dogs, crops) — proof selection works.</li>
+          <li><b>Antibiotic/pesticide resistance</b> = natural selection happening fast and today.</li>
+          <li>Populations evolve, <b>not individuals</b>. Mutations create the variation selection acts on.</li>
+        </ul>
+      </details>
+    </div>
+    <div class="quiz" data-quiz="u3"></div>
+  </section>
+
+  <!-- FINAL -->
+  <section class="panel" data-panel="final">
+    <div class="notes">
+      <h2>🎯 Mixed Practice Final</h2>
+      <p class="tip">15 questions from all three units. Try it closed-notes to see where you stand.</p>
+    </div>
+    <div class="quiz" data-quiz="final"></div>
+  </section>
+
+  <div class="tip">Covers the standard Living Earth first-semester units. If Sophie's class skipped or added a topic, tell your mom and we'll adjust the app.</div>
+</div>
+
+<script>
+const BANK = {
+  u1:[
+    {q:"Which organisms make their own food through photosynthesis?",o:["Consumers","Producers","Decomposers","Parasites"],a:1,e:"Producers (autotrophs) like plants and algae make their own food and form the base of every food chain."},
+    {q:"About how much energy passes from one trophic level to the next?",o:["100%","50%","10%","1%"],a:2,e:"The 10% rule: ~90% of energy is lost as heat at each step, so only ~10% moves up."},
+    {q:"Which is an ABIOTIC factor?",o:["A rabbit","Bacteria","Sunlight","A fungus"],a:2,e:"Abiotic = non-living. Sunlight, water, temperature, and soil are abiotic."},
+    {q:"In mutualism, the relationship is best described as:",o:["Both species benefit","One benefits, one is harmed","One benefits, one is unaffected","Both are harmed"],a:0,e:"Mutualism = +/+, both species benefit (e.g., bees and flowers)."},
+    {q:"The largest amount of energy in an energy pyramid is found at the level of:",o:["Top predators","Producers","Secondary consumers","Decomposers"],a:1,e:"Producers hold the most energy; it decreases going up the pyramid."},
+    {q:"The maximum population size an environment can support over time is called:",o:["Biodiversity","Carrying capacity","A limiting factor","A trophic level"],a:1,e:"Carrying capacity is set by limiting factors like food, water, and space."},
+    {q:"Which role recycles nutrients by breaking down dead organisms?",o:["Producers","Herbivores","Decomposers","Keystone species"],a:2,e:"Decomposers (bacteria, fungi) break down dead matter and return nutrients to the ecosystem."},
+    {q:"A relationship where a tick feeds on a dog (helping the tick, harming the dog) is:",o:["Mutualism","Commensalism","Parasitism","Competition"],a:2,e:"Parasitism = +/−: the parasite benefits while the host is harmed."},
+    {q:"Higher biodiversity generally makes an ecosystem:",o:["Less stable","More stable and resilient","Unable to change","Smaller"],a:1,e:"More biodiversity = more stability and resilience when conditions change."},
+    {q:"Energy in an ecosystem ultimately comes from:",o:["The soil","The sun","Decomposers","Water"],a:1,e:"The sun's energy is captured by producers through photosynthesis and flows up from there."}
+  ],
+  u2:[
+    {q:"Where does photosynthesis take place?",o:["Mitochondria","Nucleus","Chloroplast","Ribosome"],a:2,e:"Photosynthesis occurs in the chloroplast of producer cells."},
+    {q:"What are the INPUTS (reactants) of photosynthesis?",o:["Glucose + oxygen","CO₂ + water + light","ATP + water","Oxygen + nitrogen"],a:1,e:"Photosynthesis uses CO₂, water, and light energy."},
+    {q:"What are the OUTPUTS (products) of photosynthesis?",o:["Glucose + oxygen","CO₂ + water","ATP + heat","Nitrogen + sugar"],a:0,e:"It produces glucose (sugar/food) and oxygen."},
+    {q:"Where does cellular respiration mainly occur?",o:["Chloroplast","Mitochondria","Cell wall","Vacuole"],a:1,e:"Cellular respiration happens in the mitochondria — the 'powerhouse' of the cell."},
+    {q:"Cellular respiration produces usable energy in the form of:",o:["Glucose","Oxygen","ATP","Light"],a:2,e:"Respiration releases energy from glucose and stores it as ATP."},
+    {q:"Photosynthesis and cellular respiration are related because:",o:["They are unrelated","The products of one are the reactants of the other","They both make oxygen","They both happen only in plants"],a:1,e:"They form a cycle: photosynthesis makes glucose+O₂; respiration uses glucose+O₂ and returns CO₂+water."},
+    {q:"Most of the mass of a large tree comes from:",o:["Minerals in the soil","Water only","Carbon from CO₂ in the air","Fertilizer"],a:2,e:"Trees build their mass mostly from carbon captured from atmospheric CO₂."},
+    {q:"The idea that atoms are rearranged but never created or destroyed is the law of:",o:["Conservation of matter","Natural selection","Gravity","Thermodynamics of life"],a:0,e:"Conservation of matter: atoms are conserved and simply rearranged in chemical reactions."},
+    {q:"Which process REMOVES carbon dioxide from the atmosphere?",o:["Cellular respiration","Burning fossil fuels","Photosynthesis","Decomposition"],a:2,e:"Photosynthesis pulls CO₂ out of the air; respiration and burning fuels add it back."},
+    {q:"Cellular respiration takes place in:",o:["Only animals","Only plants","Almost all living cells","Only decomposers"],a:2,e:"Nearly all living cells — plants included — do cellular respiration to get energy."}
+  ],
+  u3:[
+    {q:"Natural selection acts on individuals that have:",o:["Identical traits","Helpful inherited variations","No offspring","The most strength only"],a:1,e:"Individuals with helpful heritable traits survive and reproduce more, so those traits spread."},
+    {q:"In biology, 'fitness' means:",o:["Physical strength","Running speed","Reproductive success","Body size"],a:2,e:"Fitness = how many surviving, reproducing offspring an individual has."},
+    {q:"Whale flippers, bat wings, and human arms share the same bone structure. These are:",o:["Vestigial structures","Homologous structures","Fossils","Mutations"],a:1,e:"Homologous structures point to a common ancestor."},
+    {q:"Which is evidence for evolution?",o:["Fossils","Homologous structures","Similar DNA","All of these"],a:3,e:"Fossils, homologous structures, DNA similarities, and embryology all support evolution."},
+    {q:"Bacteria becoming resistant to antibiotics is an example of:",o:["Artificial selection","Natural selection happening today","A vestigial structure","Conservation of matter"],a:1,e:"Resistant bacteria survive and reproduce — natural selection in real time."},
+    {q:"Breeding dogs or crops for specific traits is called:",o:["Natural selection","Artificial selection","Mutation","Adaptation"],a:1,e:"Artificial selection is humans choosing which traits reproduce — evidence that selection works."},
+    {q:"Which actually evolves over time?",o:["A single individual","A population","One cell","A fossil"],a:1,e:"Individuals don't evolve — populations change across generations."},
+    {q:"The original source of new genetic variation is:",o:["Mutations","Decomposers","Sunlight","Homologous structures"],a:0,e:"Mutations create new variation; natural selection then acts on it."},
+    {q:"A trait that helps an organism survive and reproduce in its environment is a(n):",o:["Adaptation","Limiting factor","Vestigial structure","Niche"],a:0,e:"An adaptation improves survival/reproduction in a given environment."},
+    {q:"Two species with very similar DNA are most likely:",o:["Unrelated","Closely related","The same age","Both extinct"],a:1,e:"The more similar the DNA, the more closely related two species are."}
+  ],
+  final:[
+    {q:"Only ~10% of energy moves up each level because:",o:["Animals are lazy","Most energy is lost as heat","Producers eat it","Matter disappears"],a:1,e:"The 10% rule — energy is lost as heat at each transfer."},
+    {q:"Oxygen is a PRODUCT of:",o:["Cellular respiration","Photosynthesis","Decomposition","Digestion"],a:1,e:"Photosynthesis produces glucose and oxygen."},
+    {q:"ATP is produced during:",o:["Photosynthesis","Cellular respiration","Natural selection","The carbon cycle"],a:1,e:"Respiration releases energy from glucose as ATP."},
+    {q:"Homologous structures are evidence of:",o:["Carrying capacity","A common ancestor","Mutualism","Abiotic factors"],a:1,e:"Shared bone structure = common ancestry."},
+    {q:"Which is biotic?",o:["Temperature","Rainfall","A mushroom","Sunlight"],a:2,e:"A mushroom is living → biotic."},
+    {q:"Carrying capacity is limited by factors such as:",o:["Food and space","Eye color","Fossils","Chloroplasts"],a:0,e:"Limiting factors: food, water, space, predators, disease."},
+    {q:"Photosynthesis happens in the ___ and respiration in the ___.",o:["mitochondria / chloroplast","chloroplast / mitochondria","nucleus / ribosome","vacuole / cell wall"],a:1,e:"Chloroplast = photosynthesis; mitochondria = respiration."},
+    {q:"'Survival of the fittest' means the fittest are those that:",o:["Are strongest","Live longest","Produce the most surviving offspring","Eat the most"],a:2,e:"Fitness = reproductive success."},
+    {q:"A +/+ relationship between two species is:",o:["Parasitism","Commensalism","Mutualism","Predation"],a:2,e:"Mutualism benefits both species."},
+    {q:"Most of a tree's mass comes from:",o:["Soil minerals","CO₂ in the air","Water","Sunlight"],a:1,e:"Carbon captured from atmospheric CO₂ builds the tree."},
+    {q:"Which process ADDS CO₂ to the atmosphere?",o:["Photosynthesis","Burning fossil fuels","Producers growing","Oxygen release"],a:1,e:"Respiration, decomposition, and burning fuels release CO₂; photosynthesis removes it."},
+    {q:"Populations with more biodiversity tend to be:",o:["Less stable","More stable","Unchanging","Smaller"],a:1,e:"Biodiversity increases stability and resilience."},
+    {q:"The raw material for evolution (new variation) comes from:",o:["Mutations","Decomposers","Trophic levels","The sun"],a:0,e:"Mutations introduce the variation natural selection acts on."},
+    {q:"Energy flows ___ and matter ___ in an ecosystem.",o:["in a cycle / one way","one way / in a cycle","both in cycles","both one way"],a:1,e:"Energy flows one direction (sun→up); matter cycles and is reused."},
+    {q:"Decomposers are important because they:",o:["Produce sunlight","Recycle nutrients","Stop photosynthesis","Create energy"],a:1,e:"Decomposers return nutrients from dead matter back to the ecosystem."}
+  ]
+};
+
+const TABS=[["u1","Unit 1: Ecology"],["u2","Unit 2: Energy"],["u3","Unit 3: Evolution"],["final","🎯 Practice Final"]];
+const nav=document.getElementById('nav');
+const state=load();
+
+function load(){try{return JSON.parse(localStorage.getItem('bioprep')||'{}')}catch(e){return {}}}
+function save(){try{localStorage.setItem('bioprep',JSON.stringify(state))}catch(e){}}
+
+TABS.forEach(([id,label],i)=>{
+  const b=document.createElement('button');
+  b.textContent=label; b.dataset.tab=id;
+  b.onclick=()=>show(id);
+  nav.appendChild(b);
+});
+
+function show(id){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('show',p.dataset.panel===id));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));
+  window.scrollTo({top:0,behavior:'smooth'});
+  location.hash=id;
+}
+
+function buildQuiz(container,key){
+  const bank=BANK[key];
+  container.innerHTML='';
+  state[key]=state[key]||{};
+  bank.forEach((item,idx)=>{
+    const card=document.createElement('div'); card.className='q';
+    const num=document.createElement('div'); num.className='num'; num.textContent='Question '+(idx+1)+' of '+bank.length;
+    const stem=document.createElement('div'); stem.className='stem'; stem.textContent=item.q;
+    card.appendChild(num); card.appendChild(stem);
+    const exp=document.createElement('div'); exp.className='explain';
+    item.o.forEach((opt,oi)=>{
+      const btn=document.createElement('button'); btn.className='opt'; btn.textContent=opt;
+      btn.onclick=()=>{
+        if(btn.disabled) return;
+        const already = state[key][idx]!==undefined;
+        Array.from(card.querySelectorAll('.opt')).forEach((b,bi)=>{
+          b.disabled=true;
+          if(bi===item.a) b.classList.add('correct');
+          if(bi===oi && oi!==item.a) b.classList.add('wrong');
+        });
+        exp.innerHTML='<b>'+(oi===item.a?'Correct! ':'Not quite. ')+'</b>'+item.e;
+        exp.classList.add('show');
+        if(!already){ state[key][idx]= (oi===item.a); save(); tally(key,container); }
+      };
+      card.appendChild(btn);
+    });
+    card.appendChild(exp);
+    container.appendChild(card);
+  });
+  const bar=document.createElement('div'); bar.className='scorebar';
+  bar.innerHTML='<span>Score: <b class="sc">0</b> / '+bank.length+'</span>';
+  const rs=document.createElement('button'); rs.className='reset'; rs.textContent='Reset this quiz';
+  rs.onclick=()=>{ state[key]={}; save(); buildQuiz(container,key); };
+  bar.appendChild(rs);
+  container.appendChild(bar);
+  const done=document.createElement('div'); done.className='done';
+  container.appendChild(done);
+  tally(key,container);
+}
+
+function tally(key,container){
+  const ans=state[key]||{}; let correct=0,answered=0;
+  Object.values(ans).forEach(v=>{answered++; if(v)correct++;});
+  const sc=container.querySelector('.sc'); if(sc) sc.textContent=correct;
+  const total=BANK[key].length;
+  const done=container.querySelector('.done');
+  if(answered===total){
+    done.classList.add('show');
+    const pct=Math.round(correct/total*100);
+    done.textContent='✅ Finished! You got '+correct+'/'+total+' ('+pct+'%). '+(pct>=80?'Great work!':'Review the ones you missed and try again.');
+  } else if(done){ done.classList.remove('show'); }
+}
+
+document.querySelectorAll('.quiz').forEach(c=>buildQuiz(c,c.dataset.quiz));
+
+// initial tab from hash
+const start=(location.hash||'').replace('#','');
+show(TABS.some(t=>t[0]===start)?start:'u1');
+window.addEventListener('hashchange',()=>{const h=location.hash.replace('#','');if(TABS.some(t=>t[0]===h))show(h);});
+</script>
+</body>
+</html>

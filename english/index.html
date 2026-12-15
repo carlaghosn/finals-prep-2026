@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Of Mice and Men — Final Prep</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{
+    --bg:#f6f3ef; --card:#ffffff; --ink:#2a2320; --muted:#6c615a;
+    --main:#8a3b2e; --main-d:#6e2c22; --blue:#2f6fb0; --accent:#f3e9e4;
+    --wrong:#d9534f; --wrong-bg:#fdecea; --right-bg:#eaf6ef; --line:#e7ded8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Georgia,serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  header{background:linear-gradient(135deg,var(--main),var(--main-d));color:#fff;padding:22px 18px 18px}
+  header h1{margin:0 0 4px;font-size:1.5rem}
+  header p{margin:0;opacity:.92;font-size:.95rem}
+  .wrap{max-width:820px;margin:0 auto;padding:0 14px 60px}
+  .home{display:inline-block;margin:10px 0 0;color:#fff;text-decoration:none;font-size:.85rem;opacity:.9}
+  nav{display:flex;flex-wrap:wrap;gap:8px;position:sticky;top:0;background:var(--bg);padding:12px 0;z-index:5;border-bottom:1px solid var(--line)}
+  nav button{flex:1 1 auto;min-width:120px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 12px;border-radius:10px;font-size:.9rem;font-weight:600;cursor:pointer}
+  nav button.active{background:var(--main);color:#fff;border-color:var(--main)}
+  .panel{display:none}.panel.show{display:block}
+  .notes{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+  .notes h2{margin:.1em 0 .4em;font-size:1.15rem;color:var(--main-d)}
+  .notes h3{margin:1em 0 .3em;font-size:1rem;color:var(--blue)}
+  .notes ul{margin:.3em 0 .6em;padding-left:1.2em}.notes li{margin:.25em 0}
+  details summary{cursor:pointer;font-weight:700;color:var(--main-d);padding:6px 0}
+  .q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+  .q .num{font-size:.8rem;color:var(--muted);font-weight:700;letter-spacing:.03em}
+  .q .stem{font-weight:600;margin:4px 0 12px}
+  .opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;padding:11px 14px;border-radius:10px;margin:7px 0;cursor:pointer;font-size:.95rem;transition:.12s}
+  .opt:hover{border-color:var(--main)}
+  .opt.correct{background:var(--right-bg);border-color:#2e9e6b;font-weight:600}
+  .opt.wrong{background:var(--wrong-bg);border-color:var(--wrong)}
+  .opt:disabled{cursor:default}
+  .explain{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--accent);font-size:.9rem;display:none}
+  .explain.show{display:block}.explain b{color:var(--main-d)}
+  .scorebar{position:sticky;bottom:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:16px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+  .scorebar b{color:var(--main-d)}
+  .reset{border:none;background:var(--blue);color:#fff;padding:7px 12px;border-radius:8px;cursor:pointer;font-size:.85rem}
+  .tip{font-size:.85rem;color:var(--muted);margin:6px 2px}
+  .done{background:#2e9e6b;color:#fff;text-align:center;padding:14px;border-radius:12px;margin:14px 0;font-weight:700;display:none}
+  .done.show{display:block}
+  blockquote{margin:.4em 0;padding:.4em .8em;border-left:3px solid var(--main);background:var(--accent);font-style:italic;border-radius:0 8px 8px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>📖 Of Mice and Men — Final Prep</h1>
+  <p>John Steinbeck · English 9 Honors · Read the notes, then take each quiz.</p>
+  <a class="home" href="../index.html">← Back to all subjects</a>
+</header>
+<div class="wrap">
+  <nav id="nav"></nav>
+
+  <section class="panel" data-panel="notes">
+    <div class="notes">
+      <h2>Characters</h2>
+      <details open><summary>📖 Tap to toggle</summary>
+      <ul>
+        <li><b>George Milton</b> — small, smart. Looks after Lennie; dreams of owning land. Makes the hard choice at the end.</li>
+        <li><b>Lennie Small</b> — huge, very strong, mind of a child. Loves soft things and accidentally kills them (mice, puppy). Innocent, not cruel.</li>
+        <li><b>Candy</b> — old one-handed "swamper"; fears being useless. His dog is shot; he wants into the farm dream.</li>
+        <li><b>Slim</b> — skilled, respected "prince of the ranch." Calm and wise; understands George at the end.</li>
+        <li><b>Curley</b> — boss's son; small, aggressive, picks fights to prove himself.</li>
+        <li><b>Curley's wife</b> — never named; lonely in a loveless marriage; both a victim and a source of trouble.</li>
+        <li><b>Crooks</b> — Black stable hand forced to live alone because of racism; bitter, lonely, loves books.</li>
+        <li><b>Carlson</b> — unfeeling ranch hand; shoots Candy's dog.</li>
+      </ul>
+      </details>
+    </div>
+    <div class="notes">
+      <h2>Plot in a nutshell</h2>
+      <details><summary>📖 Tap to toggle</summary>
+      <ul>
+        <li>George &amp; Lennie flee <b>Weed</b> (Lennie grabbed a girl's dress) and reach a ranch near Soledad, CA, in the <b>Great Depression</b>.</li>
+        <li>They share a dream: a small farm to "live off the fatta the lan'."</li>
+        <li><b>Carlson shoots Candy's old dog</b>; Candy joins the farm dream with his savings.</li>
+        <li>Lennie crushes Curley's hand; later accidentally <b>kills his puppy</b>, then <b>breaks Curley's wife's neck</b> in a panic.</li>
+        <li>A mob hunts Lennie. George finds him first, tells the dream one last time, and <b>shoots Lennie out of mercy</b> before the mob can.</li>
+      </ul>
+      </details>
+    </div>
+    <div class="notes">
+      <h2>Themes &amp; Symbols</h2>
+      <details><summary>📖 Tap to toggle</summary>
+      <h3>Themes</h3>
+      <ul>
+        <li><b>Loneliness</b> — Crooks (race), Candy (age), Curley's wife (marriage), migrant workers (no home/family).</li>
+        <li><b>Friendship</b> — George &amp; Lennie "have each other," unlike the lonely ranch men.</li>
+        <li><b>The American Dream</b> — the farm = freedom &amp; belonging; Steinbeck shows it's almost impossible for the poor.</li>
+        <li><b>Strength vs. weakness / mercy</b> — the strong prey on the weak; George's final act mirrors Candy's dog.</li>
+      </ul>
+      <h3>Symbols</h3>
+      <ul>
+        <li><b>The farm/rabbits</b> = hope &amp; innocence.</li>
+        <li><b>Candy's dog</b> = foreshadows Lennie; the weak get discarded; mercy killing.</li>
+        <li><b>Lennie's hands</b> = strength that destroys what he loves.</li>
+      </ul>
+      <h3>Key quotes</h3>
+      <blockquote>"Guys like us... are the loneliest guys in the world." — <b>George</b></blockquote>
+      <blockquote>"I ought to of shot that dog myself." — <b>Candy</b> (foreshadows George &amp; Lennie)</blockquote>
+      <blockquote>"A guy needs somebody—to be near him." — <b>Crooks</b></blockquote>
+      </details>
+    </div>
+  </section>
+
+  <section class="panel" data-panel="plot"><div class="quiz" data-quiz="plot"></div></section>
+  <section class="panel" data-panel="quotes"><div class="quiz" data-quiz="quotes"></div></section>
+  <section class="panel" data-panel="final">
+    <div class="notes"><h2>🎯 Mixed Practice Final</h2><p class="tip">15 questions from the whole novel. Try it closed-notes.</p></div>
+    <div class="quiz" data-quiz="final"></div>
+  </section>
+</div>
+
+<script>
+const BANK={
+  plot:[
+    {q:"Where do George and Lennie sleep the night before the ranch?",o:["The bunkhouse","By the Salinas River/clearing","The barn","In town"],a:1,e:"They camp by the river; George tells Lennie to return here if there's trouble."},
+    {q:"What does Lennie keep in his pocket at the start?",o:["A knife","A photo","A dead mouse","Money"],a:2,e:"A dead mouse he likes to pet — he loves soft things but kills them."},
+    {q:"George and Lennie's shared dream is to:",o:["Travel the world","Own a small farm","Be foremen","Move to the city"],a:1,e:"A farm where they 'live off the fatta the lan'.'"},
+    {q:"Why did they have to leave Weed?",o:["Lennie stole food","Lennie grabbed a girl's dress and scared her","George fought","No work"],a:1,e:"Lennie was accused of attacking a girl after grabbing her dress."},
+    {q:"Who is Candy?",o:["The boss's son","An old one-handed swamper","A southern ranch hand","Curley's friend"],a:1,e:"An aging handyman who fears being seen as useless."},
+    {q:"What happens to Candy's dog?",o:["Runs away","Carlson shoots it","Lennie kills it","Given to Slim"],a:1,e:"Carlson shoots it, claiming mercy — this foreshadows the ending."},
+    {q:"Who is the respected 'prince of the ranch'?",o:["Curley","Carlson","Slim","Whit"],a:2,e:"Slim — skilled, calm, and respected by all."},
+    {q:"Why does Crooks live separately?",o:["He snores","He's Black and faces segregation","He's sick","He prefers it"],a:1,e:"Racism forces him to live alone in the harness room."},
+    {q:"What does Curley's wife mostly want?",o:["Money","Attention and someone to talk to","To get men fired","To learn ranch work"],a:1,e:"She's lonely in a loveless marriage and seeks company."},
+    {q:"How does Lennie kill Curley's wife?",o:["Pushes her","Breaks her neck while shaking her as she screams","Strangles her on purpose","She falls"],a:1,e:"He panics when she screams and accidentally breaks her neck."},
+    {q:"What does George do at the end?",o:["Runs with Lennie","Turns him in","Shoots Lennie gently before the mob","Hides him"],a:2,e:"A mercy killing to spare Lennie Curley's violence."},
+    {q:"What story does George tell Lennie at the end?",o:["About Weed","About the dream farm and rabbits","About Aunt Clara","About the bunkhouse"],a:1,e:"He calms Lennie with the dream right before shooting him."},
+    {q:"Why is Curley hostile to Lennie?",o:["Lennie insulted him","He's small and picks fights to prove himself","Lennie took his job","Lennie talked to his wife"],a:1,e:"Curley is insecure and targets big men."},
+    {q:"Lennie killing mice and a puppy shows he:",o:["Is cruel","Doesn't know his own strength","Is careless with money","Hates animals"],a:1,e:"He loves soft things too hard — tragic innocence."},
+    {q:"The novel is set during the:",o:["Civil War","Great Depression (1930s)","WWII","1950s"],a:1,e:"Depression-era migrant workers travel for ranch work."}
+  ],
+  quotes:[
+    {q:"“Guys like us... are the loneliest guys in the world.” — who says this?",o:["George","Crooks","Candy","Slim"],a:0,e:"George says it to Lennie in Ch.1 to explain why their friendship is special."},
+    {q:"“A guy needs somebody—to be near him... A guy goes nuts if he ain't got nobody.”",o:["George","Crooks","Curley","Carlson"],a:1,e:"Crooks, the loneliest character, in Ch.4."},
+    {q:"“I ought to of shot that dog myself.”",o:["Slim","Candy","George","Whit"],a:1,e:"Candy's regret foreshadows George choosing to shoot Lennie himself."},
+    {q:"“I seen hundreds of men... never a God damn one of 'em ever gets it.” (about land)",o:["George","Slim","Crooks","Curley"],a:2,e:"Crooks — cynical about the American Dream."},
+    {q:"“I never seen one guy take so much trouble for another guy.”",o:["Candy","Carlson","Slim","Curley"],a:2,e:"Slim, admiring George and Lennie's rare bond."},
+    {q:"The farm in the novel mainly symbolizes:",o:["Hard work","The American Dream — freedom and belonging","Loneliness","Danger"],a:1,e:"Freedom, dignity, and a place to belong."},
+    {q:"Candy's dog being shot foreshadows:",o:["Curley's fight","George shooting Lennie","Leaving the ranch","The puppy's death"],a:1,e:"An old/weak being 'put down' mirrors the ending — and George doing it himself."},
+    {q:"Curley's wife is lonely mainly because:",o:["She has no money","Her marriage is loveless and she has no one to talk to","She's new in town","She dislikes dancing"],a:1,e:"Isolation drives her to seek attention from the men."},
+    {q:"Which theme is MOST central to the novel?",o:["Revenge","Loneliness and the need for companionship","Wealth","War"],a:1,e:"Nearly every character is isolated in some way."},
+    {q:"A recurring image/idea that builds a theme (hands, rabbits) is a:",o:["Motif","Setting","Climax","Narrator"],a:0,e:"A motif — a repeated element that develops a theme."}
+  ],
+  final:[
+    {q:"Why do George and Lennie leave Weed?",o:["Stole food","Lennie grabbed a girl's dress","Lost a job","A fight"],a:1,e:"Lennie was accused of attacking the girl."},
+    {q:"Who shoots Candy's dog?",o:["George","Slim","Carlson","Curley"],a:2,e:"Carlson, claiming it's a mercy."},
+    {q:"“Guys like us... loneliest guys in the world” is said by:",o:["Crooks","George","Candy","Curley"],a:1,e:"George, to Lennie, in Chapter 1."},
+    {q:"Lennie dies when George:",o:["Leaves him","Turns him in","Shoots him out of mercy","Hides him"],a:2,e:"To spare him Curley's mob — echoing Candy's dog."},
+    {q:"The dream farm represents:",o:["Wealth","The American Dream: freedom & belonging","A real place they own","Curley's land"],a:1,e:"Hope that's ultimately out of reach."},
+    {q:"A hint about future events is called:",o:["Irony","Foreshadowing","Imagery","Allusion"],a:1,e:"Foreshadowing — e.g., the dead mouse, the puppy, Candy's dog."},
+    {q:"Crooks lives apart because of:",o:["Illness","Racism/segregation","Choice","Snoring"],a:1,e:"He's Black and excluded from the bunkhouse."},
+    {q:"Curley's wife dies because Lennie:",o:["Pushes her","Panics and breaks her neck","Strangles her on purpose","Scares her off a ladder"],a:1,e:"An accident as he tries to quiet her screaming."},
+    {q:"The main characters (protagonists) are:",o:["Curley & Slim","George & Lennie","Candy & Crooks","Carlson & Whit"],a:1,e:"The story centers on George and Lennie."},
+    {q:"“Le's do it now. Le's get that place now.” is said by:",o:["Lennie","Candy","George","Slim"],a:1,e:"Candy, when the dream suddenly feels possible."},
+    {q:"When something stands for a bigger idea (farm = hope) it's:",o:["Symbolism","Setting","Dialogue","Plot"],a:0,e:"Symbolism."},
+    {q:"George shoots Lennie mainly out of:",o:["Anger","Fear of Curley","Mercy and love","Jealousy"],a:2,e:"Mercy — a gentler death than the mob would give."},
+    {q:"Lennie keeps killing soft things because he:",o:["Is cruel","Doesn't know his own strength","Hates them","Is bored"],a:1,e:"Tragic innocence — he loves them too hard."},
+    {q:"Slim functions in the novel as the voice of:",o:["Cruelty","Wisdom and understanding","Comedy","Greed"],a:1,e:"He alone truly understands George's choice."},
+    {q:"The strongest essay answer uses:",o:["Only opinion","A claim + specific evidence (quote/scene) + explanation","A long summary","Only the ending"],a:1,e:"Claim → evidence → explanation → conclusion."}
+  ]
+};
+const TABS=[["notes","📖 Study Notes"],["plot","Plot & Characters"],["quotes","Quotes & Themes"],["final","🎯 Practice Final"]];
+const nav=document.getElementById('nav');
+const state=load();
+function load(){try{return JSON.parse(localStorage.getItem('omam_prep')||'{}')}catch(e){return {}}}
+function save(){try{localStorage.setItem('omam_prep',JSON.stringify(state))}catch(e){}}
+TABS.forEach(([id,label])=>{const b=document.createElement('button');b.textContent=label;b.dataset.tab=id;b.onclick=()=>show(id);nav.appendChild(b);});
+function show(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('show',p.dataset.panel===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'});location.hash=id;}
+function buildQuiz(container,key){
+  const bank=BANK[key];container.innerHTML='';state[key]=state[key]||{};
+  bank.forEach((item,idx)=>{
+    const card=document.createElement('div');card.className='q';
+    const num=document.createElement('div');num.className='num';num.textContent='Question '+(idx+1)+' of '+bank.length;
+    const stem=document.createElement('div');stem.className='stem';stem.textContent=item.q;
+    card.appendChild(num);card.appendChild(stem);
+    const exp=document.createElement('div');exp.className='explain';
+    item.o.forEach((opt,oi)=>{
+      const btn=document.createElement('button');btn.className='opt';btn.textContent=opt;
+      btn.onclick=()=>{
+        if(btn.disabled)return;const already=state[key][idx]!==undefined;
+        Array.from(card.querySelectorAll('.opt')).forEach((b,bi)=>{b.disabled=true;if(bi===item.a)b.classList.add('correct');if(bi===oi&&oi!==item.a)b.classList.add('wrong');});
+        exp.innerHTML='<b>'+(oi===item.a?'Correct! ':'Not quite. ')+'</b>'+item.e;exp.classList.add('show');
+        if(!already){state[key][idx]=(oi===item.a);save();tally(key,container);}
+      };
+      card.appendChild(btn);
+    });
+    card.appendChild(exp);container.appendChild(card);
+  });
+  const bar=document.createElement('div');bar.className='scorebar';bar.innerHTML='<span>Score: <b class="sc">0</b> / '+bank.length+'</span>';
+  const rs=document.createElement('button');rs.className='reset';rs.textContent='Reset this quiz';rs.onclick=()=>{state[key]={};save();buildQuiz(container,key);};
+  bar.appendChild(rs);container.appendChild(bar);
+  const done=document.createElement('div');done.className='done';container.appendChild(done);tally(key,container);
+}
+function tally(key,container){
+  const ans=state[key]||{};let correct=0,answered=0;Object.values(ans).forEach(v=>{answered++;if(v)correct++;});
+  const sc=container.querySelector('.sc');if(sc)sc.textContent=correct;
+  const total=BANK[key].length;const done=container.querySelector('.done');
+  if(answered===total){done.classList.add('show');const pct=Math.round(correct/total*100);done.textContent='✅ Finished! '+correct+'/'+total+' ('+pct+'%). '+(pct>=80?'Great work!':'Review the misses and retry.');}
+  else if(done){done.classList.remove('show');}
+}
+document.querySelectorAll('.quiz').forEach(c=>buildQuiz(c,c.dataset.quiz));
+const start=(location.hash||'').replace('#','');show(TABS.some(t=>t[0]===start)?start:'notes');
+window.addEventListener('hashchange',()=>{const h=location.hash.replace('#','');if(TABS.some(t=>t[0]===h))show(h);});
+</script>
+</body>
+</html>
