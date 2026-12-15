@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MIDI Composition — Final Review</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{--bg:#f3eef7;--card:#fff;--ink:#241b2e;--muted:#64596e;--main:#7b3fa0;--main-d:#5f2e7e;--blue:#2f6fb0;--accent:#efe6f6;--wrong:#d9534f;--wrong-bg:#fdecea;--right-bg:#eaf6ef;--line:#e7dced;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  header{background:linear-gradient(135deg,var(--main),var(--main-d));color:#fff;padding:22px 18px 18px}
+  header h1{margin:0 0 4px;font-size:1.45rem}header p{margin:0;opacity:.92;font-size:.95rem}
+  .home{display:inline-block;margin-top:10px;color:#fff;text-decoration:none;font-size:.85rem;opacity:.9}
+  .wrap{max-width:820px;margin:0 auto;padding:0 14px 60px}
+  .banner{background:#fff7e6;border:1px solid #f0dca8;color:#7a5b16;border-radius:12px;padding:10px 14px;margin:14px 0;font-size:.88rem}
+  nav{display:flex;flex-wrap:wrap;gap:8px;position:sticky;top:0;background:var(--bg);padding:12px 0;z-index:5;border-bottom:1px solid var(--line)}
+  nav button{flex:1 1 auto;min-width:120px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 12px;border-radius:10px;font-size:.9rem;font-weight:600;cursor:pointer}
+  nav button.active{background:var(--main);color:#fff;border-color:var(--main)}
+  .panel{display:none}.panel.show{display:block}
+  .notes{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+  .notes h2{margin:.1em 0 .4em;font-size:1.15rem;color:var(--main-d)}
+  .notes h3{margin:1em 0 .3em;font-size:1rem;color:var(--blue)}
+  .notes ul{margin:.3em 0 .6em;padding-left:1.2em}.notes li{margin:.3em 0}
+  details summary{cursor:pointer;font-weight:700;color:var(--main-d);padding:6px 0}
+  .q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+  .q .num{font-size:.8rem;color:var(--muted);font-weight:700}
+  .q .stem{font-weight:600;margin:4px 0 12px;font-size:1.02rem}
+  .opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;padding:11px 14px;border-radius:10px;margin:7px 0;cursor:pointer;font-size:.95rem;transition:.12s}
+  .opt:hover{border-color:var(--main)}
+  .opt.correct{background:var(--right-bg);border-color:#2e9e6b;font-weight:600}
+  .opt.wrong{background:var(--wrong-bg);border-color:var(--wrong)}
+  .opt:disabled{cursor:default}
+  .explain{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--accent);font-size:.9rem;display:none}
+  .explain.show{display:block}.explain b{color:var(--main-d)}
+  .scorebar{position:sticky;bottom:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:16px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+  .scorebar b{color:var(--main-d)}
+  .reset{border:none;background:var(--blue);color:#fff;padding:7px 12px;border-radius:8px;cursor:pointer;font-size:.85rem}
+  .tip{font-size:.85rem;color:var(--muted);margin:6px 2px}
+  .done{background:#2e9e6b;color:#fff;text-align:center;padding:14px;border-radius:12px;margin:14px 0;font-weight:700;display:none}
+  .done.show{display:block}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎹 MIDI Composition — Final Review</h1>
+  <p>MIDI, DAW &amp; music-theory basics. Read the notes, then quiz yourself.</p>
+  <a class="home" href="../index.html">← Back to all subjects</a>
+</header>
+<div class="wrap">
+  <div class="banner">ℹ️ Heads-up: MIDI Composition finals are usually a <b>composition project</b>, not a written test. This covers the key concepts in case there's a written part — focus most of her time on her project.</div>
+  <nav id="nav"></nav>
+
+  <section class="panel" data-panel="notes">
+    <div class="notes">
+      <h2>MIDI &amp; DAW basics</h2>
+      <details open><summary>📖 Tap to toggle</summary>
+      <ul>
+        <li><b>MIDI</b> = <b>Musical Instrument Digital Interface</b>. It sends <b>performance data</b> (which note, how hard, how long, timing) — <b>not actual audio/sound</b>.</li>
+        <li>Because MIDI is just data, you can change the instrument, pitch, or tempo after recording without re-playing it.</li>
+        <li><b>DAW</b> = <b>Digital Audio Workstation</b> — the software you compose in (GarageBand, Logic, Soundtrap, etc.).</li>
+        <li><b>Piano roll</b> = the grid editor where MIDI notes appear as bars; higher = higher pitch, longer bar = longer note.</li>
+        <li><b>Velocity</b> = how hard/loud a note is played.</li>
+        <li><b>Quantize</b> = snap notes to the timing grid so they line up on the beat.</li>
+        <li><b>Tempo</b> = speed of the music, measured in <b>BPM (beats per minute)</b>.</li>
+        <li><b>Track</b> = one instrument's part; a song layers multiple tracks.</li>
+      </ul>
+      </details>
+    </div>
+    <div class="notes">
+      <h2>Music theory basics</h2>
+      <details><summary>📖 Tap to toggle</summary>
+      <ul>
+        <li><b>Musical alphabet:</b> A B C D E F G, then it repeats.</li>
+        <li><b>Octave:</b> the same note 8 steps higher/lower (double/half the frequency).</li>
+        <li><b>Time signature:</b> top number = beats per measure. In <b>4/4</b>, there are 4 beats per measure.</li>
+        <li><b>Note values (in 4/4):</b> whole = 4 beats, half = 2, quarter = 1, eighth = ½.</li>
+        <li><b>Sharp (♯)</b> raises a note a half step; <b>flat (♭)</b> lowers it a half step.</li>
+        <li><b>Major triad (chord):</b> root + third + fifth (e.g., C major = C–E–G).</li>
+        <li><b>Melody</b> = the tune (one note at a time); <b>harmony/chords</b> = notes stacked together.</li>
+      </ul>
+      </details>
+    </div>
+  </section>
+
+  <section class="panel" data-panel="midi"><div class="quiz" data-quiz="midi"></div></section>
+  <section class="panel" data-panel="theory"><div class="quiz" data-quiz="theory"></div></section>
+</div>
+
+<script>
+const BANK={
+  midi:[
+    {q:"MIDI stands for:",o:["Musical Instrument Digital Interface","Music Interface Data Input","Multiple Instrument Direct Input","Modern Instrument Digital Interface"],a:0,e:"Musical Instrument Digital Interface."},
+    {q:"MIDI data contains:",o:["Performance info like pitch, velocity & timing","Recorded audio sound waves","Only drum sounds","Song lyrics"],a:0,e:"MIDI is instructions (which note, how hard, how long) — not the actual audio."},
+    {q:"A DAW is:",o:["Software to record, edit & produce music","A type of microphone","A MIDI cable","A music note"],a:0,e:"Digital Audio Workstation — e.g., GarageBand, Logic, Soundtrap."},
+    {q:"The grid where MIDI notes appear as bars is called the:",o:["Piano roll","Mixer","Timeline ruler","Metronome"],a:0,e:"The piano roll editor."},
+    {q:"'Velocity' in MIDI controls:",o:["How loud/hard a note is","The tempo","The pitch","The instrument"],a:0,e:"Velocity = how hard the key was struck → loudness."},
+    {q:"'Quantize' does what?",o:["Snaps notes to the timing grid","Deletes a track","Raises the pitch","Adds reverb"],a:0,e:"Quantizing aligns notes to the beat."},
+    {q:"Tempo is measured in:",o:["BPM (beats per minute)","Decibels","Hertz of pitch","Bars"],a:0,e:"Beats per minute."},
+    {q:"A big advantage of MIDI over audio recording is:",o:["You can easily change notes, instrument & tempo after","It sounds louder","It can't be edited","It needs no software"],a:0,e:"Because it's data, it's fully editable afterward."}
+  ],
+  theory:[
+    {q:"The musical alphabet is:",o:["A B C D E F G","A through Z","Do only","1 2 3 4 5"],a:0,e:"Seven letters A–G, then they repeat."},
+    {q:"In 4/4 time, how many beats are in a measure?",o:["4","3","2","8"],a:0,e:"The top 4 = four beats per measure."},
+    {q:"In 4/4, a quarter note gets how many beats?",o:["1","2","4","½"],a:0,e:"A quarter note = 1 beat."},
+    {q:"In 4/4, a half note gets how many beats?",o:["2","1","4","½"],a:0,e:"A half note = 2 beats."},
+    {q:"An octave is:",o:["The same note 8 steps higher/lower","Two different notes","A type of chord","A rest"],a:0,e:"Same note name, double (or half) the frequency."},
+    {q:"A sharp (♯) does what to a note?",o:["Raises it a half step","Lowers it a half step","Doubles its length","Mutes it"],a:0,e:"Sharp = up a half step; flat = down a half step."},
+    {q:"A major triad (like C major) is made of:",o:["Root, third & fifth (C–E–G)","Any three notes","Two octaves","Root and octave only"],a:0,e:"Root + major third + perfect fifth."},
+    {q:"A melody is:",o:["The tune — one note at a time","Several notes stacked as a chord","The drum beat","The tempo"],a:0,e:"Melody = the single-line tune; harmony = stacked notes."}
+  ]
+};
+const TABS=[["notes","📖 Notes"],["midi","MIDI & DAW Quiz"],["theory","Music Theory Quiz"]];
+const nav=document.getElementById('nav');const state=load();
+function load(){try{return JSON.parse(localStorage.getItem('midi_prep')||'{}')}catch(e){return {}}}
+function save(){try{localStorage.setItem('midi_prep',JSON.stringify(state))}catch(e){}}
+TABS.forEach(([id,label])=>{const b=document.createElement('button');b.textContent=label;b.dataset.tab=id;b.onclick=()=>show(id);nav.appendChild(b);});
+function show(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('show',p.dataset.panel===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'});location.hash=id;}
+function buildQuiz(container,key){
+  const bank=BANK[key];container.innerHTML='';state[key]=state[key]||{};
+  bank.forEach((item,idx)=>{
+    const card=document.createElement('div');card.className='q';
+    const num=document.createElement('div');num.className='num';num.textContent='Question '+(idx+1)+' of '+bank.length;
+    const stem=document.createElement('div');stem.className='stem';stem.textContent=item.q;
+    card.appendChild(num);card.appendChild(stem);
+    const exp=document.createElement('div');exp.className='explain';
+    item.o.forEach((opt,oi)=>{
+      const btn=document.createElement('button');btn.className='opt';btn.textContent=opt;
+      btn.onclick=()=>{
+        if(btn.disabled)return;const already=state[key][idx]!==undefined;
+        Array.from(card.querySelectorAll('.opt')).forEach((b,bi)=>{b.disabled=true;if(bi===item.a)b.classList.add('correct');if(bi===oi&&oi!==item.a)b.classList.add('wrong');});
+        exp.innerHTML='<b>'+(oi===item.a?'Correct! ':'Not quite. ')+'</b>'+item.e;exp.classList.add('show');
+        if(!already){state[key][idx]=(oi===item.a);save();tally(key,container);}
+      };
+      card.appendChild(btn);
+    });
+    card.appendChild(exp);container.appendChild(card);
+  });
+  const bar=document.createElement('div');bar.className='scorebar';bar.innerHTML='<span>Score: <b class="sc">0</b> / '+bank.length+'</span>';
+  const rs=document.createElement('button');rs.className='reset';rs.textContent='Reset this quiz';rs.onclick=()=>{state[key]={};save();buildQuiz(container,key);};
+  bar.appendChild(rs);container.appendChild(bar);
+  const done=document.createElement('div');done.className='done';container.appendChild(done);tally(key,container);
+}
+function tally(key,container){
+  const ans=state[key]||{};let correct=0,answered=0;Object.values(ans).forEach(v=>{answered++;if(v)correct++;});
+  const sc=container.querySelector('.sc');if(sc)sc.textContent=correct;
+  const total=BANK[key].length;const done=container.querySelector('.done');
+  if(answered===total){done.classList.add('show');const pct=Math.round(correct/total*100);done.textContent='✅ Finished! '+correct+'/'+total+' ('+pct+'%). '+(pct>=80?'Nice!':'Review the misses and retry.');}
+  else if(done){done.classList.remove('show');}
+}
+document.querySelectorAll('.quiz').forEach(c=>buildQuiz(c,c.dataset.quiz));
+const start=(location.hash||'').replace('#','');show(TABS.some(t=>t[0]===start)?start:'notes');
+window.addEventListener('hashchange',()=>{const h=location.hash.replace('#','');if(TABS.some(t=>t[0]===h))show(h);});
+</script>
+</body>
+</html>
