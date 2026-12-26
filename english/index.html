@@ -2,209 +2,412 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Of Mice and Men — Final Prep</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Final Prep — Of Mice and Men & Timed Essay</title>
 <style>
-  :root{
-    --bg:#f6f3ef; --card:#ffffff; --ink:#2a2320; --muted:#6c615a;
-    --main:#8a3b2e; --main-d:#6e2c22; --blue:#2f6fb0; --accent:#f3e9e4;
-    --wrong:#d9534f; --wrong-bg:#fdecea; --right-bg:#eaf6ef; --line:#e7ded8;
-  }
+  :root{--bg:#0f1720;--card:#17212b;--card2:#1d2a36;--ink:#eaf2f8;--muted:#9fb3c8;--accent:#c9a24c;--accent2:#5aa9e6;--warn:#f6c453;--bad:#ef6f6c;--good:#4cc9a7;--line:#2a3b49;}
   *{box-sizing:border-box}
-  body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Georgia,serif;background:var(--bg);color:var(--ink);line-height:1.55}
-  header{background:linear-gradient(135deg,var(--main),var(--main-d));color:#fff;padding:22px 18px 18px}
-  header h1{margin:0 0 4px;font-size:1.5rem}
-  header p{margin:0;opacity:.92;font-size:.95rem}
-  .wrap{max-width:820px;margin:0 auto;padding:0 14px 60px}
-  .home{display:inline-block;margin:10px 0 0;color:#fff;text-decoration:none;font-size:.85rem;opacity:.9}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  header{background:linear-gradient(135deg,#3a2f17,#2a241b);padding:22px 18px;border-bottom:1px solid var(--line)}
+  header h1{margin:0 0 4px;font-size:1.45rem}
+  header p{margin:0;color:var(--muted);font-size:.92rem}
+  .wrap{max-width:820px;margin:0 auto;padding:16px}
   nav{display:flex;flex-wrap:wrap;gap:8px;position:sticky;top:0;background:var(--bg);padding:12px 0;z-index:5;border-bottom:1px solid var(--line)}
-  nav button{flex:1 1 auto;min-width:120px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 12px;border-radius:10px;font-size:.9rem;font-weight:600;cursor:pointer}
-  nav button.active{background:var(--main);color:#fff;border-color:var(--main)}
-  .panel{display:none}.panel.show{display:block}
-  .notes{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
-  .notes h2{margin:.1em 0 .4em;font-size:1.15rem;color:var(--main-d)}
-  .notes h3{margin:1em 0 .3em;font-size:1rem;color:var(--blue)}
-  .notes ul{margin:.3em 0 .6em;padding-left:1.2em}.notes li{margin:.25em 0}
-  details summary{cursor:pointer;font-weight:700;color:var(--main-d);padding:6px 0}
-  .q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
-  .q .num{font-size:.8rem;color:var(--muted);font-weight:700;letter-spacing:.03em}
-  .q .stem{font-weight:600;margin:4px 0 12px}
-  .opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;padding:11px 14px;border-radius:10px;margin:7px 0;cursor:pointer;font-size:.95rem;transition:.12s}
-  .opt:hover{border-color:var(--main)}
-  .opt.correct{background:var(--right-bg);border-color:#2e9e6b;font-weight:600}
-  .opt.wrong{background:var(--wrong-bg);border-color:var(--wrong)}
-  .opt:disabled{cursor:default}
-  .explain{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--accent);font-size:.9rem;display:none}
-  .explain.show{display:block}.explain b{color:var(--main-d)}
-  .scorebar{position:sticky;bottom:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:16px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px rgba(0,0,0,.06)}
-  .scorebar b{color:var(--main-d)}
-  .reset{border:none;background:var(--blue);color:#fff;padding:7px 12px;border-radius:8px;cursor:pointer;font-size:.85rem}
-  .tip{font-size:.85rem;color:var(--muted);margin:6px 2px}
-  .done{background:#2e9e6b;color:#fff;text-align:center;padding:14px;border-radius:12px;margin:14px 0;font-weight:700;display:none}
-  .done.show{display:block}
-  blockquote{margin:.4em 0;padding:.4em .8em;border-left:3px solid var(--main);background:var(--accent);font-style:italic;border-radius:0 8px 8px 0}
+  nav button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-size:.82rem;cursor:pointer}
+  nav button.active{background:var(--accent);color:#1a1405;border-color:var(--accent);font-weight:600}
+  nav button.final{background:var(--accent2);color:#06211a;border-color:var(--accent2);font-weight:600}
+  section{display:none}
+  section.show{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  h2{font-size:1.25rem;margin:18px 0 6px}
+  h3.sub{font-size:1.05rem;margin:22px 0 6px;color:var(--accent);border-top:1px solid var(--line);padding-top:16px}
+  .tag{display:inline-block;font-size:.72rem;padding:2px 9px;border-radius:999px;margin-left:8px;vertical-align:middle}
+  .tag.weak{background:rgba(239,111,108,.18);color:var(--bad);border:1px solid var(--bad)}
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:12px 0;padding:4px 14px}
+  details summary{cursor:pointer;font-weight:600;padding:10px 0;color:var(--accent)}
+  details h4{margin:14px 0 4px;font-size:1rem;color:var(--accent2)}
+  details ul{margin:6px 0 12px;padding-left:20px}
+  details li{margin:5px 0}
+  .key{color:var(--accent);font-weight:600}
+  .box{background:var(--card2);border-left:3px solid var(--accent2);padding:8px 12px;border-radius:8px;margin:10px 0;font-size:.95rem}
+  .quiz{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+  .q{margin:0 0 6px;font-weight:600}
+  .opts{list-style:none;margin:8px 0 0;padding:0}
+  .opts li{margin:7px 0}
+  .opts button{width:100%;text-align:left;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px 13px;cursor:pointer;font-size:.95rem}
+  .opts button:hover{border-color:var(--accent2)}
+  .opts button.correct{background:rgba(76,201,167,.22);border-color:var(--good)}
+  .opts button.wrong{background:rgba(239,111,108,.18);border-color:var(--bad)}
+  .opts button:disabled{cursor:default;opacity:.95}
+  .fb{margin:8px 0 0;padding:10px 12px;border-radius:8px;font-size:.92rem;display:none}
+  .fb.show{display:block}
+  .fb.ok{background:rgba(76,201,167,.14);border:1px solid var(--good)}
+  .fb.no{background:rgba(246,196,83,.12);border:1px solid var(--warn)}
+  .sa{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+  .sa .q{margin-bottom:8px}
+  .sa textarea{width:100%;min-height:80px;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:.95rem;font-family:inherit;resize:vertical}
+  .sa .reveal{margin-top:8px;background:#2f2a1a;color:#eaf2f8;border:1px solid var(--line);border-radius:10px;padding:9px 13px;cursor:pointer;font-size:.9rem}
+  .sa .model{display:none;margin-top:10px;padding:11px 13px;background:rgba(201,162,76,.12);border:1px solid var(--accent);border-radius:10px;font-size:.93rem}
+  .sa .model.show{display:block}
+  .sa .model b{color:var(--accent)}
+  .score{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px;text-align:center}
+  .score b{font-size:1.25rem;color:var(--accent)}
+  .foot{color:var(--muted);font-size:.8rem;text-align:center;padding:24px 0}
+  .hint{font-size:.85rem;color:var(--muted);margin:2px 0 10px}
+  .note{font-size:.82rem;color:var(--warn);margin-top:6px}
+  .rate{margin-top:10px;display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+  .ratelbl{font-size:.82rem;color:var(--muted);margin-right:4px}
+  .ratebtn{background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:.8rem;cursor:pointer}
+  .ratebtn.sel{background:var(--accent);color:#1a1405;border-color:var(--accent);font-weight:600}
+  .share{background:var(--card);border:1px solid var(--accent2);border-radius:12px;padding:14px 16px;margin:16px 0}
+  .shareout{width:100%;min-height:150px;margin-top:10px;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:.85rem;font-family:ui-monospace,Menlo,monospace}
 </style>
 </head>
 <body>
 <header>
-  <h1>📖 Of Mice and Men — Final Prep</h1>
-  <p>John Steinbeck · English 9 Honors · Read the notes, then take each quiz.</p>
-  <a class="home" href="../index.html">← Back to all subjects</a>
+  <h1>📖 English Final Prep — Of Mice and Men + Timed Essay</h1>
+  <p>Built from your teacher's rubric. Master the novel, learn the literary devices, and practice the timed literary-analysis essay the way it is actually graded (thesis + evidence + analysis). Comprehension, summarizing, debating, and writing — all in one place.</p>
 </header>
 <div class="wrap">
   <nav id="nav"></nav>
-
-  <section class="panel" data-panel="notes">
-    <div class="notes">
-      <h2>Characters</h2>
-      <details open><summary>📖 Tap to toggle</summary>
-      <ul>
-        <li><b>George Milton</b> — small, smart. Looks after Lennie; dreams of owning land. Makes the hard choice at the end.</li>
-        <li><b>Lennie Small</b> — huge, very strong, mind of a child. Loves soft things and accidentally kills them (mice, puppy). Innocent, not cruel.</li>
-        <li><b>Candy</b> — old one-handed "swamper"; fears being useless. His dog is shot; he wants into the farm dream.</li>
-        <li><b>Slim</b> — skilled, respected "prince of the ranch." Calm and wise; understands George at the end.</li>
-        <li><b>Curley</b> — boss's son; small, aggressive, picks fights to prove himself.</li>
-        <li><b>Curley's wife</b> — never named; lonely in a loveless marriage; both a victim and a source of trouble.</li>
-        <li><b>Crooks</b> — Black stable hand forced to live alone because of racism; bitter, lonely, loves books.</li>
-        <li><b>Carlson</b> — unfeeling ranch hand; shoots Candy's dog.</li>
-      </ul>
-      </details>
-    </div>
-    <div class="notes">
-      <h2>Plot in a nutshell</h2>
-      <details><summary>📖 Tap to toggle</summary>
-      <ul>
-        <li>George &amp; Lennie flee <b>Weed</b> (Lennie grabbed a girl's dress) and reach a ranch near Soledad, CA, in the <b>Great Depression</b>.</li>
-        <li>They share a dream: a small farm to "live off the fatta the lan'."</li>
-        <li><b>Carlson shoots Candy's old dog</b>; Candy joins the farm dream with his savings.</li>
-        <li>Lennie crushes Curley's hand; later accidentally <b>kills his puppy</b>, then <b>breaks Curley's wife's neck</b> in a panic.</li>
-        <li>A mob hunts Lennie. George finds him first, tells the dream one last time, and <b>shoots Lennie out of mercy</b> before the mob can.</li>
-      </ul>
-      </details>
-    </div>
-    <div class="notes">
-      <h2>Themes &amp; Symbols</h2>
-      <details><summary>📖 Tap to toggle</summary>
-      <h3>Themes</h3>
-      <ul>
-        <li><b>Loneliness</b> — Crooks (race), Candy (age), Curley's wife (marriage), migrant workers (no home/family).</li>
-        <li><b>Friendship</b> — George &amp; Lennie "have each other," unlike the lonely ranch men.</li>
-        <li><b>The American Dream</b> — the farm = freedom &amp; belonging; Steinbeck shows it's almost impossible for the poor.</li>
-        <li><b>Strength vs. weakness / mercy</b> — the strong prey on the weak; George's final act mirrors Candy's dog.</li>
-      </ul>
-      <h3>Symbols</h3>
-      <ul>
-        <li><b>The farm/rabbits</b> = hope &amp; innocence.</li>
-        <li><b>Candy's dog</b> = foreshadows Lennie; the weak get discarded; mercy killing.</li>
-        <li><b>Lennie's hands</b> = strength that destroys what he loves.</li>
-      </ul>
-      <h3>Key quotes</h3>
-      <blockquote>"Guys like us... are the loneliest guys in the world." — <b>George</b></blockquote>
-      <blockquote>"I ought to of shot that dog myself." — <b>Candy</b> (foreshadows George &amp; Lennie)</blockquote>
-      <blockquote>"A guy needs somebody—to be near him." — <b>Crooks</b></blockquote>
-      </details>
-    </div>
-  </section>
-
-  <section class="panel" data-panel="plot"><div class="quiz" data-quiz="plot"></div></section>
-  <section class="panel" data-panel="quotes"><div class="quiz" data-quiz="quotes"></div></section>
-  <section class="panel" data-panel="final">
-    <div class="notes"><h2>🎯 Mixed Practice Final</h2><p class="tip">15 questions from the whole novel. Try it closed-notes.</p></div>
-    <div class="quiz" data-quiz="final"></div>
-  </section>
+  <div id="content"></div>
+  <div class="foot">Your private study tool 💚 · Works on any device, no login · Tip: for the essay prompts, write a real answer first, THEN open the model.</div>
 </div>
-
 <script>
-const BANK={
-  plot:[
-    {q:"Where do George and Lennie sleep the night before the ranch?",o:["The bunkhouse","By the Salinas River/clearing","The barn","In town"],a:1,e:"They camp by the river; George tells Lennie to return here if there's trouble."},
-    {q:"What does Lennie keep in his pocket at the start?",o:["A knife","A photo","A dead mouse","Money"],a:2,e:"A dead mouse he likes to pet — he loves soft things but kills them."},
-    {q:"George and Lennie's shared dream is to:",o:["Travel the world","Own a small farm","Be foremen","Move to the city"],a:1,e:"A farm where they 'live off the fatta the lan'.'"},
-    {q:"Why did they have to leave Weed?",o:["Lennie stole food","Lennie grabbed a girl's dress and scared her","George fought","No work"],a:1,e:"Lennie was accused of attacking a girl after grabbing her dress."},
-    {q:"Who is Candy?",o:["The boss's son","An old one-handed swamper","A southern ranch hand","Curley's friend"],a:1,e:"An aging handyman who fears being seen as useless."},
-    {q:"What happens to Candy's dog?",o:["Runs away","Carlson shoots it","Lennie kills it","Given to Slim"],a:1,e:"Carlson shoots it, claiming mercy — this foreshadows the ending."},
-    {q:"Who is the respected 'prince of the ranch'?",o:["Curley","Carlson","Slim","Whit"],a:2,e:"Slim — skilled, calm, and respected by all."},
-    {q:"Why does Crooks live separately?",o:["He snores","He's Black and faces segregation","He's sick","He prefers it"],a:1,e:"Racism forces him to live alone in the harness room."},
-    {q:"What does Curley's wife mostly want?",o:["Money","Attention and someone to talk to","To get men fired","To learn ranch work"],a:1,e:"She's lonely in a loveless marriage and seeks company."},
-    {q:"How does Lennie kill Curley's wife?",o:["Pushes her","Breaks her neck while shaking her as she screams","Strangles her on purpose","She falls"],a:1,e:"He panics when she screams and accidentally breaks her neck."},
-    {q:"What does George do at the end?",o:["Runs with Lennie","Turns him in","Shoots Lennie gently before the mob","Hides him"],a:2,e:"A mercy killing to spare Lennie Curley's violence."},
-    {q:"What story does George tell Lennie at the end?",o:["About Weed","About the dream farm and rabbits","About Aunt Clara","About the bunkhouse"],a:1,e:"He calms Lennie with the dream right before shooting him."},
-    {q:"Why is Curley hostile to Lennie?",o:["Lennie insulted him","He's small and picks fights to prove himself","Lennie took his job","Lennie talked to his wife"],a:1,e:"Curley is insecure and targets big men."},
-    {q:"Lennie killing mice and a puppy shows he:",o:["Is cruel","Doesn't know his own strength","Is careless with money","Hates animals"],a:1,e:"He loves soft things too hard — tragic innocence."},
-    {q:"The novel is set during the:",o:["Civil War","Great Depression (1930s)","WWII","1950s"],a:1,e:"Depression-era migrant workers travel for ranch work."}
+const UNITS = [
+ {
+  id:"e1", label:"1 · The Novel & Characters", tag:"",
+  title:"Of Mice and Men — Story & Characters",
+  notes:`
+    <h4>The basics</h4>
+    <ul>
+      <li>Author: <span class="key">John Steinbeck</span>. Setting: the <span class="key">Great Depression (1930s)</span>, Salinas Valley, California. About two migrant ranch workers.</li>
+      <li>Title comes from Robert Burns's poem <span class="key">"To a Mouse"</span>: "the best-laid schemes o' mice an' men / gang aft agley" — even the best plans often go wrong.</li>
+      <li>Biblical allusion to <span class="key">Cain and Abel</span> ("Am I my brother's keeper?") — George acts as Lennie's keeper.</li>
+    </ul>
+    <h4>The main characters</h4>
+    <ul>
+      <li><span class="key">George Milton</span> — small, smart, quick-tempered but loyal; takes care of Lennie.</li>
+      <li><span class="key">Lennie Small</span> — huge and strong but intellectually disabled; loves petting soft things; cannot control his strength (ironic last name).</li>
+      <li><span class="key">Candy</span> — old one-handed "swamper" with an old dog; lonely; joins George and Lennie's farm dream.</li>
+      <li><span class="key">Curley</span> — the boss's son, a short, aggressive ex-boxer, newly married and jealous.</li>
+      <li><span class="key">Curley's wife</span> — never named; lonely, flirtatious; dreamed of being a movie star; killed accidentally by Lennie.</li>
+      <li><span class="key">Slim</span> — the skilled, respected mule driver; wise and calm ("the prince of the ranch"); understands George's final choice.</li>
+      <li><span class="key">Crooks</span> — the Black stable hand, isolated by racism, forced to live alone; intelligent and bitter from loneliness.</li>
+      <li><span class="key">Carlson</span> — a ranch hand who shoots Candy's old dog (and whose Luger George later uses).</li>
+    </ul>
+    <h4>What happens (plot)</h4>
+    <ul>
+      <li>George and Lennie flee Weed (Lennie grabbed a girl's dress and was accused) and take jobs on a ranch, sharing a dream of owning their own farm and "living off the fatta the lan'."</li>
+      <li>Carlson shoots Candy's useless old dog; Candy regrets letting a stranger do it. Candy offers his savings to join the farm dream.</li>
+      <li>Lennie crushes Curley's hand; later, alone in the barn, he accidentally kills his puppy, then accidentally <span class="key">breaks Curley's wife's neck</span> when she lets him stroke her hair and he panics.</li>
+      <li>To save Lennie from Curley's lynch mob, <span class="key">George shoots Lennie</span> himself while telling him about their dream farm — a tragic act of mercy and love.</li>
+    </ul>`,
+  mc:[
+   {q:"Who wrote Of Mice and Men?",o:["Robert Burns","John Steinbeck","James Hurst","Sophocles"],a:1,e:"John Steinbeck."},
+   {q:"When and where is the novel set?",o:["1800s England","Great Depression, California","World War II France","Colonial America"],a:1,e:"1930s Great Depression, Salinas Valley, California."},
+   {q:"Lennie loves to…",o:["read books","pet soft things","fight","drive cars"],a:1,e:"He loves petting soft things (mice, puppies, soft fabric)."},
+   {q:"What is George and Lennie's shared dream?",o:["to be famous","to own their own farm","to leave the country","to join the army"],a:1,e:"To own a small farm and live off the land."},
+   {q:"Who shoots Candy's old dog?",o:["George","Curley","Carlson","Slim"],a:2,e:"Carlson shoots the dog with his Luger."},
+   {q:"How does Curley's wife die?",o:["she runs away","Lennie accidentally breaks her neck","Curley shoots her","she is never harmed"],a:1,e:"Lennie panics and breaks her neck while stroking her hair."},
+   {q:"Who kills Lennie at the end, and why?",o:["Curley, for revenge","George, to spare him from the mob","Slim, by accident","no one"],a:1,e:"George mercy-kills Lennie to save him from Curley's violent mob."},
+   {q:"Which character is isolated because of racism?",o:["Slim","Crooks","Candy","Carlson"],a:1,e:"Crooks, the Black stable hand, is forced to live alone."},
+   {q:"Curley is…",o:["the wise mule driver","the boss's aggressive son","an old swamper","a movie star"],a:1,e:"The boss's jealous, aggressive son."},
+   {q:"Which character is never given a name?",o:["Slim","Candy","Curley's wife","Crooks"],a:2,e:"Curley's wife is never named, underscoring her powerlessness."},
+   {q:"Where does the title Of Mice and Men come from?",o:["the Bible","a Robert Burns poem","a Shakespeare play","Steinbeck invented it"],a:1,e:"Burns's poem 'To a Mouse' — best-laid plans go awry."},
+   {q:"Candy decides to…",o:["leave the ranch","offer his savings to join the farm dream","fight Curley","shoot his own dog"],a:1,e:"He offers his money to be part of George and Lennie's dream."},
+   {q:"Slim is best described as…",o:["cruel and jealous","wise, calm, and respected","weak and fearful","dishonest"],a:1,e:"Slim is the respected, understanding 'prince of the ranch.'"},
+   {q:"Why did George and Lennie leave their last job in Weed?",o:["Lennie grabbed a girl's dress and was accused","George was fired","they won money","the ranch closed"],a:0,e:"Lennie's touching of a girl's dress got them run out of Weed."},
+   {q:"Lennie's last name, 'Small,' is ironic because he is…",o:["very large","very quiet","very old","very rich"],a:0,e:"Irony: 'Small' describes a huge, powerful man."},
+   {q:"The biblical story alluded to (brother's keeper) is…",o:["Noah's Ark","Cain and Abel","David and Goliath","Moses"],a:1,e:"Cain and Abel — George as Lennie's 'keeper.'"},
+   {q:"Curley's wife dreamed of…",o:["owning a ranch","being a movie star","becoming a teacher","leaving America"],a:1,e:"She dreamed of a Hollywood acting career."},
+   {q:"What weapon does George use on Lennie?",o:["his fists","Carlson's Luger pistol","a rope","a knife"],a:1,e:"He uses Carlson's Luger, the same gun that shot Candy's dog."},
+   {q:"The ranch workers in the novel are mostly…",o:["wealthy owners","lonely migrant laborers","soldiers","students"],a:1,e:"Lonely, rootless migrant workers during the Depression."},
+   {q:"What makes George and Lennie different from other ranch workers?",o:["they are rich","they have each other (companionship)","they own the ranch","they never work"],a:1,e:"Unlike the lonely others, they travel together and look out for each other."}
   ],
-  quotes:[
-    {q:"“Guys like us... are the loneliest guys in the world.” — who says this?",o:["George","Crooks","Candy","Slim"],a:0,e:"George says it to Lennie in Ch.1 to explain why their friendship is special."},
-    {q:"“A guy needs somebody—to be near him... A guy goes nuts if he ain't got nobody.”",o:["George","Crooks","Curley","Carlson"],a:1,e:"Crooks, the loneliest character, in Ch.4."},
-    {q:"“I ought to of shot that dog myself.”",o:["Slim","Candy","George","Whit"],a:1,e:"Candy's regret foreshadows George choosing to shoot Lennie himself."},
-    {q:"“I seen hundreds of men... never a God damn one of 'em ever gets it.” (about land)",o:["George","Slim","Crooks","Curley"],a:2,e:"Crooks — cynical about the American Dream."},
-    {q:"“I never seen one guy take so much trouble for another guy.”",o:["Candy","Carlson","Slim","Curley"],a:2,e:"Slim, admiring George and Lennie's rare bond."},
-    {q:"The farm in the novel mainly symbolizes:",o:["Hard work","The American Dream — freedom and belonging","Loneliness","Danger"],a:1,e:"Freedom, dignity, and a place to belong."},
-    {q:"Candy's dog being shot foreshadows:",o:["Curley's fight","George shooting Lennie","Leaving the ranch","The puppy's death"],a:1,e:"An old/weak being 'put down' mirrors the ending — and George doing it himself."},
-    {q:"Curley's wife is lonely mainly because:",o:["She has no money","Her marriage is loveless and she has no one to talk to","She's new in town","She dislikes dancing"],a:1,e:"Isolation drives her to seek attention from the men."},
-    {q:"Which theme is MOST central to the novel?",o:["Revenge","Loneliness and the need for companionship","Wealth","War"],a:1,e:"Nearly every character is isolated in some way."},
-    {q:"A recurring image/idea that builds a theme (hands, rabbits) is a:",o:["Motif","Setting","Climax","Narrator"],a:0,e:"A motif — a repeated element that develops a theme."}
-  ],
-  final:[
-    {q:"Why do George and Lennie leave Weed?",o:["Stole food","Lennie grabbed a girl's dress","Lost a job","A fight"],a:1,e:"Lennie was accused of attacking the girl."},
-    {q:"Who shoots Candy's dog?",o:["George","Slim","Carlson","Curley"],a:2,e:"Carlson, claiming it's a mercy."},
-    {q:"“Guys like us... loneliest guys in the world” is said by:",o:["Crooks","George","Candy","Curley"],a:1,e:"George, to Lennie, in Chapter 1."},
-    {q:"Lennie dies when George:",o:["Leaves him","Turns him in","Shoots him out of mercy","Hides him"],a:2,e:"To spare him Curley's mob — echoing Candy's dog."},
-    {q:"The dream farm represents:",o:["Wealth","The American Dream: freedom & belonging","A real place they own","Curley's land"],a:1,e:"Hope that's ultimately out of reach."},
-    {q:"A hint about future events is called:",o:["Irony","Foreshadowing","Imagery","Allusion"],a:1,e:"Foreshadowing — e.g., the dead mouse, the puppy, Candy's dog."},
-    {q:"Crooks lives apart because of:",o:["Illness","Racism/segregation","Choice","Snoring"],a:1,e:"He's Black and excluded from the bunkhouse."},
-    {q:"Curley's wife dies because Lennie:",o:["Pushes her","Panics and breaks her neck","Strangles her on purpose","Scares her off a ladder"],a:1,e:"An accident as he tries to quiet her screaming."},
-    {q:"The main characters (protagonists) are:",o:["Curley & Slim","George & Lennie","Candy & Crooks","Carlson & Whit"],a:1,e:"The story centers on George and Lennie."},
-    {q:"“Le's do it now. Le's get that place now.” is said by:",o:["Lennie","Candy","George","Slim"],a:1,e:"Candy, when the dream suddenly feels possible."},
-    {q:"When something stands for a bigger idea (farm = hope) it's:",o:["Symbolism","Setting","Dialogue","Plot"],a:0,e:"Symbolism."},
-    {q:"George shoots Lennie mainly out of:",o:["Anger","Fear of Curley","Mercy and love","Jealousy"],a:2,e:"Mercy — a gentler death than the mob would give."},
-    {q:"Lennie keeps killing soft things because he:",o:["Is cruel","Doesn't know his own strength","Hates them","Is bored"],a:1,e:"Tragic innocence — he loves them too hard."},
-    {q:"Slim functions in the novel as the voice of:",o:["Cruelty","Wisdom and understanding","Comedy","Greed"],a:1,e:"He alone truly understands George's choice."},
-    {q:"The strongest essay answer uses:",o:["Only opinion","A claim + specific evidence (quote/scene) + explanation","A long summary","Only the ending"],a:1,e:"Claim → evidence → explanation → conclusion."}
+  sa:[
+   {q:"SUMMARY PRACTICE: In 1–2 sentences, summarize the whole plot of Of Mice and Men.",a:"Two migrant workers, George and Lennie, chase their dream of owning a farm during the Great Depression, but Lennie's uncontrollable strength leads him to accidentally kill Curley's wife — so George mercy-kills Lennie to spare him from a lynch mob, ending the dream."},
+   {q:"Why does George kill Lennie? What does it reveal about their friendship?",a:"George kills Lennie out of <b>love and mercy</b> — to spare him a cruel death at the hands of Curley's mob. It shows the depth of their bond: George takes on the unbearable burden himself rather than let Lennie suffer or be murdered in fear, making it a tragic act of loyalty, not cruelty."},
+   {q:"How is Curley's wife both a victim and a source of trouble? (Analyze, don't just summarize.)",a:"She <b>causes conflict</b> by flirting and provoking the men, yet she is also a <b>victim</b> of a lonely, powerless life — trapped in a loveless marriage, denied even a name, and crushed dreams of stardom. Steinbeck uses her to show how loneliness and powerlessness can make people both dangerous and pitiable."},
+   {q:"Why is Candy's dog important to the story? (Think beyond the plot.)",a:"The shooting of Candy's old, 'useless' dog <b>foreshadows Lennie's death</b> and reflects a harsh theme: in this world, the weak and no-longer-useful are discarded. Candy's regret that he didn't shoot his own dog explains why George chooses to shoot Lennie himself."},
+   {q:"SUMMARY PRACTICE: Summarize who Crooks is and why he matters, in 2 sentences.",a:"Crooks is the Black stable hand, forced by racism to live alone and excluded from the other men. He matters because his bitter isolation powerfully illustrates the novel's central theme of loneliness."}
   ]
-};
-const TABS=[["notes","📖 Study Notes"],["plot","Plot & Characters"],["quotes","Quotes & Themes"],["final","🎯 Practice Final"]];
-const nav=document.getElementById('nav');
-const state=load();
-function load(){try{return JSON.parse(localStorage.getItem('omam_prep')||'{}')}catch(e){return {}}}
-function save(){try{localStorage.setItem('omam_prep',JSON.stringify(state))}catch(e){}}
-TABS.forEach(([id,label])=>{const b=document.createElement('button');b.textContent=label;b.dataset.tab=id;b.onclick=()=>show(id);nav.appendChild(b);});
-function show(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('show',p.dataset.panel===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'});location.hash=id;}
-function buildQuiz(container,key){
-  const bank=BANK[key];container.innerHTML='';state[key]=state[key]||{};
-  bank.forEach((item,idx)=>{
-    const card=document.createElement('div');card.className='q';
-    const num=document.createElement('div');num.className='num';num.textContent='Question '+(idx+1)+' of '+bank.length;
-    const stem=document.createElement('div');stem.className='stem';stem.textContent=item.q;
-    card.appendChild(num);card.appendChild(stem);
-    const exp=document.createElement('div');exp.className='explain';
-    item.o.forEach((opt,oi)=>{
-      const btn=document.createElement('button');btn.className='opt';btn.textContent=opt;
-      btn.onclick=()=>{
-        if(btn.disabled)return;const already=state[key][idx]!==undefined;
-        Array.from(card.querySelectorAll('.opt')).forEach((b,bi)=>{b.disabled=true;if(bi===item.a)b.classList.add('correct');if(bi===oi&&oi!==item.a)b.classList.add('wrong');});
-        exp.innerHTML='<b>'+(oi===item.a?'Correct! ':'Not quite. ')+'</b>'+item.e;exp.classList.add('show');
-        if(!already){state[key][idx]=(oi===item.a);save();tally(key,container);}
-      };
-      card.appendChild(btn);
-    });
-    card.appendChild(exp);container.appendChild(card);
+ },
+ {
+  id:"e2", label:"2 · Themes & Symbols", tag:"weak",
+  title:"Themes, Symbols & Argument",
+  notes:`
+    <h4>Major themes</h4>
+    <ul>
+      <li><span class="key">Loneliness &amp; isolation</span> — the ranch is full of lonely men; Crooks, Candy, and Curley's wife are all cut off. (The town is even named <span class="key">Soledad</span>, Spanish for "solitude.")</li>
+      <li><span class="key">The American Dream</span> — the farm dream gives hope, but is shown to be fragile and ultimately unreachable for the powerless.</li>
+      <li><span class="key">Friendship &amp; companionship</span> — George and Lennie's bond is rare and precious in a lonely world.</li>
+      <li><span class="key">Power &amp; the weak</span> — the vulnerable (Lennie, Candy, Crooks, Curley's wife) are pushed around; strength without power (Lennie) is dangerous.</li>
+      <li><span class="key">Dreams vs. reality / fate</span> — plans "gang aft agley" (go wrong), echoing the Burns poem.</li>
+    </ul>
+    <h4>Key symbols</h4>
+    <ul>
+      <li><span class="key">The farm &amp; the rabbits</span> — the dream of freedom, safety, and belonging.</li>
+      <li><span class="key">Candy's dog</span> — foreshadows Lennie's fate; shows how the weak/old are discarded.</li>
+      <li><span class="key">Mice &amp; the puppy</span> — Lennie's gentle love that turns destructive; his inability to control his strength.</li>
+      <li><span class="key">Lennie's hands</span> — his strength and the danger it brings.</li>
+    </ul>
+    <div class="box"><b>Argue-it practice (below)</b> builds critical thinking: take a position, defend it with evidence, then argue the other side. That is exactly what strong essays and debates do.</div>`,
+  mc:[
+   {q:"What is the central theme of Of Mice and Men?",o:["war","loneliness and the need for companionship","wealth","science"],a:1,e:"Loneliness and the human need for connection."},
+   {q:"The town's name, Soledad, means…",o:["sunshine","solitude (loneliness)","friendship","farm"],a:1,e:"'Soledad' is Spanish for solitude — reinforcing the loneliness theme."},
+   {q:"The farm and rabbits symbolize…",o:["danger","the dream of freedom and belonging","loneliness","violence"],a:1,e:"The dream of a better, free life."},
+   {q:"Candy's dog symbolically foreshadows…",o:["Curley's wedding","Lennie's death","the farm being bought","winter"],a:1,e:"The weak being discarded — foreshadows Lennie's fate."},
+   {q:"The American Dream in the novel is shown to be…",o:["easily achieved","fragile and ultimately out of reach","unimportant","only about money"],a:1,e:"Hopeful but ultimately unreachable for the powerless."},
+   {q:"Which theme does Crooks most represent?",o:["wealth","isolation caused by prejudice","friendship","nature"],a:1,e:"Racial isolation and loneliness."},
+   {q:"Lennie's strength is dangerous because he…",o:["is cruel","cannot control it","hates animals","is old"],a:1,e:"He means no harm but cannot control his power."},
+   {q:"George and Lennie's friendship is special because it…",o:["is about money","gives them hope and sets them apart from lonely men","is temporary","involves the ranch owner"],a:1,e:"Companionship is rare in this lonely world."},
+   {q:"The Burns poem connection ('best-laid plans') supports the theme of…",o:["victory","dreams destroyed by fate/reality","friendship only","wealth"],a:1,e:"Even the best plans go wrong — fate vs. dreams."},
+   {q:"Curley's wife mainly represents the theme of…",o:["power","loneliness and lost dreams","wealth","heroism"],a:1,e:"Her loneliness and crushed dreams echo the whole cast."},
+   {q:"A motif (repeated idea) in the novel is…",o:["space travel","dreams and plans that fall apart","ocean voyages","royalty"],a:1,e:"Dreams repeatedly collapse throughout the story."},
+   {q:"The mice and puppy symbolize Lennie's…",o:["intelligence","gentle love that becomes destructive","wealth","leadership"],a:1,e:"He loves soft things but accidentally kills them."}
+  ],
+  sa:[
+   {q:"ARGUE IT: Was George RIGHT to kill Lennie? Defend one side with evidence — then argue the opposite side.",a:"<b>Yes (right):</b> It was an act of mercy — Curley's mob would have killed Lennie cruelly, and George spared him fear and pain, dying with the comfort of their dream. <b>No (wrong):</b> He took a life and ended all hope; Lennie might have been protected another way. <b>Skill tip:</b> a strong answer picks a side, backs it with specific evidence (the dog parallel, Curley's rage), AND fairly acknowledges the other side before refuting it."},
+   {q:"ARGUE IT: Which character is the LONELIEST — Crooks, Candy, or Curley's wife? Defend your choice with evidence.",a:"Any choice can be argued well. <b>Crooks:</b> excluded by racism, lives alone, aches for company. <b>Candy:</b> old, disabled, fears being discarded like his dog. <b>Curley's wife:</b> trapped, unnamed, no one to talk to. <b>Skill tip:</b> name the character, give 2 pieces of textual evidence, and explain WHY that loneliness is deepest — don't just describe, compare."},
+   {q:"Explain how Steinbeck uses the setting (Depression-era migrant life) to develop the theme of loneliness.",a:"Migrant workers moved constantly, alone, with no family or roots, so the harsh economic setting <b>makes loneliness the natural state</b> of these men. Steinbeck uses it to show that George and Lennie's companionship is both precious and doomed in a world that isolates everyone."},
+   {q:"How does the dream of the farm function in the novel? Analyze its purpose.",a:"The farm dream gives the characters <b>hope and a reason to keep going</b>, and it bonds George, Lennie, and Candy. But Steinbeck ultimately uses it to show the <b>futility of the American Dream</b> for the powerless — its collapse with Lennie's death reveals how fragile such hopes are."},
+   {q:"Pick one symbol (Candy's dog, the rabbits, or Lennie's hands) and explain what it represents and why it matters.",a:"Example — <b>Candy's dog:</b> it represents how the weak and 'useless' are discarded in this world, and it directly <b>foreshadows Lennie's death</b>. Candy's regret that a stranger shot his dog is why George insists on shooting Lennie himself — making the symbol central to the novel's meaning."}
+  ]
+ },
+ {
+  id:"e3", label:"3 · Literary Devices", tag:"",
+  title:"Literary Devices",
+  notes:`
+    <h4>Know these terms (your class drilled them)</h4>
+    <ul>
+      <li><span class="key">Simile</span> — compares using "like" or "as." <span class="key">Metaphor</span> — compares directly (no like/as).</li>
+      <li><span class="key">Personification</span> — human traits given to non-human things.</li>
+      <li><span class="key">Imagery</span> — descriptive language appealing to the senses.</li>
+      <li><span class="key">Symbolism</span> — an object stands for a bigger idea. <span class="key">Motif</span> — a repeated idea/image.</li>
+      <li><span class="key">Foreshadowing</span> — hints at what will happen later.</li>
+      <li><span class="key">Irony</span> — verbal (say opposite of meaning), situational (opposite of expected), dramatic (reader knows what a character doesn't).</li>
+      <li><span class="key">Characterization</span> — direct (narrator tells) vs. indirect (shown through actions/speech).</li>
+      <li><span class="key">Conflict</span> — person vs. person, self, society, or nature. <span class="key">Theme</span> — the central message.</li>
+      <li><span class="key">Tone</span> — author's attitude. <span class="key">Mood</span> — feeling created in the reader. <span class="key">Allusion</span> — reference to another work/history.</li>
+    </ul>`,
+  mc:[
+   {q:"'Her hair lay in little rolls, like sausages.' This is a…",o:["metaphor","simile","personification","allusion"],a:1,e:"'Like' makes it a simile."},
+   {q:"'The wind was a howling wolf.' This is a…",o:["simile","metaphor","hyperbole","irony"],a:1,e:"A direct comparison with no 'like/as' = metaphor."},
+   {q:"'The trees whispered in the dark.' This is…",o:["personification","simile","allusion","irony"],a:0,e:"Trees given the human ability to whisper = personification."},
+   {q:"A hint early in a story about something bad to come is…",o:["irony","foreshadowing","a simile","tone"],a:1,e:"Foreshadowing."},
+   {q:"The reader knows Lennie is dangerous but a character does not. This is…",o:["verbal irony","dramatic irony","a metaphor","imagery"],a:1,e:"Dramatic irony — the audience knows more than the character."},
+   {q:"An object standing for a bigger idea is…",o:["symbolism","dialect","mood","plot"],a:0,e:"Symbolism."},
+   {q:"The central message or lesson of a work is the…",o:["setting","theme","tone","climax"],a:1,e:"Theme."},
+   {q:"Reference to the Bible's Cain and Abel is an example of…",o:["allusion","simile","imagery","irony"],a:0,e:"An allusion (reference to another work)."},
+   {q:"Describing sights, sounds, and smells so you can picture a scene is…",o:["imagery","irony","theme","conflict"],a:0,e:"Imagery (sensory description)."},
+   {q:"Lennie struggling against his own lack of control is a conflict of…",o:["person vs. person","person vs. self","person vs. nature","person vs. society"],a:1,e:"Person vs. self (internal conflict)."},
+   {q:"The author's attitude toward the subject is the…",o:["mood","tone","theme","plot"],a:1,e:"Tone = author's attitude."},
+   {q:"A repeated image or idea throughout a work is a…",o:["motif","simile","climax","narrator"],a:0,e:"Motif."},
+   {q:"Saying 'Great job' when someone fails is…",o:["dramatic irony","verbal irony","situational irony","a metaphor"],a:1,e:"Verbal irony — saying the opposite of what is meant."},
+   {q:"When the fire station burns down, that is…",o:["verbal irony","situational irony","a simile","foreshadowing"],a:1,e:"Situational irony — the opposite of what you'd expect."},
+   {q:"Showing a character's personality through their actions and speech is…",o:["direct characterization","indirect characterization","narration","exposition"],a:1,e:"Indirect characterization."},
+   {q:"The feeling a text creates in the reader is the…",o:["tone","mood","theme","motif"],a:1,e:"Mood = the reader's feeling."},
+   {q:"'I've told you a million times' is an example of…",o:["hyperbole (exaggeration)","simile","allusion","imagery"],a:0,e:"Hyperbole — obvious exaggeration."},
+   {q:"The main character of a story is the…",o:["antagonist","protagonist","narrator","foil"],a:1,e:"Protagonist."},
+   {q:"The character or force working against the main character is the…",o:["protagonist","antagonist","narrator","author"],a:1,e:"Antagonist."},
+   {q:"Lennie vs. Curley (a fight) is a conflict of…",o:["person vs. self","person vs. person","person vs. nature","person vs. society"],a:1,e:"Person vs. person."}
+  ],
+  sa:[
+   {q:"What is the difference between a simile and a metaphor? Give an example of each.",a:"A <b>simile</b> compares two things using 'like' or 'as' (e.g., 'brave as a lion'). A <b>metaphor</b> compares directly without those words (e.g., 'he was a lion in battle')."},
+   {q:"Explain the three types of irony with a quick example of each.",a:"<b>Verbal</b>: saying the opposite of what you mean ('Lovely weather!' in a storm). <b>Situational</b>: the opposite of what's expected happens (a fire station burns down). <b>Dramatic</b>: the reader knows something a character doesn't (we know Lennie is dangerous)."},
+   {q:"What is foreshadowing, and name one example from Of Mice and Men.",a:"Foreshadowing is a <b>hint about what will happen later</b>. Example: the shooting of Candy's old dog foreshadows George's shooting of Lennie."},
+   {q:"What is the difference between tone and mood?",a:"<b>Tone</b> is the <b>author's attitude</b> toward the subject (e.g., sympathetic, bitter). <b>Mood</b> is the <b>feeling created in the reader</b> (e.g., tense, sad)."},
+   {q:"What is the difference between direct and indirect characterization?",a:"<b>Direct</b>: the narrator plainly tells us a character's traits ('George was clever'). <b>Indirect</b>: we infer traits from the character's <b>actions, speech, and choices</b>."}
+  ]
+ },
+ {
+  id:"e4", label:"4 · Timed Essay (how it's graded)", tag:"weak",
+  title:"Writing the Timed Literary Essay",
+  notes:`
+    <div class="box">This is straight from your teacher's rubric. The #1 thing that separates an A from a C: <b>ANALYZE, don't just summarize.</b> C/D essays "summarize in lieu of analysis." A essays explain HOW the evidence proves the point.</div>
+    <h4>The thesis & intro</h4>
+    <ul>
+      <li>Write a <span class="key">clear thesis that answers ALL parts of the prompt</span> and <span class="key">rewords the prompt's key words</span> (don't just copy them).</li>
+      <li>Open with a <span class="key">brief, relevant summary</span> of the work (title, author, 1–2 sentences of context), then the thesis.</li>
+    </ul>
+    <h4>Body paragraphs = CD + CM</h4>
+    <ul>
+      <li><span class="key">Topic sentence</span> (a mini-argument that supports the thesis).</li>
+      <li><span class="key">CD = Concrete Detail</span> — specific evidence or a short quote from the text (with MLA citation).</li>
+      <li><span class="key">CM = Commentary</span> — your <span class="key">analysis</span> explaining HOW that evidence proves your point and connects to a theme or the author's purpose. <b>Write MORE commentary than detail.</b></li>
+      <li>Use <span class="key">transitions</span> within and between paragraphs.</li>
+    </ul>
+    <h4>Style rules the rubric rewards</h4>
+    <ul>
+      <li><span class="key">Literary present tense</span> ("Steinbeck shows…," "Lennie dreams…").</li>
+      <li><span class="key">No 1st or 2nd person</span> — no "I," "me," "you." Keep an academic voice.</li>
+      <li>Precise, descriptive word choice; varied sentences; follow <span class="key">MLA</span> and cite quotes.</li>
+    </ul>
+    <h4>Timed strategy</h4>
+    <ul>
+      <li>Read the prompt twice. Jot a quick outline: thesis + 2–3 points + evidence. Write. Leave 2 minutes to proofread tense, pronouns, and citations.</li>
+    </ul>`,
+  mc:[
+   {q:"What single thing most separates an A essay from a C essay?",o:["longer paragraphs","analysis instead of summary","bigger words","more quotes"],a:1,e:"A essays ANALYZE; C/D essays just summarize the plot."},
+   {q:"In CD/CM, 'CD' stands for…",o:["Clear Description","Concrete Detail (evidence)","Creative Draft","Correct Diction"],a:1,e:"Concrete Detail = your evidence/quote."},
+   {q:"In CD/CM, 'CM' stands for…",o:["Common Mistake","Commentary (analysis)","Clear Meaning","Ctrl+M"],a:1,e:"Commentary = your analysis of the evidence."},
+   {q:"A strong thesis should…",o:["copy the prompt word-for-word","answer all parts of the prompt and reword it","be a question","summarize the plot"],a:1,e:"Answer every part and reword the key terms."},
+   {q:"Literary essays should be written in…",o:["past tense","literary present tense","future tense","no verbs"],a:1,e:"Present tense: 'Steinbeck shows…'"},
+   {q:"Which should you AVOID in a literary analysis essay?",o:["transitions","1st and 2nd person pronouns (I, you)","evidence","a thesis"],a:1,e:"No 'I' or 'you' — keep it academic."},
+   {q:"You should write ___ commentary than concrete detail.",o:["less","the same amount of","more","no"],a:2,e:"More analysis (CM) than evidence (CD)."},
+   {q:"A body paragraph should begin with a…",o:["quote","topic sentence","conclusion","summary of the whole book"],a:1,e:"Topic sentence that supports the thesis."},
+   {q:"When you use a quote from the text, you should…",o:["change the words","cite it (MLA)","never explain it","put it in the intro only"],a:1,e:"Cite evidence and then analyze it."},
+   {q:"'The novel is about a guy named Lennie and stuff that happens.' This thesis is weak because it…",o:["is too long","is vague and just summarizes","uses present tense","has a citation"],a:1,e:"Vague + summary, not an arguable analytical claim."},
+   {q:"The best use of your first minute on a timed essay is to…",o:["start writing immediately","read the prompt and outline a thesis + points","write the conclusion","count words"],a:1,e:"Plan: understand the prompt, outline thesis and evidence."},
+   {q:"Good transitions do what?",o:["add length","connect ideas within and between paragraphs","replace evidence","end the essay"],a:1,e:"They connect ideas for fluidity."}
+  ],
+  sa:[
+   {q:"PROMPT PRACTICE: 'How does Steinbeck use the character of Crooks to develop the theme of loneliness?' Write a thesis statement.",a:"Model thesis: <b>In Of Mice and Men, Steinbeck uses Crooks — an intelligent man isolated by racism — to reveal how loneliness can harden into bitterness, showing that no character on the ranch escapes isolation.</b> (Note: it answers the prompt, rewords 'loneliness,' and makes an arguable claim.)"},
+   {q:"PROMPT PRACTICE: Write ONE body paragraph (topic sentence + CD + CM) for the Crooks/loneliness prompt above.",a:"Model: <b>Steinbeck first reveals Crooks's loneliness through his forced separation from the other men (topic sentence).</b> Crooks bitterly tells Lennie that because he is Black, he is not allowed in the bunkhouse and must live alone in the harness room (CD/evidence). <b>This physical separation mirrors his emotional isolation</b>; by denying Crooks even basic companionship, Steinbeck shows how prejudice compounds the loneliness that already defines ranch life, making Crooks one of the novel's clearest victims of isolation (CM/analysis). Notice the paragraph has <b>more analysis than plot</b>, present tense, and no 'I.'"},
+   {q:"Rewrite this weak sentence to be ANALYSIS, not summary: 'Then Lennie killed Curley's wife in the barn.'",a:"Analytical version: <b>Lennie's accidental killing of Curley's wife demonstrates Steinbeck's warning that strength without control is tragic — his gentle intentions cannot prevent destruction, sealing the collapse of the dream.</b> (It explains meaning instead of just retelling the event.)"},
+   {q:"PROMPT PRACTICE: 'How does the dream of the farm shape the novel?' Write a thesis + a quick 3-point outline.",a:"Thesis: <b>Steinbeck uses the dream of the farm to give his characters hope and unity, only to expose the impossibility of the American Dream for the powerless.</b> Outline: (1) the dream bonds George, Lennie, and Candy; (2) it offers hope against a lonely, hopeless world; (3) its destruction with Lennie's death reveals the dream's futility."},
+   {q:"List the 3 style rules from the rubric that are easy points to lose, and how to fix each.",a:"(1) <b>Present tense</b> — check that verbs are present ('shows,' not 'showed'). (2) <b>No 1st/2nd person</b> — remove every 'I,' 'me,' 'you.' (3) <b>Cite evidence (MLA)</b> and actually <b>analyze</b> each quote. Fixing these three in your last 2 minutes can raise your score a full range."},
+   {q:"Explain, in your own words, the difference between summary and analysis in an essay.",a:"<b>Summary</b> retells WHAT happens in the story. <b>Analysis</b> explains WHY it matters — how a detail reveals theme, character, or the author's purpose. The rubric rewards analysis; summary alone caps you at a C or D."}
+  ]
+ }
+];
+
+const FINAL_MC = [
+ {q:"Of Mice and Men is set during the…",o:["Civil War","Great Depression","Roaring Twenties","1960s"],a:1,e:"1930s Great Depression."},
+ {q:"Who mercy-kills Lennie?",o:["Curley","Carlson","George","Slim"],a:2,e:"George, to spare him the mob."},
+ {q:"The theme most central to the novel is…",o:["loneliness","wealth","war","science"],a:0,e:"Loneliness and the need for companionship."},
+ {q:"Candy's dog foreshadows…",o:["the farm","Lennie's death","Curley's wedding","winter"],a:1,e:"The weak being discarded; Lennie's fate."},
+ {q:"'Quiet as a mouse' is a…",o:["metaphor","simile","motif","allusion"],a:1,e:"'As' = simile."},
+ {q:"In an essay, CM means…",o:["Concrete Meaning","Commentary (analysis)","Correct MLA","Clear Message"],a:1,e:"Commentary = analysis."},
+ {q:"Literary essays use ___ tense.",o:["past","present","future","no"],a:1,e:"Literary present tense."},
+ {q:"You should NOT use ___ in a literary analysis essay.",o:["evidence","1st/2nd person (I, you)","a thesis","transitions"],a:1,e:"Avoid 'I' and 'you.'"},
+ {q:"Curley's wife is characterized mainly by her…",o:["wealth","loneliness and lost dreams","kindness","leadership"],a:1,e:"Lonely, with crushed dreams."},
+ {q:"The town 'Soledad' means…",o:["sun","solitude","river","farm"],a:1,e:"Spanish for solitude."},
+ {q:"Dramatic irony is when…",o:["a character lies","the reader knows what a character doesn't","two things are compared","an event repeats"],a:1,e:"Audience knows more than the character."},
+ {q:"The farm/rabbits symbolize…",o:["danger","the dream of a better life","loneliness","violence"],a:1,e:"The hopeful dream."},
+ {q:"A strong thesis must…",o:["copy the prompt","answer all parts and reword it","be a question","retell the plot"],a:1,e:"Answer fully, reword, make a claim."},
+ {q:"The #1 way to raise a literary essay score is to…",o:["add quotes","analyze instead of summarize","write longer","use big words"],a:1,e:"Analysis over summary."},
+ {q:"Crooks is isolated because of…",o:["age","racism","wealth","strength"],a:1,e:"Racial prejudice forces him to live alone."},
+ {q:"'The best-laid plans…' alludes to a poem by…",o:["Shakespeare","Robert Burns","Sappho","Blake"],a:1,e:"Burns's 'To a Mouse' — the title's source."},
+ {q:"Giving human traits to nonhuman things is…",o:["simile","personification","irony","allusion"],a:1,e:"Personification."},
+ {q:"CD in CD/CM stands for…",o:["Clear Draft","Concrete Detail (evidence)","Correct Diction","Creative Detail"],a:1,e:"Concrete Detail = evidence."},
+ {q:"Lennie's internal struggle to control himself is conflict of…",o:["person vs. person","person vs. self","person vs. nature","person vs. society"],a:1,e:"Person vs. self."},
+ {q:"The author's attitude toward the subject is the…",o:["mood","tone","theme","plot"],a:1,e:"Tone."}
+];
+const FINAL_SA = [
+ {q:"Write a thesis for: 'How does Steinbeck use Of Mice and Men to show the theme of loneliness?'",a:"Model: <b>In Of Mice and Men, Steinbeck portrays nearly every character — from Crooks to Curley's wife — as trapped in isolation, arguing that loneliness is the defining condition of Depression-era life.</b> (Answers the prompt, rewords 'loneliness,' makes a claim.)"},
+ {q:"Rewrite as analysis, not summary: 'George and Lennie want a farm.'",a:"Analysis: <b>The farm dream represents the hope and companionship that make George and Lennie's bond unique, and Steinbeck uses it to expose how unreachable the American Dream is for the powerless.</b>"},
+ {q:"Why does George kill Lennie, and what does it reveal?",a:"Out of <b>mercy and love</b>, to spare Lennie a cruel death by Curley's mob. It reveals the depth and tragedy of their friendship — George bears the burden himself."},
+ {q:"Explain the CD/CM structure of a body paragraph.",a:"<b>CD (Concrete Detail)</b> = specific evidence/quote from the text; <b>CM (Commentary)</b> = your analysis of HOW that evidence proves your point. Use more CM than CD, after a clear topic sentence."},
+ {q:"ARGUE IT: Is the dream of the farm a source of hope or a cruel illusion? Defend a side.",a:"Both are arguable. <b>Hope:</b> it unites the men and gives purpose. <b>Illusion:</b> it was never achievable for powerless workers and ends in tragedy. A strong answer picks one, gives evidence, and addresses the other side."},
+ {q:"Name three rubric style rules and how to check each quickly.",a:"<b>Present tense</b> (verbs like 'shows'); <b>no I/you</b> (remove personal pronouns); <b>cite and analyze evidence</b> (MLA + commentary). Check all three in your final proofread."},
+ {q:"What is the difference between summary and analysis?",a:"<b>Summary</b> = what happens; <b>analysis</b> = why it matters (how it reveals theme, character, or purpose). The rubric rewards analysis."}
+];
+
+/* ===== engine ===== */
+const encourage=["Nice — got it. 💪","Yes! Keep going.","Correct. 🎯","That is right.","Exactly."];
+const kind=["Not quite — here is the key:","Close! Here is why:","No worries — common mix-up:","Almost — check this:"];
+function makeMC(questions, host, collector){
+  let answered=0, correct=0; const total=questions.length;
+  if(collector){ collector.missed=[]; collector.total=total; }
+  questions.forEach((item,qi)=>{
+    const wrap=document.createElement('div'); wrap.className='quiz';
+    const q=document.createElement('p'); q.className='q'; q.textContent=(qi+1)+'. '+item.q; wrap.appendChild(q);
+    const ul=document.createElement('ul'); ul.className='opts'; const fb=document.createElement('div'); fb.className='fb';
+    item.o.forEach((opt,oi)=>{ const li=document.createElement('li'); const b=document.createElement('button'); b.textContent=opt;
+      b.onclick=()=>{ if(b.disabled) return; Array.from(ul.querySelectorAll('button')).forEach(x=>x.disabled=true); answered++;
+        if(oi===item.a){ b.classList.add('correct'); correct++; fb.className='fb ok show'; fb.textContent='✅ '+encourage[Math.floor(Math.random()*encourage.length)]+' '+item.e; }
+        else{ b.classList.add('wrong'); ul.querySelectorAll('button')[item.a].classList.add('correct'); fb.className='fb no show'; fb.textContent='💡 '+kind[Math.floor(Math.random()*kind.length)]+' '+item.e; if(collector) collector.missed.push(item.q); }
+        updateScore(); };
+      li.appendChild(b); ul.appendChild(li); });
+    wrap.appendChild(ul); wrap.appendChild(fb); host.appendChild(wrap);
   });
-  const bar=document.createElement('div');bar.className='scorebar';bar.innerHTML='<span>Score: <b class="sc">0</b> / '+bank.length+'</span>';
-  const rs=document.createElement('button');rs.className='reset';rs.textContent='Reset this quiz';rs.onclick=()=>{state[key]={};save();buildQuiz(container,key);};
-  bar.appendChild(rs);container.appendChild(bar);
-  const done=document.createElement('div');done.className='done';container.appendChild(done);tally(key,container);
+  const sc=document.createElement('div'); sc.className='score'; host.appendChild(sc);
+  function updateScore(){ sc.innerHTML = answered===total
+    ? 'Score: <b>'+correct+' / '+total+'</b> ('+Math.round(correct/total*100)+'%) — '+(correct===total?'Perfect! 🌟':correct/total>=0.8?'Great work! 💚':correct/total>=0.6?'Solid — review the misses and retake.':'Good effort — reread the notes and try again.')
+    : 'Progress: '+answered+' / '+total+' answered'; }
+  updateScore();
+  const redo=document.createElement('button'); redo.textContent='↻ Retake'; redo.style.cssText='margin-top:10px;background:#1d2a36;color:#eaf2f8;border:1px solid #2a3b49;border-radius:10px;padding:9px 14px;cursor:pointer';
+  redo.onclick=()=>{ host.innerHTML=''; makeMC(questions, host, collector); }; host.appendChild(redo);
 }
-function tally(key,container){
-  const ans=state[key]||{};let correct=0,answered=0;Object.values(ans).forEach(v=>{answered++;if(v)correct++;});
-  const sc=container.querySelector('.sc');if(sc)sc.textContent=correct;
-  const total=BANK[key].length;const done=container.querySelector('.done');
-  if(answered===total){done.classList.add('show');const pct=Math.round(correct/total*100);done.textContent='✅ Finished! '+correct+'/'+total+' ('+pct+'%). '+(pct>=80?'Great work!':'Review the misses and retry.');}
-  else if(done){done.classList.remove('show');}
+function makeSA(items, host, collector){
+  if(collector) collector.sa=[];
+  items.forEach((item,i)=>{
+    const wrap=document.createElement('div'); wrap.className='sa';
+    const q=document.createElement('p'); q.className='q'; q.textContent=(i+1)+'. '+item.q; wrap.appendChild(q);
+    const ta=document.createElement('textarea'); ta.placeholder='Write your real answer here first…'; wrap.appendChild(ta);
+    const btn=document.createElement('button'); btn.className='reveal'; btn.textContent='Show model answer';
+    const model=document.createElement('div'); model.className='model'; model.innerHTML='<b>Model:</b> '+item.a;
+    btn.onclick=()=>{ model.classList.toggle('show'); btn.textContent = model.classList.contains('show')?'Hide model answer':'Show model answer'; };
+    wrap.appendChild(btn); wrap.appendChild(model);
+    if(collector){ const rate=document.createElement('div'); rate.className='rate';
+      const lbl=document.createElement('span'); lbl.className='ratelbl'; lbl.textContent='How did you do?'; rate.appendChild(lbl);
+      [["Got it","got"],["Shaky","shaky"],["Missed it","missed"]].forEach(pair=>{ const rb=document.createElement('button'); rb.className='ratebtn'; rb.textContent=pair[0];
+        rb.onclick=()=>{ collector.sa[i]={q:item.q, r:pair[1]}; Array.from(rate.querySelectorAll('.ratebtn')).forEach(x=>x.classList.remove('sel')); rb.classList.add('sel'); }; rate.appendChild(rb); });
+      wrap.appendChild(rate); }
+    host.appendChild(wrap);
+  });
 }
-document.querySelectorAll('.quiz').forEach(c=>buildQuiz(c,c.dataset.quiz));
-const start=(location.hash||'').replace('#','');show(TABS.some(t=>t[0]===start)?start:'notes');
-window.addEventListener('hashchange',()=>{const h=location.hash.replace('#','');if(TABS.some(t=>t[0]===h))show(h);});
+const nav=document.getElementById('nav'), content=document.getElementById('content');
+function show(id){ document.querySelectorAll('#content section').forEach(s=>s.classList.toggle('show', s.id==='sec-'+id));
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active', b.dataset.id===id)); window.scrollTo({top:0,behavior:'smooth'}); }
+UNITS.forEach(u=>{
+  const b=document.createElement('button'); b.textContent = u.tag==='weak'? u.label+' ⚠️' : u.label; b.dataset.id=u.id; b.onclick=()=>show(u.id); nav.appendChild(b);
+  const sec=document.createElement('section'); sec.id='sec-'+u.id;
+  const tag=u.tag==='weak'?'<span class="tag weak">focus here</span>':'';
+  sec.innerHTML='<h2>'+u.title+tag+'</h2>'+
+    '<details open><summary>📖 Notes (tap to open/close)</summary>'+u.notes+'</details>'+
+    '<h3 class="sub">✍️ Write & analyze ('+u.sa.length+')</h3><p class="hint">Write a real answer first, then reveal the model.</p><div id="sa-'+u.id+'"></div>'+
+    '<h3 class="sub">⚡ Quick check ('+u.mc.length+')</h3><div id="mc-'+u.id+'"></div>';
+  content.appendChild(sec);
+  makeSA(u.sa, document.getElementById('sa-'+u.id));
+  makeMC(u.mc, document.getElementById('mc-'+u.id));
+});
+const fbtn=document.createElement('button'); fbtn.textContent='🎯 Practice Final'; fbtn.className='final'; fbtn.dataset.id='final'; fbtn.onclick=()=>show('final'); nav.appendChild(fbtn);
+const fsec=document.createElement('section'); fsec.id='sec-final';
+fsec.innerHTML='<h2>🎯 Practice Final</h2>'+
+  '<p class="hint">A fresh mix every time — comprehension, devices, themes, and essay skills, with answer choices shuffled. Tap <b>New practice final</b> for a new set.</p>'+
+  '<p class="note">Practice written from your course and your teacher\'s rubric — not the exact exam. The real timed essay will give a specific prompt; use the Unit 4 method to answer it.</p>'+
+  '<button id="newfinal" class="reveal" style="margin-bottom:6px">🔄 New practice final</button>'+
+  '<h3 class="sub">✍️ Write & analyze</h3><div id="sa-final"></div>'+
+  '<h3 class="sub">⚡ Multiple choice</h3><div id="mc-final"></div>';
+content.appendChild(fsec);
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function shuffleOpts(item){ var sh=shuffle(item.o.map(function(_,i){return i;})); return {q:item.q,o:sh.map(function(i){return item.o[i];}),a:sh.indexOf(item.a),e:item.e}; }
+var poolMC=[]; UNITS.forEach(function(u){ u.mc.forEach(function(q){ poolMC.push(q); }); }); FINAL_MC.forEach(function(q){ poolMC.push(q); });
+var poolSA=[]; UNITS.forEach(function(u){ u.sa.forEach(function(q){ poolSA.push(q); }); }); FINAL_SA.forEach(function(q){ poolSA.push(q); });
+var finalMC={missed:[],total:0}, finalSA={sa:[]};
+var FINAL_MC_N=40, FINAL_SA_N=10;
+function renderFinal(){
+  var saHost=document.getElementById('sa-final'); saHost.innerHTML='';
+  var mcHost=document.getElementById('mc-final'); mcHost.innerHTML='';
+  makeSA(shuffle(poolSA).slice(0,Math.min(FINAL_SA_N,poolSA.length)), saHost, finalSA);
+  makeMC(shuffle(poolMC).slice(0,Math.min(FINAL_MC_N,poolMC.length)).map(shuffleOpts), mcHost, finalMC);
+}
+renderFinal();
+var nf=document.getElementById('newfinal'); if(nf) nf.onclick=function(){ renderFinal(); };
+function buildShare(){
+  const sec=document.getElementById('sec-final');
+  const box=document.createElement('div'); box.className='share';
+  box.innerHTML='<h3 class="sub">📤 Save / share my score</h3><p class="hint">Build a summary of how you did, then send it to your mom — she will turn your weak spots into a follow-up study guide.</p>';
+  const btn=document.createElement('button'); btn.className='reveal'; btn.textContent='📋 Build my results';
+  const copy=document.createElement('button'); copy.className='reveal'; copy.textContent='Copy to clipboard'; copy.style.display='none'; copy.style.marginLeft='8px';
+  const out=document.createElement('textarea'); out.className='shareout'; out.readOnly=true; out.style.display='none';
+  btn.onclick=()=>{
+    const got=finalSA.sa.filter(s=>s&&s.r==='got').length, shaky=finalSA.sa.filter(s=>s&&s.r==='shaky').length, missed=finalSA.sa.filter(s=>s&&s.r==='missed').length;
+    let r='My English Practice Final results\n';
+    r+='Multiple choice: '+(finalMC.total-finalMC.missed.length)+' / '+finalMC.total+'\n';
+    if(finalMC.missed.length){ r+='Questions missed:\n'; finalMC.missed.forEach(m=>{ r+='  - '+m+'\n'; }); } else { r+='MC: all correct!\n'; }
+    r+='\nWriting self-check: '+got+' got it, '+shaky+' shaky, '+missed+' missed\n';
+    finalSA.sa.forEach(s=>{ if(s&&(s.r==='shaky'||s.r==='missed')){ r+='  ['+s.r+'] '+s.q+'\n'; } });
+    out.value=r; out.style.display='block'; copy.style.display='inline-block';
+  };
+  copy.onclick=()=>{ out.select(); try{document.execCommand('copy'); copy.textContent='Copied! ✓';}catch(e){copy.textContent='Select all & copy';} };
+  box.appendChild(btn); box.appendChild(copy); box.appendChild(out); sec.appendChild(box);
+}
+buildShare();
+show('e1');
 </script>
 </body>
 </html>
