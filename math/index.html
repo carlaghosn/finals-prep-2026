@@ -2,188 +2,484 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Integrated Math 1 — Semester 1 Final Prep</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Math Final Prep — Integrated Math 1</title>
 <style>
-  :root{--bg:#eef1f7;--card:#fff;--ink:#1c2230;--muted:#5c6577;--main:#4a53b3;--main-d:#373f94;--blue:#2f6fb0;--accent:#ebedfa;--wrong:#d9534f;--wrong-bg:#fdecea;--right-bg:#eaf6ef;--line:#e1e3ef;}
+  :root{--bg:#0f1720;--card:#17212b;--card2:#1d2a36;--ink:#eaf2f8;--muted:#9fb3c8;--accent:#4cc9a7;--accent2:#5aa9e6;--warn:#f6c453;--bad:#ef6f6c;--good:#4cc9a7;--line:#2a3b49;}
   *{box-sizing:border-box}
-  body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
-  header{background:linear-gradient(135deg,var(--main),var(--main-d));color:#fff;padding:22px 18px 18px}
-  header h1{margin:0 0 4px;font-size:1.45rem}header p{margin:0;opacity:.92;font-size:.95rem}
-  .home{display:inline-block;margin-top:10px;color:#fff;text-decoration:none;font-size:.85rem;opacity:.9}
-  .wrap{max-width:820px;margin:0 auto;padding:0 14px 60px}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:linear-gradient(135deg,#1b2d4a,#17324b);padding:22px 18px;border-bottom:1px solid var(--line)}
+  header h1{margin:0 0 4px;font-size:1.5rem}
+  header p{margin:0;color:var(--muted);font-size:.92rem}
+  .wrap{max-width:820px;margin:0 auto;padding:16px}
   nav{display:flex;flex-wrap:wrap;gap:8px;position:sticky;top:0;background:var(--bg);padding:12px 0;z-index:5;border-bottom:1px solid var(--line)}
-  nav button{flex:1 1 auto;min-width:120px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 12px;border-radius:10px;font-size:.9rem;font-weight:600;cursor:pointer}
-  nav button.active{background:var(--main);color:#fff;border-color:var(--main)}
-  .panel{display:none}.panel.show{display:block}
-  .notes{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
-  .notes h2{margin:.1em 0 .4em;font-size:1.15rem;color:var(--main-d)}
-  .notes h3{margin:1em 0 .3em;font-size:1rem;color:var(--blue)}
-  .notes ul{margin:.3em 0 .6em;padding-left:1.2em}.notes li{margin:.3em 0}
-  code{background:#eef0fb;padding:1px 6px;border-radius:5px;font-size:.95em}
-  details summary{cursor:pointer;font-weight:700;color:var(--main-d);padding:6px 0}
-  .q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
-  .q .num{font-size:.8rem;color:var(--muted);font-weight:700}
-  .q .stem{font-weight:600;margin:4px 0 12px;font-size:1.05rem}
-  .opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;padding:11px 14px;border-radius:10px;margin:7px 0;cursor:pointer;font-size:.95rem;transition:.12s}
-  .opt:hover{border-color:var(--main)}
-  .opt.correct{background:var(--right-bg);border-color:#2e9e6b;font-weight:600}
-  .opt.wrong{background:var(--wrong-bg);border-color:var(--wrong)}
-  .opt:disabled{cursor:default}
-  .explain{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--accent);font-size:.9rem;display:none}
-  .explain.show{display:block}.explain b{color:var(--main-d)}
-  .scorebar{position:sticky;bottom:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:16px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px rgba(0,0,0,.06)}
-  .scorebar b{color:var(--main-d)}
-  .reset{border:none;background:var(--blue);color:#fff;padding:7px 12px;border-radius:8px;cursor:pointer;font-size:.85rem}
-  .tip{font-size:.85rem;color:var(--muted);margin:6px 2px}
-  .done{background:#2e9e6b;color:#fff;text-align:center;padding:14px;border-radius:12px;margin:14px 0;font-weight:700;display:none}
-  .done.show{display:block}
+  nav button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-size:.82rem;cursor:pointer}
+  nav button.active{background:var(--accent);color:#06211a;border-color:var(--accent);font-weight:600}
+  nav button.final{background:var(--accent2);color:#06211a;border-color:var(--accent2);font-weight:600}
+  section{display:none}
+  section.show{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  h2{font-size:1.25rem;margin:18px 0 6px}
+  h3.sub{font-size:1.05rem;margin:22px 0 6px;color:var(--accent);border-top:1px solid var(--line);padding-top:16px}
+  .tag{display:inline-block;font-size:.72rem;padding:2px 9px;border-radius:999px;margin-left:8px;vertical-align:middle}
+  .tag.weak{background:rgba(239,111,108,.18);color:var(--bad);border:1px solid var(--bad)}
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:12px 0;padding:4px 14px}
+  details summary{cursor:pointer;font-weight:600;padding:10px 0;color:var(--accent)}
+  details h4{margin:14px 0 4px;font-size:1rem;color:var(--accent2)}
+  details ul{margin:6px 0 12px;padding-left:20px}
+  details li{margin:5px 0}
+  .key{color:var(--accent);font-weight:600}
+  .box{background:var(--card2);border-left:3px solid var(--accent2);padding:8px 12px;border-radius:8px;margin:10px 0;font-size:.95rem}
+  .quiz{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+  .q{margin:0 0 6px;font-weight:600}
+  .opts{list-style:none;margin:8px 0 0;padding:0}
+  .opts li{margin:7px 0}
+  .opts button{width:100%;text-align:left;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px 13px;cursor:pointer;font-size:.95rem}
+  .opts button:hover{border-color:var(--accent2)}
+  .opts button.correct{background:rgba(76,201,167,.22);border-color:var(--good)}
+  .opts button.wrong{background:rgba(239,111,108,.18);border-color:var(--bad)}
+  .opts button:disabled{cursor:default;opacity:.95}
+  .fb{margin:8px 0 0;padding:10px 12px;border-radius:8px;font-size:.92rem;display:none}
+  .fb.show{display:block}
+  .fb.ok{background:rgba(76,201,167,.14);border:1px solid var(--good)}
+  .fb.no{background:rgba(246,196,83,.12);border:1px solid var(--warn)}
+  .sa{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+  .sa .q{margin-bottom:8px}
+  .sa textarea{width:100%;min-height:68px;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:.95rem;font-family:inherit;resize:vertical}
+  .sa .reveal{margin-top:8px;background:#23384a;color:#eaf2f8;border:1px solid var(--line);border-radius:10px;padding:9px 13px;cursor:pointer;font-size:.9rem}
+  .sa .model{display:none;margin-top:10px;padding:11px 13px;background:rgba(76,201,167,.12);border:1px solid var(--good);border-radius:10px;font-size:.93rem}
+  .sa .model.show{display:block}
+  .sa .model b{color:var(--accent)}
+  .score{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px;text-align:center}
+  .score b{font-size:1.25rem;color:var(--accent)}
+  .foot{color:var(--muted);font-size:.8rem;text-align:center;padding:24px 0}
+  .hint{font-size:.85rem;color:var(--muted);margin:2px 0 10px}
+  .note{font-size:.82rem;color:var(--warn);margin-top:6px}
+  .rate{margin-top:10px;display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+  .ratelbl{font-size:.82rem;color:var(--muted);margin-right:4px}
+  .ratebtn{background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:.8rem;cursor:pointer}
+  .ratebtn.sel{background:var(--accent);color:#06211a;border-color:var(--accent);font-weight:600}
+  .share{background:var(--card);border:1px solid var(--accent2);border-radius:12px;padding:14px 16px;margin:16px 0}
+  .shareout{width:100%;min-height:150px;margin-top:10px;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:.85rem;font-family:ui-monospace,Menlo,monospace}
 </style>
 </head>
 <body>
 <header>
-  <h1>📐 Integrated Math 1 — Semester 1 Final Prep</h1>
-  <p>Equations, lines, systems &amp; sequences. Read the notes, then take each quiz.</p>
-  <a class="home" href="../index.html">← Back to all subjects</a>
+  <h1>📐 Math Final Prep — Integrated Math 1</h1>
+  <p>Semester 1 review for your make-up final. Four modules, each with notes, lots of practice problems (instant answers + worked explanations), and explain-it short answers. The Practice Final is a fresh random test every time.</p>
 </header>
 <div class="wrap">
   <nav id="nav"></nav>
-
-  <section class="panel" data-panel="notes">
-    <div class="notes">
-      <h2>Formula &amp; rule cheat-sheet</h2>
-      <details open><summary>📖 Tap to toggle</summary>
-      <h3>Solving equations</h3>
-      <ul>
-        <li>Do the <b>same thing to both sides</b>. Undo +/− first, then ×/÷.</li>
-        <li><b>Distribute</b> first if needed: <code>a(b+c)=ab+ac</code>.</li>
-        <li><b>Inequalities:</b> if you multiply or divide by a <b>negative</b>, <b>flip the sign</b>. (e.g., <code>-2x&lt;8 → x&gt;-4</code>)</li>
-      </ul>
-      <h3>Lines (linear functions)</h3>
-      <ul>
-        <li><b>Slope</b> between two points: <code>m = (y₂−y₁)/(x₂−x₁)</code> = rise/run.</li>
-        <li><b>Slope-intercept form:</b> <code>y = mx + b</code> (m = slope, b = y-intercept, the point (0,b)).</li>
-        <li><b>Point-slope form:</b> <code>y − y₁ = m(x − x₁)</code>.</li>
-        <li>Horizontal line slope = <b>0</b>; vertical line slope = <b>undefined</b>.</li>
-        <li><b>Parallel</b> lines → <b>equal</b> slopes. <b>Perpendicular</b> → <b>negative reciprocal</b> slopes.</li>
-      </ul>
-      <h3>Systems of equations</h3>
-      <ul>
-        <li>Solve by <b>graphing, substitution, or elimination</b>. The solution is where lines cross (x,y).</li>
-        <li><b>Parallel</b> lines → <b>no solution</b>. <b>Same line</b> → <b>infinitely many</b> solutions.</li>
-      </ul>
-      <h3>Sequences</h3>
-      <ul>
-        <li><b>Arithmetic</b> = add the same number (common difference d). Rule: <code>aₙ = a₁ + (n−1)d</code>.</li>
-        <li><b>Geometric</b> = multiply by the same number (common ratio r).</li>
-      </ul>
-      </details>
-    </div>
-  </section>
-
-  <section class="panel" data-panel="eq"><div class="quiz" data-quiz="eq"></div></section>
-  <section class="panel" data-panel="lines"><div class="quiz" data-quiz="lines"></div></section>
-  <section class="panel" data-panel="sys"><div class="quiz" data-quiz="sys"></div></section>
-  <section class="panel" data-panel="final">
-    <div class="notes"><h2>🎯 Mixed Practice Final</h2><p class="tip">12 questions across the semester. Work them out on paper first.</p></div>
-    <div class="quiz" data-quiz="final"></div>
-  </section>
+  <div id="content"></div>
+  <div class="foot">Your private study tool 💚 · Works on any device, no login · Tip: do each problem on paper first, then check.</div>
 </div>
-
 <script>
-const BANK={
-  eq:[
-    {q:"Solve: 3x + 5 = 20",o:["x = 5","x = 15","x = 25/3","x = 45"],a:0,e:"3x = 15, so x = 5. Check: 3(5)+5 = 20 ✓"},
-    {q:"Solve: 2(x − 4) = 10",o:["x = 9","x = 7","x = 3","x = 1"],a:0,e:"Distribute or divide: x − 4 = 5, so x = 9."},
-    {q:"Solve: 5x − 3 = 2x + 9",o:["x = 4","x = 2","x = 6","x = 12"],a:0,e:"Subtract 2x: 3x − 3 = 9 → 3x = 12 → x = 4."},
-    {q:"Solve: −2x = 14",o:["x = −7","x = 7","x = −28","x = 12"],a:0,e:"Divide by −2: x = −7."},
-    {q:"Solve: x/4 = 6",o:["x = 24","x = 10","x = 1.5","x = 2"],a:0,e:"Multiply both sides by 4: x = 24."},
-    {q:"Distribute: 4(2x + 3)",o:["8x + 12","8x + 3","6x + 7","2x + 12"],a:0,e:"4·2x = 8x and 4·3 = 12 → 8x + 12."},
-    {q:"Solve the inequality: x + 3 > 7",o:["x > 4","x < 4","x > 10","x < 10"],a:0,e:"Subtract 3: x > 4."},
-    {q:"Solve the inequality: −3x < 9",o:["x > −3","x < −3","x > 3","x < 3"],a:0,e:"Divide by −3 and FLIP the sign: x > −3."},
-    {q:"Solve for y: 2x + y = 10",o:["y = 10 − 2x","y = 2x − 10","y = 10 + 2x","y = 5 − x"],a:0,e:"Subtract 2x from both sides: y = 10 − 2x."},
-    {q:"Which property is shown by a + b = b + a ?",o:["Commutative","Associative","Distributive","Identity"],a:0,e:"Commutative property — order doesn't change the sum."}
+const UNITS = [
+ {
+  id:"m1", label:"1 · Equations & Inequalities", tag:"",
+  title:"Module 1 — Solving Equations & Inequalities",
+  notes:`
+    <h4>Solving equations</h4>
+    <ul>
+      <li>Goal: get the variable alone. Use <span class="key">inverse (opposite) operations</span> and keep the equation <span class="key">balanced</span> (do the same thing to both sides).</li>
+      <li>Inverses: + ↔ − , × ↔ ÷ . Undo addition with subtraction, undo multiplication with division.</li>
+      <li>Multi-step: undo +/− first, then ×/÷. Variables on both sides: move them to one side first.</li>
+    </ul>
+    <h4>Inequalities</h4>
+    <ul>
+      <li>Solve like equations — <span class="key">except</span>: if you multiply or divide BOTH sides by a <span class="key">negative number, FLIP the inequality sign</span>.</li>
+      <li>&lt; and &gt; use an open circle on a number line; ≤ and ≥ use a closed circle.</li>
+    </ul>`,
+  mc:[
+   {q:"Solve: x + 6 = 10",o:["2","4","16","-4"],a:1,e:"Subtract 6 from both sides: x = 4."},
+   {q:"Solve: x - 3 = 8",o:["5","11","-11","24"],a:1,e:"Add 3 to both sides: x = 11."},
+   {q:"Solve: 5x = 35",o:["5","7","30","40"],a:1,e:"Divide both sides by 5: x = 7."},
+   {q:"Solve: x/3 = 9",o:["3","12","27","6"],a:2,e:"Multiply both sides by 3: x = 27."},
+   {q:"Solve: 2x + 1 = 9",o:["3","4","5","8"],a:1,e:"Subtract 1 → 2x = 8; divide by 2 → x = 4."},
+   {q:"Solve: 3x - 4 = 11",o:["5","7","3","15"],a:0,e:"Add 4 → 3x = 15; divide by 3 → x = 5."},
+   {q:"Solve: 4x + 2 = 18",o:["4","5","3","16"],a:0,e:"Subtract 2 → 4x = 16; divide by 4 → x = 4."},
+   {q:"Solve: 2(x + 3) = 14",o:["4","7","11","8"],a:0,e:"Divide by 2 → x + 3 = 7; subtract 3 → x = 4."},
+   {q:"Solve: 5x - 3 = 2x + 9",o:["2","4","6","12"],a:1,e:"Subtract 2x → 3x - 3 = 9; add 3 → 3x = 12; x = 4."},
+   {q:"Solve: 3x + 5 = x + 13",o:["3","4","9","18"],a:1,e:"Subtract x → 2x + 5 = 13; subtract 5 → 2x = 8; x = 4."},
+   {q:"Solve: -2x = 8",o:["-4","4","-16","16"],a:0,e:"Divide by -2 → x = -4."},
+   {q:"Solve: x + 9 = 2",o:["7","-7","11","-11"],a:1,e:"Subtract 9 → x = -7."},
+   {q:"Solve: 6 = x - 4",o:["2","10","-10","24"],a:1,e:"Add 4 → x = 10."},
+   {q:"Combine like terms: 4x + 3x",o:["7","7x","12x","x"],a:1,e:"4x + 3x = 7x."},
+   {q:"Combine like terms: 8x - 5x",o:["3","3x","13x","40x"],a:1,e:"8x - 5x = 3x."},
+   {q:"Distribute: 2(x + 5)",o:["2x+5","2x+10","x+10","2x+7"],a:1,e:"2·x + 2·5 = 2x + 10."},
+   {q:"Distribute: 3(2x - 4)",o:["6x-4","6x-12","5x-12","6x-7"],a:1,e:"3·2x - 3·4 = 6x - 12."},
+   {q:"The inverse of multiplication is…",o:["addition","subtraction","division","squaring"],a:2,e:"Division undoes multiplication."},
+   {q:"To solve 3x = 21, you should…",o:["add 3","subtract 3","divide both sides by 3","multiply by 3"],a:2,e:"Divide by 3 → x = 7."},
+   {q:"To keep an equation balanced, what you do to one side you must…",o:["ignore the other side","do to the other side too","only do to the left","double"],a:1,e:"Both sides must stay equal."},
+   {q:"Solve: x/5 = 4",o:["9","20","1.25","-1"],a:1,e:"Multiply by 5 → x = 20."},
+   {q:"Solve: 7x = 0",o:["7","0","1","-7"],a:1,e:"Divide by 7 → x = 0."},
+   {q:"Solve the inequality: x + 4 > 9",o:["x > 5","x > 13","x < 5","x > -5"],a:0,e:"Subtract 4 → x > 5."},
+   {q:"Solve the inequality: 2x < 10",o:["x < 5","x < 20","x > 5","x < 8"],a:0,e:"Divide by 2 → x < 5."},
+   {q:"Solve the inequality: x - 2 ≥ 6",o:["x ≥ 8","x ≥ 4","x ≤ 8","x ≥ -4"],a:0,e:"Add 2 → x ≥ 8."},
+   {q:"When you divide both sides of an inequality by a NEGATIVE, you must…",o:["keep the sign","flip the inequality sign","add instead","stop"],a:1,e:"Flip the sign when ×/÷ by a negative."},
+   {q:"Solve: -3x > 12",o:["x > 4","x < 4","x > -4","x < -4"],a:3,e:"Divide by -3 and flip → x < -4."},
+   {q:"Solve: -x < 5",o:["x > -5","x < -5","x > 5","x < 5"],a:0,e:"Multiply by -1 and flip → x > -5."},
+   {q:"Solve: 4x - 1 = 15",o:["4","3","16","-4"],a:0,e:"Add 1 → 4x = 16; x = 4."},
+   {q:"Solve: 2x + 2x = 16",o:["4","8","2","16"],a:0,e:"4x = 16; x = 4."},
+   {q:"Solve: 10 - x = 3",o:["7","-7","13","3"],a:0,e:"Subtract 10 → -x = -7; x = 7."},
+   {q:"Solve: (1/2)x = 6",o:["3","12","6","8"],a:1,e:"Multiply by 2 → x = 12."},
+   {q:"A number increased by 7 is 20. The number is…",o:["13","27","7","20"],a:0,e:"x + 7 = 20 → x = 13."},
+   {q:"Twice a number is 18. The number is…",o:["9","36","16","20"],a:0,e:"2x = 18 → x = 9."},
+   {q:"Solve: 5(x - 2) = 20",o:["6","4","2","22"],a:0,e:"Divide by 5 → x - 2 = 4; x = 6."},
+   {q:"Solve: 3x + 2 = 2x + 7",o:["5","9","1","-5"],a:0,e:"Subtract 2x → x + 2 = 7; x = 5."},
+   {q:"The solution to 2x > 6 is…",o:["x > 3","x > 12","x < 3","x = 3"],a:0,e:"Divide by 2 → x > 3."},
+   {q:"Solve: x + 1.5 = 4",o:["2.5","5.5","2","3"],a:0,e:"Subtract 1.5 → x = 2.5."},
+   {q:"Solve: 8x = 24",o:["2","3","16","32"],a:1,e:"Divide by 8 → x = 3."},
+   {q:"Which operation undoes 'subtract 5'?",o:["subtract 5","add 5","multiply by 5","divide by 5"],a:1,e:"Adding 5 undoes subtracting 5."}
   ],
-  lines:[
-    {q:"Find the slope through (1, 2) and (3, 8).",o:["3","2","1/3","6"],a:0,e:"(8−2)/(3−1) = 6/2 = 3."},
-    {q:"In y = 2x + 5, what is the slope?",o:["2","5","2/5","−2"],a:0,e:"In y = mx + b, m = 2 is the slope."},
-    {q:"In y = 2x + 5, what is the y-intercept?",o:["5","2","0","−5"],a:0,e:"b = 5, the point (0, 5)."},
-    {q:"A horizontal line has a slope of:",o:["0","1","undefined","−1"],a:0,e:"Horizontal lines are flat → slope 0."},
-    {q:"A vertical line has a slope that is:",o:["undefined","0","1","−1"],a:0,e:"Vertical lines have no run → slope undefined."},
-    {q:"Write the equation: slope 4, y-intercept −1.",o:["y = 4x − 1","y = −x + 4","y = 4x + 1","y = x − 4"],a:0,e:"y = mx + b → y = 4x − 1."},
-    {q:"Parallel lines have slopes that are:",o:["equal","negative reciprocals","zero","undefined"],a:0,e:"Parallel = same (equal) slope."},
-    {q:"Perpendicular lines have slopes that are:",o:["negative reciprocals","equal","both 0","both 1"],a:0,e:"e.g., 2 and −1/2 are negative reciprocals."},
-    {q:"Which is slope-intercept form?",o:["y = mx + b","ax + by = c","y − y₁ = m(x − x₁)","x = a"],a:0,e:"y = mx + b shows slope (m) and y-intercept (b)."},
-    {q:"Which is point-slope form?",o:["y − y₁ = m(x − x₁)","y = mx + b","ax + by = c","y = b"],a:0,e:"Point-slope uses a point (x₁,y₁) and slope m."}
-  ],
-  sys:[
-    {q:"Solve the system: y = x + 1 and y = 2x − 1",o:["(2, 3)","(1, 2)","(3, 2)","(0, 1)"],a:0,e:"Set equal: x+1 = 2x−1 → x = 2, y = 3."},
-    {q:"Solve: x + y = 10 and x − y = 4",o:["(7, 3)","(3, 7)","(5, 5)","(6, 4)"],a:0,e:"Add the equations: 2x = 14 → x = 7, so y = 3."},
-    {q:"A system whose lines are parallel has:",o:["no solution","one solution","infinitely many solutions","two solutions"],a:0,e:"Parallel lines never cross → no solution."},
-    {q:"A system where both equations are the same line has:",o:["infinitely many solutions","no solution","one solution","exactly two"],a:0,e:"They overlap everywhere → infinitely many solutions."},
-    {q:"Besides graphing, two algebra methods for systems are:",o:["substitution and elimination","FOIL and factoring","slope and intercept","adding and rounding"],a:0,e:"Substitution and elimination."},
-    {q:"Common difference of the sequence 3, 7, 11, 15, …",o:["4","3","7","2"],a:0,e:"Each term adds 4."},
-    {q:"Next term: 5, 8, 11, 14, …",o:["17","16","18","20"],a:0,e:"Add 3 each time → 17."},
-    {q:"The explicit rule for an arithmetic sequence is:",o:["aₙ = a₁ + (n − 1)d","aₙ = a₁ · rⁿ","aₙ = n + d","aₙ = a₁ · d"],a:0,e:"Start value plus (n−1) jumps of size d."},
-    {q:"The sequence 2, 4, 8, 16, … is:",o:["geometric","arithmetic","linear","constant"],a:0,e:"It multiplies by 2 → geometric."},
-    {q:"The common ratio of 2, 4, 8, 16 is:",o:["2","4","1/2","8"],a:0,e:"Each term is ×2."}
-  ],
-  final:[
-    {q:"Solve: 4x + 2 = 18",o:["x = 4","x = 5","x = 3","x = 16"],a:0,e:"4x = 16 → x = 4."},
-    {q:"Slope through (0, 0) and (2, 6):",o:["3","2","6","1/3"],a:0,e:"6/2 = 3."},
-    {q:"In y = −3x + 7, the slope is:",o:["−3","3","7","−7"],a:0,e:"m = −3."},
-    {q:"Solve: −2x > 8",o:["x < −4","x > −4","x < 4","x > 4"],a:0,e:"Divide by −2 and flip: x < −4."},
-    {q:"Solve: 3(x − 2) = 9",o:["x = 5","x = 3","x = 1","x = 9"],a:0,e:"x − 2 = 3 → x = 5."},
-    {q:"The y-intercept of y = 5x − 4 is:",o:["(0, −4)","(−4, 0)","(0, 5)","(5, 0)"],a:0,e:"b = −4 → point (0, −4)."},
-    {q:"Solve the system: y = x and y = −x + 4",o:["(2, 2)","(4, 0)","(0, 4)","(1, 3)"],a:0,e:"x = −x + 4 → 2x = 4 → x = 2, y = 2."},
-    {q:"Common difference of 10, 7, 4, 1, …",o:["−3","3","−7","1"],a:0,e:"Each term subtracts 3."},
-    {q:"Distribute: −2(3x − 5)",o:["−6x + 10","−6x − 10","6x + 10","−6x − 5"],a:0,e:"−2·3x = −6x and −2·(−5) = +10."},
-    {q:"Solve: x/3 + 2 = 5",o:["x = 9","x = 6","x = 15","x = 1"],a:0,e:"x/3 = 3 → x = 9."},
-    {q:"Parallel lines have slopes that are:",o:["equal","negative reciprocals","both 0","opposite"],a:0,e:"Equal slopes = parallel."},
-    {q:"A horizontal line has slope:",o:["0","undefined","1","−1"],a:0,e:"Flat line → slope 0."}
+  sa:[
+   {q:"Solve 2x + 5 = 17 and show each step.",a:"Subtract 5 from both sides: <b>2x = 12</b>. Divide both sides by 2: <b>x = 6</b>."},
+   {q:"Why do you flip the inequality sign when multiplying or dividing by a negative?",a:"Multiplying or dividing by a negative <b>reverses the order of the numbers</b>, so the inequality must flip to stay true. Example: -2x > 6 → divide by -2 and flip → x < -3."},
+   {q:"Solve 3(x - 4) = 9 and show your steps.",a:"Divide by 3: <b>x - 4 = 3</b>. Add 4: <b>x = 7</b>. (Or distribute: 3x - 12 = 9 → 3x = 21 → x = 7.)"},
+   {q:"Solve 4x - 7 = 2x + 5. Show your work.",a:"Subtract 2x: <b>2x - 7 = 5</b>. Add 7: <b>2x = 12</b>. Divide by 2: <b>x = 6</b>."},
+   {q:"What does it mean to keep an equation 'balanced'?",a:"Whatever operation you do to one side, you must do to the <b>other side too</b>, so both sides stay equal."},
+   {q:"Solve the inequality -2x + 3 ≤ 11 and show your steps.",a:"Subtract 3: <b>-2x ≤ 8</b>. Divide by -2 and <b>flip the sign</b>: <b>x ≥ -4</b>."}
   ]
-};
-const TABS=[["notes","📖 Cheat-Sheet"],["eq","Equations"],["lines","Lines & Slope"],["sys","Systems & Sequences"],["final","🎯 Practice Final"]];
-const nav=document.getElementById('nav');const state=load();
-function load(){try{return JSON.parse(localStorage.getItem('math1_prep')||'{}')}catch(e){return {}}}
-function save(){try{localStorage.setItem('math1_prep',JSON.stringify(state))}catch(e){}}
-TABS.forEach(([id,label])=>{const b=document.createElement('button');b.textContent=label;b.dataset.tab=id;b.onclick=()=>show(id);nav.appendChild(b);});
-function show(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('show',p.dataset.panel===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'});location.hash=id;}
-function buildQuiz(container,key){
-  const bank=BANK[key];container.innerHTML='';state[key]=state[key]||{};
-  bank.forEach((item,idx)=>{
-    const card=document.createElement('div');card.className='q';
-    const num=document.createElement('div');num.className='num';num.textContent='Question '+(idx+1)+' of '+bank.length;
-    const stem=document.createElement('div');stem.className='stem';stem.textContent=item.q;
-    card.appendChild(num);card.appendChild(stem);
-    const exp=document.createElement('div');exp.className='explain';
-    item.o.forEach((opt,oi)=>{
-      const btn=document.createElement('button');btn.className='opt';btn.textContent=opt;
-      btn.onclick=()=>{
-        if(btn.disabled)return;const already=state[key][idx]!==undefined;
-        Array.from(card.querySelectorAll('.opt')).forEach((b,bi)=>{b.disabled=true;if(bi===item.a)b.classList.add('correct');if(bi===oi&&oi!==item.a)b.classList.add('wrong');});
-        exp.innerHTML='<b>'+(oi===item.a?'Correct! ':'Not quite. ')+'</b>'+item.e;exp.classList.add('show');
-        if(!already){state[key][idx]=(oi===item.a);save();tally(key,container);}
-      };
-      card.appendChild(btn);
-    });
-    card.appendChild(exp);container.appendChild(card);
+ },
+ {
+  id:"m2", label:"2 · Graphs & Systems", tag:"weak",
+  title:"Module 2 — Linear Graphs & Systems",
+  notes:`
+    <h4>Slope-intercept form: y = mx + b</h4>
+    <ul>
+      <li><span class="key">m</span> = slope (steepness). <span class="key">b</span> = y-intercept (where the line crosses the y-axis, when x = 0).</li>
+      <li><span class="key">Slope</span> = rise ÷ run = (y₂ − y₁) / (x₂ − x₁).</li>
+      <li>Positive slope rises left→right; negative slope falls; <span class="key">horizontal line slope = 0</span>; <span class="key">vertical line slope = undefined</span>.</li>
+    </ul>
+    <h4>Intercepts & forms</h4>
+    <ul>
+      <li><span class="key">x-intercept</span>: set y = 0. <span class="key">y-intercept</span>: set x = 0.</li>
+      <li><span class="key">Standard form</span>: Ax + By = C. To graph, solve for y to get slope-intercept form.</li>
+    </ul>
+    <h4>Systems of inequalities</h4>
+    <ul>
+      <li>Solution = the <span class="key">overlapping shaded region</span>. ≤/≥ → solid boundary line; &lt;/&gt; → dashed line.</li>
+    </ul>`,
+  mc:[
+   {q:"In y = mx + b, m is the…",o:["y-intercept","slope","x-value","origin"],a:1,e:"m = slope."},
+   {q:"In y = mx + b, b is the…",o:["slope","y-intercept","x-intercept","run"],a:1,e:"b = y-intercept."},
+   {q:"What is the slope of y = 3x + 2?",o:["2","3","-3","1/3"],a:1,e:"Slope m = 3."},
+   {q:"What is the y-intercept of y = 3x + 2?",o:["3","2","-2","0"],a:1,e:"b = 2."},
+   {q:"What is the slope of y = -4x + 1?",o:["4","-4","1","-1"],a:1,e:"m = -4."},
+   {q:"Slope = rise over…",o:["run","intercept","y","time"],a:0,e:"Slope = rise/run."},
+   {q:"Find the slope between (0,0) and (2,4).",o:["1","2","4","1/2"],a:1,e:"(4-0)/(2-0) = 2."},
+   {q:"Find the slope between (1,2) and (3,8).",o:["2","3","6","1/3"],a:1,e:"(8-2)/(3-1) = 6/2 = 3."},
+   {q:"A line going up from left to right has a ___ slope.",o:["negative","positive","zero","undefined"],a:1,e:"Rising = positive slope."},
+   {q:"A line going down from left to right has a ___ slope.",o:["positive","negative","zero","undefined"],a:1,e:"Falling = negative slope."},
+   {q:"A horizontal line has a slope of…",o:["1","0","undefined","-1"],a:1,e:"Horizontal = slope 0."},
+   {q:"A vertical line has a slope that is…",o:["0","1","undefined","negative"],a:2,e:"Vertical = undefined slope."},
+   {q:"The y-intercept is where the line crosses the…",o:["x-axis","y-axis","origin only","slope"],a:1,e:"The y-axis."},
+   {q:"To find the x-intercept, set ___ = 0.",o:["x","y","m","b"],a:1,e:"Set y = 0."},
+   {q:"To find the y-intercept, set ___ = 0.",o:["y","x","m","b"],a:1,e:"Set x = 0."},
+   {q:"Standard form of a line looks like…",o:["y = mx + b","Ax + By = C","y = b","x = a"],a:1,e:"Ax + By = C."},
+   {q:"What is the y-intercept of y = -2x + 5?",o:["-2","5","2","-5"],a:1,e:"b = 5."},
+   {q:"What is the slope of the line y = x?",o:["0","1","undefined","-1"],a:1,e:"y = 1x, so slope 1."},
+   {q:"The line y = 7 is…",o:["vertical","horizontal","diagonal up","diagonal down"],a:1,e:"y = constant → horizontal."},
+   {q:"The line x = 4 is…",o:["horizontal","vertical","diagonal","slanted"],a:1,e:"x = constant → vertical."},
+   {q:"Find the slope between (2,3) and (2,7).",o:["0","undefined","2","4"],a:1,e:"Run = 0 → undefined (vertical)."},
+   {q:"Find the slope between (1,5) and (4,5).",o:["0","undefined","5","3"],a:0,e:"Rise = 0 → slope 0 (horizontal)."},
+   {q:"What is the y-intercept of y = (1/2)x - 3?",o:["1/2","-3","3","0"],a:1,e:"b = -3."},
+   {q:"A slope of 2 means for every 1 right, go…",o:["1 up","2 up","2 down","nowhere"],a:1,e:"Rise 2 for run 1."},
+   {q:"A slope of -3 means for every 1 right, go…",o:["3 up","3 down","1 down","nothing"],a:1,e:"Negative slope goes down 3."},
+   {q:"Which equation has slope 5 and y-intercept -1?",o:["y = -1x + 5","y = 5x - 1","y = 5x + 1","y = x - 5"],a:1,e:"m = 5, b = -1."},
+   {q:"The solution to a system of inequalities is…",o:["one point","the overlapping shaded region","the x-intercept","a single line"],a:1,e:"Where both shaded regions overlap."},
+   {q:"≤ or ≥ inequalities use a ___ boundary line.",o:["dashed","solid","red","curved"],a:1,e:"Solid line (points on it count)."},
+   {q:"< or > inequalities use a ___ boundary line.",o:["solid","dashed","thick","double"],a:1,e:"Dashed line (points on it not included)."},
+   {q:"To graph y = mx + b, first plot the…",o:["slope","y-intercept (b)","x-intercept","origin"],a:1,e:"Plot b on the y-axis, then use the slope."},
+   {q:"Put y - 2x = 4 into slope-intercept form.",o:["y = 2x + 4","y = -2x + 4","y = 2x - 4","y = 4x + 2"],a:0,e:"Add 2x → y = 2x + 4."},
+   {q:"What is the slope in 2x + y = 6?",o:["2","-2","6","1"],a:1,e:"Solve for y: y = -2x + 6, slope -2."},
+   {q:"Which point is on the line y = 2x?",o:["(1,2)","(2,1)","(0,3)","(3,0)"],a:0,e:"y = 2(1) = 2, so (1,2)."},
+   {q:"Find the slope between (-1,-2) and (1,2).",o:["1","2","4","0"],a:1,e:"(2-(-2))/(1-(-1)) = 4/2 = 2."},
+   {q:"A line with slope 0 is…",o:["vertical","horizontal","diagonal","undefined"],a:1,e:"Slope 0 = horizontal."},
+   {q:"Where a line crosses the x-axis is the…",o:["y-intercept","x-intercept","slope","origin"],a:1,e:"The x-intercept."},
+   {q:"What is the y-intercept of y = 6x?",o:["6","0","1","-6"],a:1,e:"b = 0 (crosses at origin)."},
+   {q:"If two inequalities have no overlapping region, the system has…",o:["many solutions","no solution","one solution","infinite lines"],a:1,e:"No overlap = no solution."},
+   {q:"Which is steeper: slope 2 or slope 5?",o:["slope 2","slope 5","same","neither"],a:1,e:"Larger slope = steeper."},
+   {q:"A line through (0,3) with slope 4 is…",o:["y = 3x + 4","y = 4x + 3","y = 4x - 3","y = 3x - 4"],a:1,e:"m = 4, b = 3 → y = 4x + 3."}
+  ],
+  sa:[
+   {q:"Explain what slope and y-intercept mean in y = mx + b.",a:"<b>Slope (m)</b> is steepness — rise over run, how much y changes per step in x. <b>Y-intercept (b)</b> is where the line crosses the y-axis (y when x = 0)."},
+   {q:"How do you find the slope between two points?",a:"Slope = <b>rise ÷ run = (y₂ − y₁)/(x₂ − x₁)</b> — the change in y over the change in x."},
+   {q:"Find the slope between (2, 1) and (6, 9). Show your work.",a:"Slope = (9 − 1)/(6 − 2) = 8/4 = <b>2</b>."},
+   {q:"What is the difference between a solid and a dashed boundary line?",a:"<b>Solid</b> is for ≤ or ≥ (points on the line are included). <b>Dashed</b> is for < or > (points on the line are NOT included)."},
+   {q:"How do you graph a line in slope-intercept form?",a:"Plot the <b>y-intercept (b)</b> on the y-axis first, then use the <b>slope (rise/run)</b> to step to the next point and draw the line."},
+   {q:"What does the solution to a system of inequalities look like on a graph?",a:"It is the <b>region where both shaded areas overlap</b> — every point there satisfies both inequalities."}
+  ]
+ },
+ {
+  id:"m3", label:"3 · Sequences & Functions", tag:"",
+  title:"Module 3 — Sequences & Functions",
+  notes:`
+    <h4>Sequences</h4>
+    <ul>
+      <li><span class="key">Arithmetic</span>: ADD the same number each time (the <span class="key">common difference</span>). Ex: 2, 5, 8, 11 (+3).</li>
+      <li><span class="key">Geometric</span>: MULTIPLY by the same number each time (the <span class="key">common ratio</span>). Ex: 3, 6, 12, 24 (×2).</li>
+    </ul>
+    <h4>Functions</h4>
+    <ul>
+      <li>A <span class="key">function</span> gives each input exactly ONE output. Test a graph with the <span class="key">vertical line test</span> (a vertical line can touch it only once).</li>
+      <li><span class="key">f(x)</span> notation: x is the input. f(3) means plug in 3. <span class="key">Domain</span> = all inputs (x). <span class="key">Range</span> = all outputs (y).</li>
+    </ul>`,
+  mc:[
+   {q:"In an arithmetic sequence, you ___ the same number each time.",o:["multiply by","add","divide by","square"],a:1,e:"Arithmetic = add the common difference."},
+   {q:"In a geometric sequence, you ___ by the same number each time.",o:["add","subtract","multiply","divide into"],a:2,e:"Geometric = multiply by the common ratio."},
+   {q:"Find the next term: 2, 5, 8, 11, …",o:["12","13","14","15"],a:2,e:"Add 3 → 14."},
+   {q:"The common difference of 4, 7, 10, 13 is…",o:["3","4","7","-3"],a:0,e:"Each term adds 3."},
+   {q:"Find the next term: 3, 6, 12, 24, …",o:["36","48","30","26"],a:1,e:"Multiply by 2 → 48."},
+   {q:"The common ratio of 2, 6, 18, 54 is…",o:["2","3","4","6"],a:1,e:"Each term ×3."},
+   {q:"Is 5, 10, 15, 20 arithmetic or geometric?",o:["geometric","arithmetic","neither","both"],a:1,e:"Adds 5 each time → arithmetic."},
+   {q:"Is 1, 2, 4, 8 arithmetic or geometric?",o:["arithmetic","geometric","neither","both"],a:1,e:"Multiplies by 2 → geometric."},
+   {q:"Find the next term: 20, 15, 10, 5, …",o:["0","-5","1","10"],a:0,e:"Subtract 5 → 0."},
+   {q:"The common difference of 20, 15, 10 is…",o:["5","-5","10","-10"],a:1,e:"Each term subtracts 5 (difference -5)."},
+   {q:"A function gives each input exactly ___ output(s).",o:["two","one","zero","many"],a:1,e:"Exactly one output per input."},
+   {q:"In f(x), x is the…",o:["output","input","slope","answer"],a:1,e:"x is the input."},
+   {q:"If f(x) = 2x + 1, find f(3).",o:["5","6","7","9"],a:2,e:"2(3) + 1 = 7."},
+   {q:"If f(x) = x - 4, find f(10).",o:["6","14","-6","4"],a:0,e:"10 - 4 = 6."},
+   {q:"If f(x) = 3x, find f(0).",o:["3","0","1","-3"],a:1,e:"3(0) = 0."},
+   {q:"The set of all inputs (x-values) is the…",o:["range","domain","slope","ratio"],a:1,e:"Domain = inputs."},
+   {q:"The set of all outputs (y-values) is the…",o:["domain","range","input","x"],a:1,e:"Range = outputs."},
+   {q:"The vertical line test checks whether a graph is a…",o:["line","function","sequence","circle"],a:1,e:"It tests for a function."},
+   {q:"If a vertical line crosses a graph twice, the graph is…",o:["a function","not a function","linear","geometric"],a:1,e:"Two outputs for one input → not a function."},
+   {q:"If f(x) = 5x - 2, find f(2).",o:["8","10","3","12"],a:0,e:"5(2) - 2 = 8."},
+   {q:"Find the 5th term of 2, 4, 6, 8, …",o:["9","10","12","16"],a:1,e:"Add 2 each time → 10."},
+   {q:"Find the next term: 100, 50, 25, …",o:["10","12.5","0","20"],a:1,e:"Multiply by 1/2 → 12.5."},
+   {q:"The common ratio of 81, 27, 9, 3 is…",o:["3","1/3","-3","9"],a:1,e:"Each term × 1/3."},
+   {q:"If f(x) = x², find f(4).",o:["8","16","4","12"],a:1,e:"4² = 16."},
+   {q:"If f(x) = x + 7, find f(-3).",o:["4","10","-4","-10"],a:0,e:"-3 + 7 = 4."},
+   {q:"Which is a function?",o:["a graph passing the vertical line test","a vertical line crossing a graph twice","any circle","none"],a:0,e:"Passing the vertical line test = a function."},
+   {q:"Next term after 7, 14, 28, 56 (geometric):",o:["70","112","84","62"],a:1,e:"×2 → 112."},
+   {q:"The common difference is found by…",o:["multiplying terms","subtracting a term from the next","dividing terms","adding all"],a:1,e:"Subtract consecutive terms."},
+   {q:"The common ratio is found by…",o:["subtracting terms","dividing a term by the previous","adding terms","counting"],a:1,e:"Divide consecutive terms."},
+   {q:"f(x) = 4x + 1. What is f(5)?",o:["20","21","9","16"],a:1,e:"4(5) + 1 = 21."},
+   {q:"Domain refers to the ___ values.",o:["y","x","slope","output"],a:1,e:"Domain = x (inputs)."},
+   {q:"Range refers to the ___ values.",o:["x","y","input","difference"],a:1,e:"Range = y (outputs)."},
+   {q:"Find the next two terms: 1, 4, 7, 10, …",o:["12, 14","13, 16","11, 12","14, 18"],a:1,e:"Add 3 → 13, 16."},
+   {q:"Is 3, 3, 3, 3 arithmetic?",o:["yes, common difference 0","no","it is geometric only","undefined"],a:0,e:"Adds 0 each time → arithmetic (d = 0)."},
+   {q:"If f(x) = 10 - x, find f(4).",o:["6","14","-6","4"],a:0,e:"10 - 4 = 6."},
+   {q:"A sequence that multiplies by 1/2 each time is…",o:["arithmetic","geometric","a function only","random"],a:1,e:"Multiplying → geometric."},
+   {q:"What is f(1) if f(x) = 6x - 6?",o:["0","6","12","-6"],a:0,e:"6(1) - 6 = 0."},
+   {q:"The 'output' of a function is also called the…",o:["domain","range value","input","x"],a:1,e:"Output = range value (y)."},
+   {q:"Find the common difference: -2, 1, 4, 7",o:["3","-3","2","1"],a:0,e:"Each term adds 3."},
+   {q:"Which sequence is geometric?",o:["2, 4, 6, 8","3, 9, 27, 81","1, 2, 3, 4","5, 10, 15"],a:1,e:"3, 9, 27, 81 multiplies by 3."}
+  ],
+  sa:[
+   {q:"What is the difference between an arithmetic and a geometric sequence?",a:"<b>Arithmetic</b> ADDS the same number (common difference) each term. <b>Geometric</b> MULTIPLIES by the same number (common ratio) each term."},
+   {q:"Find the common difference and next term of 5, 9, 13, 17.",a:"Common difference = <b>4</b>. Next term = 17 + 4 = <b>21</b>."},
+   {q:"Find the common ratio and next term of 2, 8, 32.",a:"Common ratio = <b>4</b> (each ×4). Next term = 32 × 4 = <b>128</b>."},
+   {q:"What makes a relation a function, and how do you test a graph?",a:"Each input (x) must have <b>exactly one output (y)</b>. On a graph, use the <b>vertical line test</b>: if a vertical line hits the graph more than once, it is NOT a function."},
+   {q:"If f(x) = 3x + 2, find f(4). Show your work.",a:"f(4) = 3(4) + 2 = 12 + 2 = <b>14</b>."},
+   {q:"What is the difference between domain and range?",a:"<b>Domain</b> = all input values (x). <b>Range</b> = all output values (y)."}
+  ]
+ },
+ {
+  id:"m4", label:"4 · Exponents", tag:"weak",
+  title:"Module 4 — Exponents & Order of Operations",
+  notes:`
+    <h4>What exponents mean</h4>
+    <ul><li>An exponent is repeated multiplication: 2³ = 2 · 2 · 2 = 8. The base is multiplied by itself that many times.</li></ul>
+    <h4>Exponent rules (same base)</h4>
+    <ul>
+      <li><span class="key">Product</span>: xᵃ · xᵇ = x^(a+b) → ADD exponents.</li>
+      <li><span class="key">Quotient</span>: xᵃ ÷ xᵇ = x^(a−b) → SUBTRACT exponents.</li>
+      <li><span class="key">Power of a power</span>: (xᵃ)ᵇ = x^(a·b) → MULTIPLY exponents.</li>
+      <li><span class="key">Zero exponent</span>: x⁰ = 1 (any nonzero base). <span class="key">Negative exponent</span>: x⁻ⁿ = 1/xⁿ (reciprocal).</li>
+    </ul>
+    <h4>Order of operations (PEMDAS)</h4>
+    <ul><li><span class="key">P</span>arentheses → <span class="key">E</span>xponents → <span class="key">M</span>ultiply/<span class="key">D</span>ivide (left to right) → <span class="key">A</span>dd/<span class="key">S</span>ubtract (left to right).</li></ul>`,
+  mc:[
+   {q:"What does 2³ mean?",o:["2×3","2×2×2","3×3","2+2+2"],a:1,e:"2³ = 2·2·2 = 8."},
+   {q:"Evaluate 2³.",o:["6","8","9","5"],a:1,e:"2·2·2 = 8."},
+   {q:"Evaluate 3².",o:["6","9","5","8"],a:1,e:"3·3 = 9."},
+   {q:"Evaluate 5⁰.",o:["0","1","5","none"],a:1,e:"Any nonzero base to the 0 power = 1."},
+   {q:"Any nonzero number to the 0 power equals…",o:["0","1","itself","undefined"],a:1,e:"x⁰ = 1."},
+   {q:"x² · x³ = …",o:["x⁵","x⁶","x¹","2x⁵"],a:0,e:"Add exponents: 2+3 = 5."},
+   {q:"When multiplying powers with the same base, you ___ the exponents.",o:["multiply","add","subtract","divide"],a:1,e:"Add them."},
+   {q:"When dividing powers with the same base, you ___ the exponents.",o:["add","subtract","multiply","divide"],a:1,e:"Subtract them."},
+   {q:"x⁷ ÷ x² = …",o:["x⁵","x⁹","x³","x¹⁴"],a:0,e:"Subtract exponents: 7-2 = 5."},
+   {q:"(x²)³ = …",o:["x⁵","x⁶","x⁸","x²³"],a:1,e:"Multiply exponents: 2·3 = 6."},
+   {q:"To raise a power to a power, you ___ the exponents.",o:["add","subtract","multiply","divide"],a:2,e:"Multiply them."},
+   {q:"x⁻² = …",o:["-x²","1/x²","x²","-2x"],a:1,e:"Negative exponent = reciprocal: 1/x²."},
+   {q:"A negative exponent means take the…",o:["opposite","reciprocal (1 over it)","square root","negative"],a:1,e:"x⁻ⁿ = 1/xⁿ."},
+   {q:"Evaluate 10².",o:["20","100","12","1000"],a:1,e:"10·10 = 100."},
+   {q:"Evaluate 4².",o:["8","16","6","12"],a:1,e:"4·4 = 16."},
+   {q:"Evaluate 2⁴.",o:["8","16","6","32"],a:1,e:"2·2·2·2 = 16."},
+   {q:"x³ · x = …",o:["x³","x⁴","x²","2x³"],a:1,e:"x = x¹, so 3+1 = 4 → x⁴."},
+   {q:"x⁵ ÷ x⁵ = …",o:["0","1","x","x¹⁰"],a:1,e:"5-5 = 0 → x⁰ = 1."},
+   {q:"(2x)² = …",o:["2x²","4x²","2x","4x"],a:1,e:"Square both: 2²·x² = 4x²."},
+   {q:"Evaluate 3³.",o:["9","27","6","12"],a:1,e:"3·3·3 = 27."},
+   {q:"Evaluate: 2 + 3 × 4",o:["20","14","24","9"],a:1,e:"Multiply first: 3×4=12, then +2 = 14."},
+   {q:"Evaluate: (2 + 3) × 4",o:["14","20","24","9"],a:1,e:"Parentheses first: 5×4 = 20."},
+   {q:"Evaluate: 2 × 3²",o:["36","18","12","6"],a:1,e:"Exponent first: 3²=9, then ×2 = 18."},
+   {q:"In PEMDAS, what comes first?",o:["Multiplication","Parentheses","Addition","Exponents"],a:1,e:"Parentheses first."},
+   {q:"After parentheses, PEMDAS does…",o:["addition","exponents","subtraction","division only"],a:1,e:"Exponents come next."},
+   {q:"x⁴ · x⁰ = …",o:["x⁴","x⁰","0","x⁵"],a:0,e:"x⁰ = 1, so x⁴ · 1 = x⁴."},
+   {q:"Evaluate 6².",o:["12","36","18","62"],a:1,e:"6·6 = 36."},
+   {q:"(x³)² = …",o:["x⁵","x⁶","x⁹","x¹"],a:1,e:"3·2 = 6 → x⁶."},
+   {q:"y⁵ · y² = …",o:["y⁷","y¹⁰","y³","y²⁵"],a:0,e:"Add: 5+2 = 7 → y⁷."},
+   {q:"y⁸ ÷ y³ = …",o:["y⁵","y¹¹","y²","y²⁴"],a:0,e:"Subtract: 8-3 = 5 → y⁵."},
+   {q:"Evaluate: 10 - 2 × 3",o:["24","4","8","6"],a:1,e:"Multiply first: 2×3=6, then 10-6 = 4."},
+   {q:"2⁻¹ = …",o:["-2","1/2","2","0"],a:1,e:"Reciprocal of 2 = 1/2."},
+   {q:"Evaluate: 4 + 2²",o:["12","8","36","10"],a:1,e:"Exponent first: 2²=4, then 4+4 = 8."},
+   {q:"Evaluate: (3 + 1)²",o:["16","7","10","8"],a:0,e:"Parentheses first: 4² = 16."},
+   {q:"x · x · x · x = …",o:["4x","x⁴","x⁴ⁿ","x+4"],a:1,e:"Four factors of x → x⁴."},
+   {q:"Evaluate 1⁵.",o:["5","1","0","15"],a:1,e:"1 to any power = 1."},
+   {q:"Evaluate 0⁴.",o:["0","1","4","undefined"],a:0,e:"0 times itself = 0."},
+   {q:"(ab)³ = …",o:["ab³","a³b³","a³b","3ab"],a:1,e:"Each factor cubed: a³b³."},
+   {q:"Simplify x⁶ ÷ x",o:["x⁵","x⁶","x⁷","x"],a:0,e:"x = x¹, so 6-1 = 5 → x⁵."},
+   {q:"Evaluate: 5 × 2 + 3",o:["25","13","16","10"],a:1,e:"Multiply first: 10, then +3 = 13."}
+  ],
+  sa:[
+   {q:"Explain the rule for multiplying powers with the same base, with an example.",a:"<b>Add the exponents</b>: xᵃ · xᵇ = x^(a+b). Example: x² · x³ = x⁵."},
+   {q:"Explain the rule for dividing powers with the same base, with an example.",a:"<b>Subtract the exponents</b>: xᵃ ÷ xᵇ = x^(a−b). Example: x⁷ ÷ x² = x⁵."},
+   {q:"What does a zero exponent equal, and why? Give an example.",a:"Any nonzero number to the zero power = <b>1</b> (e.g., 5⁰ = 1). It follows from the division rule: xⁿ ÷ xⁿ = x⁰ = 1."},
+   {q:"What does a negative exponent mean? Rewrite x⁻³.",a:"A negative exponent means take the <b>reciprocal</b>: x⁻ⁿ = 1/xⁿ. So x⁻³ = <b>1/x³</b>."},
+   {q:"Use PEMDAS to evaluate 3 + 4 × 2². Show your steps.",a:"Exponent first: 2² = 4. Multiply: 4 × 4 = 16. Add: 3 + 16 = <b>19</b>."},
+   {q:"Explain the power-of-a-power rule and simplify (x³)².",a:"<b>Multiply the exponents</b>: (xᵃ)ᵇ = x^(a·b). So (x³)² = <b>x⁶</b>."}
+  ]
+ }
+];
+
+/* a short dedicated final pool (extra mixed problems) */
+const FINAL_MC = [
+ {q:"Solve: 3x + 4 = 19",o:["5","7","3","15"],a:0,e:"3x = 15 → x = 5."},
+ {q:"Solve the inequality: -2x < 8",o:["x > -4","x < -4","x > 4","x < 4"],a:0,e:"Divide by -2 and flip → x > -4."},
+ {q:"Slope of y = -5x + 2?",o:["2","-5","5","-2"],a:1,e:"m = -5."},
+ {q:"Slope between (0,1) and (2,5)?",o:["1","2","4","3"],a:1,e:"(5-1)/(2-0) = 2."},
+ {q:"Next term: 4, 8, 16, 32, …",o:["48","64","40","36"],a:1,e:"×2 → 64."},
+ {q:"Common difference of 10, 7, 4, 1?",o:["3","-3","-1","7"],a:1,e:"Subtracts 3 → difference -3."},
+ {q:"If f(x) = 2x - 5, f(6) = ?",o:["7","17","1","12"],a:0,e:"2(6) - 5 = 7."},
+ {q:"x³ · x⁴ = ?",o:["x⁷","x¹²","x¹","x⁷ⁿ"],a:0,e:"Add exponents → x⁷."},
+ {q:"(x⁴)² = ?",o:["x⁶","x⁸","x²","x¹⁶"],a:1,e:"Multiply → x⁸."},
+ {q:"Evaluate: 2 + 6 ÷ 2",o:["4","5","1","8"],a:1,e:"Divide first: 6÷2=3, then 2+3 = 5."},
+ {q:"y-intercept of y = 4x - 9?",o:["4","-9","9","0"],a:1,e:"b = -9."},
+ {q:"A vertical line has a slope that is…",o:["0","1","undefined","negative"],a:2,e:"Undefined."},
+ {q:"Is 2, 6, 18, 54 arithmetic or geometric?",o:["arithmetic","geometric","neither","both"],a:1,e:"×3 each time → geometric."},
+ {q:"5⁰ = ?",o:["0","1","5","25"],a:1,e:"Zero exponent → 1."},
+ {q:"Solve: x/4 = 5",o:["9","20","1.25","1"],a:1,e:"×4 → x = 20."},
+ {q:"Domain is the set of all ___ values.",o:["y","x","slope","output"],a:1,e:"Inputs (x)."},
+ {q:"Evaluate: 3²  + 1",o:["7","10","9","4"],a:1,e:"3²=9, +1 = 10."},
+ {q:"Solve: 2x - 6 = 0",o:["3","-3","6","12"],a:0,e:"2x = 6 → x = 3."},
+ {q:"Which line is horizontal?",o:["x = 2","y = 2","y = 2x","y = x"],a:1,e:"y = constant → horizontal."},
+ {q:"x⁹ ÷ x⁴ = ?",o:["x⁵","x¹³","x³","x⁵ⁿ"],a:0,e:"Subtract → x⁵."}
+];
+const FINAL_SA = [
+ {q:"Solve 5x - 3 = 2x + 12 and show your work.",a:"Subtract 2x: 3x - 3 = 12. Add 3: 3x = 15. Divide by 3: <b>x = 5</b>."},
+ {q:"Explain how to find the slope and y-intercept of y = -3x + 7.",a:"The <b>slope is -3</b> (the coefficient of x) and the <b>y-intercept is 7</b> (the constant, where it crosses the y-axis)."},
+ {q:"What is the difference between arithmetic and geometric sequences? Give an example of each.",a:"<b>Arithmetic</b> adds a common difference (e.g., 2, 5, 8 — adds 3). <b>Geometric</b> multiplies by a common ratio (e.g., 2, 6, 18 — ×3)."},
+ {q:"If f(x) = 4x - 1, find f(3) and show your work.",a:"f(3) = 4(3) - 1 = 12 - 1 = <b>11</b>."},
+ {q:"State the product, quotient, and power rules for exponents.",a:"<b>Product</b>: xᵃ·xᵇ = x^(a+b) (add). <b>Quotient</b>: xᵃ÷xᵇ = x^(a−b) (subtract). <b>Power of a power</b>: (xᵃ)ᵇ = x^(a·b) (multiply)."},
+ {q:"Use PEMDAS to evaluate 2 + 3 × 4² and show your steps.",a:"Exponent: 4² = 16. Multiply: 3 × 16 = 48. Add: 2 + 48 = <b>50</b>."},
+ {q:"Why must you flip the inequality sign when dividing by a negative? Give an example.",a:"Dividing by a negative reverses the number order, so the sign flips to stay true. Example: -2x > 10 → x < -5."}
+];
+
+/* ===== engine ===== */
+const encourage=["Nice — got it. 💪","Yes! Keep going.","Correct. 🎯","That is right.","Exactly."];
+const kind=["Not quite — here is how:","Close! Here is the work:","No worries — common slip:","Almost — check this:"];
+function makeMC(questions, host, collector){
+  let answered=0, correct=0; const total=questions.length;
+  if(collector){ collector.missed=[]; collector.total=total; }
+  questions.forEach((item,qi)=>{
+    const wrap=document.createElement('div'); wrap.className='quiz';
+    const q=document.createElement('p'); q.className='q'; q.textContent=(qi+1)+'. '+item.q; wrap.appendChild(q);
+    const ul=document.createElement('ul'); ul.className='opts'; const fb=document.createElement('div'); fb.className='fb';
+    item.o.forEach((opt,oi)=>{ const li=document.createElement('li'); const b=document.createElement('button'); b.textContent=opt;
+      b.onclick=()=>{ if(b.disabled) return; Array.from(ul.querySelectorAll('button')).forEach(x=>x.disabled=true); answered++;
+        if(oi===item.a){ b.classList.add('correct'); correct++; fb.className='fb ok show'; fb.textContent='✅ '+encourage[Math.floor(Math.random()*encourage.length)]+' '+item.e; }
+        else{ b.classList.add('wrong'); ul.querySelectorAll('button')[item.a].classList.add('correct'); fb.className='fb no show'; fb.textContent='💡 '+kind[Math.floor(Math.random()*kind.length)]+' '+item.e; if(collector) collector.missed.push(item.q); }
+        updateScore(); };
+      li.appendChild(b); ul.appendChild(li); });
+    wrap.appendChild(ul); wrap.appendChild(fb); host.appendChild(wrap);
   });
-  const bar=document.createElement('div');bar.className='scorebar';bar.innerHTML='<span>Score: <b class="sc">0</b> / '+bank.length+'</span>';
-  const rs=document.createElement('button');rs.className='reset';rs.textContent='Reset this quiz';rs.onclick=()=>{state[key]={};save();buildQuiz(container,key);};
-  bar.appendChild(rs);container.appendChild(bar);
-  const done=document.createElement('div');done.className='done';container.appendChild(done);tally(key,container);
+  const sc=document.createElement('div'); sc.className='score'; host.appendChild(sc);
+  function updateScore(){ sc.innerHTML = answered===total
+    ? 'Score: <b>'+correct+' / '+total+'</b> ('+Math.round(correct/total*100)+'%) — '+(correct===total?'Perfect! 🌟':correct/total>=0.8?'Great work! 💚':correct/total>=0.6?'Solid — review the misses and retake.':'Good effort — reread the notes and try again.')
+    : 'Progress: '+answered+' / '+total+' answered'; }
+  updateScore();
+  const redo=document.createElement('button'); redo.textContent='↻ Retake'; redo.style.cssText='margin-top:10px;background:#1d2a36;color:#eaf2f8;border:1px solid #2a3b49;border-radius:10px;padding:9px 14px;cursor:pointer';
+  redo.onclick=()=>{ host.innerHTML=''; makeMC(questions, host, collector); }; host.appendChild(redo);
 }
-function tally(key,container){
-  const ans=state[key]||{};let correct=0,answered=0;Object.values(ans).forEach(v=>{answered++;if(v)correct++;});
-  const sc=container.querySelector('.sc');if(sc)sc.textContent=correct;
-  const total=BANK[key].length;const done=container.querySelector('.done');
-  if(answered===total){done.classList.add('show');const pct=Math.round(correct/total*100);done.textContent='✅ Finished! '+correct+'/'+total+' ('+pct+'%). '+(pct>=80?'Great work!':'Review the misses and retry.');}
-  else if(done){done.classList.remove('show');}
+function makeSA(items, host, collector){
+  if(collector) collector.sa=[];
+  items.forEach((item,i)=>{
+    const wrap=document.createElement('div'); wrap.className='sa';
+    const q=document.createElement('p'); q.className='q'; q.textContent=(i+1)+'. '+item.q; wrap.appendChild(q);
+    const ta=document.createElement('textarea'); ta.placeholder='Work it out here first…'; wrap.appendChild(ta);
+    const btn=document.createElement('button'); btn.className='reveal'; btn.textContent='Show worked answer';
+    const model=document.createElement('div'); model.className='model'; model.innerHTML='<b>Answer:</b> '+item.a;
+    btn.onclick=()=>{ model.classList.toggle('show'); btn.textContent = model.classList.contains('show')?'Hide answer':'Show worked answer'; };
+    wrap.appendChild(btn); wrap.appendChild(model);
+    if(collector){ const rate=document.createElement('div'); rate.className='rate';
+      const lbl=document.createElement('span'); lbl.className='ratelbl'; lbl.textContent='How did you do?'; rate.appendChild(lbl);
+      [["Got it","got"],["Shaky","shaky"],["Missed it","missed"]].forEach(pair=>{ const rb=document.createElement('button'); rb.className='ratebtn'; rb.textContent=pair[0];
+        rb.onclick=()=>{ collector.sa[i]={q:item.q, r:pair[1]}; Array.from(rate.querySelectorAll('.ratebtn')).forEach(x=>x.classList.remove('sel')); rb.classList.add('sel'); }; rate.appendChild(rb); });
+      wrap.appendChild(rate); }
+    host.appendChild(wrap);
+  });
 }
-document.querySelectorAll('.quiz').forEach(c=>buildQuiz(c,c.dataset.quiz));
-const start=(location.hash||'').replace('#','');show(TABS.some(t=>t[0]===start)?start:'notes');
-window.addEventListener('hashchange',()=>{const h=location.hash.replace('#','');if(TABS.some(t=>t[0]===h))show(h);});
+const nav=document.getElementById('nav'), content=document.getElementById('content');
+function show(id){ document.querySelectorAll('#content section').forEach(s=>s.classList.toggle('show', s.id==='sec-'+id));
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active', b.dataset.id===id)); window.scrollTo({top:0,behavior:'smooth'}); }
+UNITS.forEach(u=>{
+  const b=document.createElement('button'); b.textContent = u.tag==='weak'? u.label+' ⚠️' : u.label; b.dataset.id=u.id; b.onclick=()=>show(u.id); nav.appendChild(b);
+  const sec=document.createElement('section'); sec.id='sec-'+u.id;
+  const tag=u.tag==='weak'?'<span class="tag weak">focus here</span>':'';
+  sec.innerHTML='<h2>'+u.title+tag+'</h2>'+
+    '<details open><summary>📖 Notes (tap to open/close)</summary>'+u.notes+'</details>'+
+    '<h3 class="sub">✍️ Explain-it practice ('+u.sa.length+')</h3><p class="hint">Work it out, then reveal the answer.</p><div id="sa-'+u.id+'"></div>'+
+    '<h3 class="sub">⚡ Practice problems ('+u.mc.length+')</h3><div id="mc-'+u.id+'"></div>';
+  content.appendChild(sec);
+  makeSA(u.sa, document.getElementById('sa-'+u.id));
+  makeMC(u.mc, document.getElementById('mc-'+u.id));
+});
+const fbtn=document.createElement('button'); fbtn.textContent='🎯 Practice Final'; fbtn.className='final'; fbtn.dataset.id='final'; fbtn.onclick=()=>show('final'); nav.appendChild(fbtn);
+const fsec=document.createElement('section'); fsec.id='sec-final';
+fsec.innerHTML='<h2>🎯 Practice Final Exam</h2>'+
+  '<p class="hint">A full-length cumulative test that is <b>different every time</b> — a fresh random mix of ~50 problems from all modules, with answer choices shuffled. Tap <b>New practice final</b> for a brand-new one.</p>'+
+  '<p class="note">Practice written to match your course — not your teacher\'s actual exam. The real make-up is worded differently but covers these same skills.</p>'+
+  '<button id="newfinal" class="reveal" style="margin-bottom:6px">🔄 New practice final</button>'+
+  '<h3 class="sub">✍️ Short answer</h3><div id="sa-final"></div>'+
+  '<h3 class="sub">⚡ Multiple choice</h3><div id="mc-final"></div>';
+content.appendChild(fsec);
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function shuffleOpts(item){ var sh=shuffle(item.o.map(function(_,i){return i;})); return {q:item.q,o:sh.map(function(i){return item.o[i];}),a:sh.indexOf(item.a),e:item.e}; }
+var poolMC=[]; UNITS.forEach(function(u){ u.mc.forEach(function(q){ poolMC.push(q); }); }); FINAL_MC.forEach(function(q){ poolMC.push(q); });
+var poolSA=[]; UNITS.forEach(function(u){ u.sa.forEach(function(q){ poolSA.push(q); }); }); FINAL_SA.forEach(function(q){ poolSA.push(q); });
+var finalMC={missed:[],total:0}, finalSA={sa:[]};
+var FINAL_MC_N=50, FINAL_SA_N=12;
+function renderFinal(){
+  var saHost=document.getElementById('sa-final'); saHost.innerHTML='';
+  var mcHost=document.getElementById('mc-final'); mcHost.innerHTML='';
+  makeSA(shuffle(poolSA).slice(0,FINAL_SA_N), saHost, finalSA);
+  makeMC(shuffle(poolMC).slice(0,Math.min(FINAL_MC_N,poolMC.length)).map(shuffleOpts), mcHost, finalMC);
+}
+renderFinal();
+var nf=document.getElementById('newfinal'); if(nf) nf.onclick=function(){ renderFinal(); };
+function buildShare(){
+  const sec=document.getElementById('sec-final');
+  const box=document.createElement('div'); box.className='share';
+  box.innerHTML='<h3 class="sub">📤 Save / share my score</h3><p class="hint">Build a summary of how you did, then send it to your mom — she will turn your weak spots into a follow-up study guide.</p>';
+  const btn=document.createElement('button'); btn.className='reveal'; btn.textContent='📋 Build my results';
+  const copy=document.createElement('button'); copy.className='reveal'; copy.textContent='Copy to clipboard'; copy.style.display='none'; copy.style.marginLeft='8px';
+  const out=document.createElement('textarea'); out.className='shareout'; out.readOnly=true; out.style.display='none';
+  btn.onclick=()=>{
+    const got=finalSA.sa.filter(s=>s&&s.r==='got').length, shaky=finalSA.sa.filter(s=>s&&s.r==='shaky').length, missed=finalSA.sa.filter(s=>s&&s.r==='missed').length;
+    let r='My Math Practice Final results\n';
+    r+='Multiple choice: '+(finalMC.total-finalMC.missed.length)+' / '+finalMC.total+'\n';
+    if(finalMC.missed.length){ r+='Problems missed:\n'; finalMC.missed.forEach(m=>{ r+='  - '+m+'\n'; }); } else { r+='MC: all correct!\n'; }
+    r+='\nShort-answer self-check: '+got+' got it, '+shaky+' shaky, '+missed+' missed\n';
+    finalSA.sa.forEach(s=>{ if(s&&(s.r==='shaky'||s.r==='missed')){ r+='  ['+s.r+'] '+s.q+'\n'; } });
+    out.value=r; out.style.display='block'; copy.style.display='inline-block';
+  };
+  copy.onclick=()=>{ out.select(); try{document.execCommand('copy'); copy.textContent='Copied! ✓';}catch(e){copy.textContent='Select all & copy';} };
+  box.appendChild(btn); box.appendChild(copy); box.appendChild(out); sec.appendChild(box);
+}
+buildShare();
+show('m1');
 </script>
 </body>
 </html>
