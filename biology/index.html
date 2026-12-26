@@ -57,6 +57,12 @@
   .foot{color:var(--muted);font-size:.8rem;text-align:center;padding:24px 0}
   .hint{font-size:.85rem;color:var(--muted);margin:2px 0 10px}
   .note{font-size:.82rem;color:var(--warn);margin-top:6px}
+  .rate{margin-top:10px;display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+  .ratelbl{font-size:.82rem;color:var(--muted);margin-right:4px}
+  .ratebtn{background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:.8rem;cursor:pointer}
+  .ratebtn.sel{background:var(--accent);color:#06211a;border-color:var(--accent);font-weight:600}
+  .share{background:var(--card);border:1px solid var(--accent2);border-radius:12px;padding:14px 16px;margin:16px 0}
+  .shareout{width:100%;min-height:150px;margin-top:10px;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:.85rem;font-family:ui-monospace,Menlo,monospace}
 </style>
 </head>
 <body>
@@ -323,8 +329,9 @@ const FINAL_SA = [
 const encourage=["Nice — locked in. 💪","Yes! You have got this.","Correct — keep rolling.","That is right. 🎯","Exactly right."];
 const kind=["Not quite — but now you will remember it:","Close! Here is the key:","No worries — common mix-up:","Almost — here is the why:"];
 
-function makeMC(questions, host){
+function makeMC(questions, host, collector){
   let answered=0, correct=0; const total=questions.length;
+  if(collector){ collector.missed=[]; collector.total=total; }
   questions.forEach((item,qi)=>{
     const wrap=document.createElement('div'); wrap.className='quiz';
     const q=document.createElement('p'); q.className='q'; q.textContent=(qi+1)+'. '+item.q; wrap.appendChild(q);
@@ -335,7 +342,7 @@ function makeMC(questions, host){
       b.onclick=()=>{ if(b.disabled) return;
         Array.from(ul.querySelectorAll('button')).forEach(x=>x.disabled=true); answered++;
         if(oi===item.a){ b.classList.add('correct'); correct++; fb.className='fb ok show'; fb.textContent='✅ '+encourage[Math.floor(Math.random()*encourage.length)]+' '+item.e; }
-        else{ b.classList.add('wrong'); ul.querySelectorAll('button')[item.a].classList.add('correct'); fb.className='fb no show'; fb.textContent='💡 '+kind[Math.floor(Math.random()*kind.length)]+' '+item.e; }
+        else{ b.classList.add('wrong'); ul.querySelectorAll('button')[item.a].classList.add('correct'); fb.className='fb no show'; fb.textContent='💡 '+kind[Math.floor(Math.random()*kind.length)]+' '+item.e; if(collector) collector.missed.push(item.q); }
         updateScore(); };
       li.appendChild(b); ul.appendChild(li);
     });
@@ -347,9 +354,10 @@ function makeMC(questions, host){
     : 'Progress: '+answered+' / '+total+' answered'; }
   updateScore();
   const redo=document.createElement('button'); redo.textContent='↻ Retake'; redo.style.cssText='margin-top:10px;background:#1d2a36;color:#eaf2f8;border:1px solid #2a3b49;border-radius:10px;padding:9px 14px;cursor:pointer';
-  redo.onclick=()=>{ host.innerHTML=''; makeMC(questions, host); }; host.appendChild(redo);
+  redo.onclick=()=>{ host.innerHTML=''; makeMC(questions, host, collector); }; host.appendChild(redo);
 }
-function makeSA(items, host){
+function makeSA(items, host, collector){
+  if(collector) collector.sa=[];
   items.forEach((item,i)=>{
     const wrap=document.createElement('div'); wrap.className='sa';
     const q=document.createElement('p'); q.className='q'; q.textContent=(i+1)+'. '+item.q; wrap.appendChild(q);
@@ -357,7 +365,18 @@ function makeSA(items, host){
     const btn=document.createElement('button'); btn.className='reveal'; btn.textContent='Show model answer';
     const model=document.createElement('div'); model.className='model'; model.innerHTML='<b>Model answer:</b> '+item.a;
     btn.onclick=()=>{ model.classList.toggle('show'); btn.textContent = model.classList.contains('show')?'Hide model answer':'Show model answer'; };
-    wrap.appendChild(btn); wrap.appendChild(model); host.appendChild(wrap);
+    wrap.appendChild(btn); wrap.appendChild(model);
+    if(collector){
+      const rate=document.createElement('div'); rate.className='rate';
+      const lbl=document.createElement('span'); lbl.className='ratelbl'; lbl.textContent='How did you do?'; rate.appendChild(lbl);
+      [["Got it","got"],["Shaky","shaky"],["Missed it","missed"]].forEach(pair=>{
+        const rb=document.createElement('button'); rb.className='ratebtn'; rb.textContent=pair[0];
+        rb.onclick=()=>{ collector.sa[i]={q:item.q, r:pair[1]}; Array.from(rate.querySelectorAll('.ratebtn')).forEach(x=>x.classList.remove('sel')); rb.classList.add('sel'); };
+        rate.appendChild(rb);
+      });
+      wrap.appendChild(rate);
+    }
+    host.appendChild(wrap);
   });
 }
 
@@ -387,8 +406,29 @@ fsec.innerHTML='<h2>🎯 Practice Final Exam</h2>'+
   '<h3 class="sub">✍️ Short answer (explain in your own words)</h3><div id="sa-final"></div>'+
   '<h3 class="sub">⚡ Multiple choice</h3><div id="mc-final"></div>';
 content.appendChild(fsec);
-makeSA(FINAL_SA, document.getElementById('sa-final'));
-makeMC(FINAL_MC, document.getElementById('mc-final'));
+const finalMC={missed:[],total:0}, finalSA={sa:[]};
+makeSA(FINAL_SA, document.getElementById('sa-final'), finalSA);
+makeMC(FINAL_MC, document.getElementById('mc-final'), finalMC);
+function buildShare(){
+  const sec=document.getElementById('sec-final');
+  const box=document.createElement('div'); box.className='share';
+  box.innerHTML='<h3 class="sub">📤 Save / share my score</h3><p class="hint">Build a summary of how you did, then send it to your mom — she will turn your weak spots into a follow-up study guide.</p>';
+  const btn=document.createElement('button'); btn.className='reveal'; btn.textContent='📋 Build my results';
+  const copy=document.createElement('button'); copy.className='reveal'; copy.textContent='Copy to clipboard'; copy.style.display='none'; copy.style.marginLeft='8px';
+  const out=document.createElement('textarea'); out.className='shareout'; out.readOnly=true; out.style.display='none';
+  btn.onclick=()=>{
+    const got=finalSA.sa.filter(s=>s&&s.r==='got').length, shaky=finalSA.sa.filter(s=>s&&s.r==='shaky').length, missed=finalSA.sa.filter(s=>s&&s.r==='missed').length;
+    let r='SOPHIE — Biology Practice Final results\n';
+    r+='Multiple choice: '+(finalMC.total-finalMC.missed.length)+' / '+finalMC.total+'\n';
+    if(finalMC.missed.length){ r+='MC questions missed:\n'; finalMC.missed.forEach(m=>{ r+='  - '+m+'\n'; }); } else { r+='MC: all correct!\n'; }
+    r+='\nShort-answer self-check: '+got+' got it, '+shaky+' shaky, '+missed+' missed\n';
+    finalSA.sa.forEach(s=>{ if(s&&(s.r==='shaky'||s.r==='missed')){ r+='  ['+s.r+'] '+s.q+'\n'; } });
+    out.value=r; out.style.display='block'; copy.style.display='inline-block';
+  };
+  copy.onclick=()=>{ out.select(); try{document.execCommand('copy'); copy.textContent='Copied! ✓';}catch(e){copy.textContent='Select all & copy';} };
+  box.appendChild(btn); box.appendChild(copy); box.appendChild(out); sec.appendChild(box);
+}
+buildShare();
 
 show('u1');
 </script>
