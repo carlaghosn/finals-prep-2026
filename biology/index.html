@@ -68,12 +68,12 @@
 <body>
 <header>
   <h1>🧬 Biology Final Prep — Living Earth</h1>
-  <p>Semester 1 review for your make-up final, built from Mr. Eddingfield's own review sheet. Each unit has <b>notes</b>, a quick <b>multiple-choice check</b>, and <b>"explain it" short-answer practice</b> (his style) with model answers. No pressure — redo anything as many times as you want.</p>
+  <p>Semester 1 review for your make-up final, built from your teacher's own review sheet. Each unit has <b>notes</b>, a quick <b>multiple-choice check</b>, and <b>"explain it" short-answer practice</b> (his style) with model answers. No pressure — redo anything as many times as you want.</p>
 </header>
 <div class="wrap">
   <nav id="nav"></nav>
   <div id="content"></div>
-  <div class="foot">Made for Sophie 💚 · Works on any device, no login · Tip: do the short-answer practice out loud or on paper, then check the model answer.</div>
+  <div class="foot">Your private study tool 💚 · Works on any device, no login · Tip: do the short-answer practice out loud or on paper, then check the model answer.</div>
 </div>
 <script>
 const UNITS = [
@@ -418,7 +418,7 @@ function buildShare(){
   const out=document.createElement('textarea'); out.className='shareout'; out.readOnly=true; out.style.display='none';
   btn.onclick=()=>{
     const got=finalSA.sa.filter(s=>s&&s.r==='got').length, shaky=finalSA.sa.filter(s=>s&&s.r==='shaky').length, missed=finalSA.sa.filter(s=>s&&s.r==='missed').length;
-    let r='SOPHIE — Biology Practice Final results\n';
+    let r='My Biology Practice Final results\n';
     r+='Multiple choice: '+(finalMC.total-finalMC.missed.length)+' / '+finalMC.total+'\n';
     if(finalMC.missed.length){ r+='MC questions missed:\n'; finalMC.missed.forEach(m=>{ r+='  - '+m+'\n'; }); } else { r+='MC: all correct!\n'; }
     r+='\nShort-answer self-check: '+got+' got it, '+shaky+' shaky, '+missed+' missed\n';
