@@ -570,14 +570,26 @@ UNITS.forEach(u=>{
 const fbtn=document.createElement('button'); fbtn.textContent='🎯 Practice Final'; fbtn.className='final'; fbtn.dataset.id='final'; fbtn.onclick=()=>show('final'); nav.appendChild(fbtn);
 const fsec=document.createElement('section'); fsec.id='sec-final';
 fsec.innerHTML='<h2>🎯 Practice Final Exam</h2>'+
-  '<p class="hint">A big cumulative test in your teacher\'s style: '+FINAL_SA.length+' short-answer "explain it" questions and '+FINAL_MC.length+' multiple choice. The real final is long, so treat this like the real thing.</p>'+
-  '<p class="note">This is practice written from your teacher\'s review sheet — not his actual exam. The real make-up will be worded differently but covers these same ideas.</p>'+
-  '<h3 class="sub">✍️ Short answer ('+FINAL_SA.length+')</h3><div id="sa-final"></div>'+
-  '<h3 class="sub">⚡ Multiple choice ('+FINAL_MC.length+')</h3><div id="mc-final"></div>';
+  '<p class="hint">A full-length cumulative test that is <b>different every time</b> — it pulls a fresh random mix of ~50 questions from the whole course, with the answer choices shuffled. Take it, check yourself, then tap <b>New practice final</b> for a brand-new one. Great for building real exam stamina.</p>'+
+  '<p class="note">This is practice written from your teacher\'s review sheet — not his actual exam. The real make-up will be worded differently but covers the same ideas.</p>'+
+  '<button id="newfinal" class="reveal" style="margin-bottom:6px">🔄 New practice final</button>'+
+  '<h3 class="sub">✍️ Short answer</h3><div id="sa-final"></div>'+
+  '<h3 class="sub">⚡ Multiple choice</h3><div id="mc-final"></div>';
 content.appendChild(fsec);
-const finalMC={missed:[],total:0}, finalSA={sa:[]};
-makeSA(FINAL_SA, document.getElementById('sa-final'), finalSA);
-makeMC(FINAL_MC, document.getElementById('mc-final'), finalMC);
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function shuffleOpts(item){ var sh=shuffle(item.o.map(function(_,i){return i;})); return {q:item.q,o:sh.map(function(i){return item.o[i];}),a:sh.indexOf(item.a),e:item.e}; }
+var poolMC=[]; UNITS.forEach(function(u){ u.mc.forEach(function(q){ poolMC.push(q); }); }); FINAL_MC.forEach(function(q){ poolMC.push(q); });
+var poolSA=[]; UNITS.forEach(function(u){ u.sa.forEach(function(q){ poolSA.push(q); }); }); FINAL_SA.forEach(function(q){ poolSA.push(q); });
+var finalMC={missed:[],total:0}, finalSA={sa:[]};
+var FINAL_MC_N=50, FINAL_SA_N=12;
+function renderFinal(){
+  var saHost=document.getElementById('sa-final'); saHost.innerHTML='';
+  var mcHost=document.getElementById('mc-final'); mcHost.innerHTML='';
+  makeSA(shuffle(poolSA).slice(0,FINAL_SA_N), saHost, finalSA);
+  makeMC(shuffle(poolMC).slice(0,Math.min(FINAL_MC_N,poolMC.length)).map(shuffleOpts), mcHost, finalMC);
+}
+renderFinal();
+var nf=document.getElementById('newfinal'); if(nf) nf.onclick=function(){ renderFinal(); };
 function buildShare(){
   const sec=document.getElementById('sec-final');
   const box=document.createElement('div'); box.className='share';
