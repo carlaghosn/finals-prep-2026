@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Biology Final Prep — Living Earth</title>
 <style>
-  :root{--bg:#0f1720;--card:#17212b;--card2:#1d2a36;--ink:#eaf2f8;--muted:#9fb3c8;
-    --accent:#4cc9a7;--accent2:#5aa9e6;--warn:#f6c453;--bad:#ef6f6c;--good:#4cc9a7;--line:#2a3b49;}
+  :root{--bg:#0f1720;--card:#17212b;--card2:#1d2a36;--ink:#eaf2f8;--muted:#9fb3c8;--accent:#4cc9a7;--accent2:#5aa9e6;--warn:#f6c453;--bad:#ef6f6c;--good:#4cc9a7;--line:#2a3b49;}
   *{box-sizing:border-box}
   body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
   header{background:linear-gradient(135deg,#153243,#1b3a4b);padding:22px 18px;border-bottom:1px solid var(--line)}
@@ -47,7 +46,7 @@
   .fb.no{background:rgba(246,196,83,.12);border:1px solid var(--warn)}
   .sa{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
   .sa .q{margin-bottom:8px}
-  .sa textarea{width:100%;min-height:70px;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:.95rem;font-family:inherit;resize:vertical}
+  .sa textarea{width:100%;min-height:68px;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:.95rem;font-family:inherit;resize:vertical}
   .sa .reveal{margin-top:8px;background:#23384a;color:#eaf2f8;border:1px solid var(--line);border-radius:10px;padding:9px 13px;cursor:pointer;font-size:.9rem}
   .sa .model{display:none;margin-top:10px;padding:11px 13px;background:rgba(76,201,167,.12);border:1px solid var(--good);border-radius:10px;font-size:.93rem}
   .sa .model.show{display:block}
@@ -63,12 +62,13 @@
   .ratebtn.sel{background:var(--accent);color:#06211a;border-color:var(--accent);font-weight:600}
   .share{background:var(--card);border:1px solid var(--accent2);border-radius:12px;padding:14px 16px;margin:16px 0}
   .shareout{width:100%;min-height:150px;margin-top:10px;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:.85rem;font-family:ui-monospace,Menlo,monospace}
+  .count{font-size:.8rem;color:var(--muted);margin:4px 0 0}
 </style>
 </head>
 <body>
 <header>
   <h1>🧬 Biology Final Prep — Living Earth</h1>
-  <p>Semester 1 review for your make-up final, built from your teacher's own review sheet. Each unit has <b>notes</b>, a quick <b>multiple-choice check</b>, and <b>"explain it" short-answer practice</b> (his style) with model answers. No pressure — redo anything as many times as you want.</p>
+  <p>Semester 1 review for your make-up final, built from your teacher's own review sheet. Each unit has notes, lots of multiple-choice practice, and "explain-it" short answers with model answers. The real final is long (70–80+ questions), so there's plenty here — redo anything as often as you want.</p>
 </header>
 <div class="wrap">
   <nav id="nav"></nav>
@@ -84,30 +84,33 @@ const UNITS = [
     <h4>The scientific method</h4>
     <ul>
       <li>Observation → Question → <span class="key">Hypothesis</span> (testable; "If… then… because…") → Experiment → Data → Conclusion.</li>
-      <li><span class="key">Quantitative</span> data = numbers/measurements. <span class="key">Qualitative</span> data = descriptions/qualities.</li>
+      <li><span class="key">Quantitative</span> data = numbers. <span class="key">Qualitative</span> data = descriptions/qualities.</li>
     </ul>
     <h4>Experimental design</h4>
     <ul>
-      <li><span class="key">Controlled experiment</span>: only ONE variable changes; everything else is kept the same.</li>
-      <li><span class="key">Control group</span> = the "no treatment" comparison. <span class="key">Experimental group</span> = gets the treatment.</li>
-      <li><span class="key">Independent variable</span> = what you change. <span class="key">Dependent variable</span> = what you measure.</li>
-      <li><span class="key">Sources of error</span> = unavoidable small inaccuracies (tools, reaction time). <span class="key">Replicate groups</span> = repeating the test so results are reliable, not a fluke.</li>
+      <li><span class="key">Controlled experiment</span>: only ONE variable changes; everything else stays the same.</li>
+      <li><span class="key">Independent variable</span> = what you change. <span class="key">Dependent variable</span> = what you measure. <span class="key">Control group</span> = no-treatment comparison.</li>
+      <li><span class="key">Sources of error</span> = unavoidable small inaccuracies. <span class="key">Replicate groups</span> = repeats, so results are reliable, not a fluke.</li>
     </ul>
     <h4>Graphs</h4>
-    <ul>
-      <li><span class="key">Line graph</span> = shows change over time / a continuous relationship. <span class="key">Bar graph</span> = compares separate categories.</li>
-    </ul>`,
+    <ul><li><span class="key">Line graph</span> = change over time / continuous data. <span class="key">Bar graph</span> = compares separate categories.</li></ul>`,
   mc:[
-   {q:"Which is the independent variable? A student tests how fertilizer amount affects plant height.",o:["Plant height","Amount of fertilizer","Type of pot","Amount of water"],a:1,e:"The independent variable is the one thing you change on purpose — the fertilizer amount. Plant height is measured (dependent)."},
-   {q:"The control group in an experiment is there to…",o:["make it take longer","give a no-treatment baseline to compare against","change two things at once","measure temperature"],a:1,e:"The control group gets no treatment, so it shows whether your change actually caused the result."},
-   {q:"Qualitative data would be…",o:["12 cm tall","3 leaves","a dark green color","25 degrees C"],a:2,e:"Qualitative = a described quality (color). The others are numbers (quantitative)."},
-   {q:"You want to show how a plant's height changes over 10 days. Best graph?",o:["Pie chart","Bar graph","Line graph","No graph"],a:2,e:"Line graphs show change over time or a continuous relationship."}
+   {q:"Which is the independent variable? A student tests how fertilizer amount affects plant height.",o:["Plant height","Amount of fertilizer","Type of pot","Amount of water"],a:1,e:"The independent variable is what you change on purpose — the fertilizer amount."},
+   {q:"The dependent variable is…",o:["what you change","what you keep the same","what you measure","the control group"],a:2,e:"The dependent variable is what you measure; it 'depends' on the independent variable."},
+   {q:"The control group is there to…",o:["make it take longer","give a no-treatment baseline to compare against","change two things at once","measure temperature"],a:1,e:"It shows whether your change actually caused the result."},
+   {q:"Which is QUALITATIVE data?",o:["12 cm tall","3 leaves","dark green color","25 °C"],a:2,e:"Qualitative = a described quality (color). The rest are numbers (quantitative)."},
+   {q:"You want to show how a plant's height changes over 10 days. Best graph?",o:["Pie chart","Bar graph","Line graph","No graph"],a:2,e:"Line graphs show change over time."},
+   {q:"A good hypothesis is…",o:["always correct","testable and predictive","a question","a single measurement"],a:1,e:"A hypothesis is a testable prediction, often 'If… then… because…'"},
+   {q:"In a fair test you should change…",o:["as many variables as possible","only one variable at a time","nothing","the dependent variable"],a:1,e:"Change only ONE variable so you know what caused the result."},
+   {q:"Why repeat an experiment with replicate groups?",o:["to waste time","so one odd result does not mislead you (reliability)","to change the hypothesis","to remove the control"],a:1,e:"Repeats make the data reliable and reveal the real pattern."},
+   {q:"Which is a bar graph best for?",o:["temperature every hour","comparing rainfall in 4 different cities","continuous growth","a single number"],a:1,e:"Bar graphs compare separate categories (like different cities)."}
   ],
   sa:[
-   {q:"What is a hypothesis?",a:"A <b>testable, predictive statement</b> that answers your question — usually written \"If [I change this], then [this will happen], because [reason].\" It must be something an experiment could prove or disprove."},
-   {q:"What is the difference between a control group and an experimental group?",a:"The <b>experimental group</b> receives the variable being tested (the treatment). The <b>control group</b> gets no treatment and stays \"normal\" — it's the baseline you compare the experimental group against to see if your change actually did anything."},
-   {q:"What are sources of unavoidable error, and what are replicate groups (why are they needed)?",a:"<b>Unavoidable error</b> = small inaccuracies you can't fully remove (measurement tools, timing, slight differences between organisms). <b>Replicate groups</b> = repeating the experiment multiple times/with multiple subjects, so one odd result doesn't mislead you — it makes the data reliable and lets you spot the real pattern."},
-   {q:"An experiment tests how water temperature affects how fast sugar dissolves. Name the independent and dependent variables.",a:"<b>Independent variable</b> = water temperature (what you change). <b>Dependent variable</b> = how fast the sugar dissolves (what you measure). Controlled variables = amount of water, amount of sugar, stirring, etc."}
+   {q:"What is a hypothesis?",a:"A <b>testable, predictive statement</b> that answers your question — usually \"If [I change this], then [this happens], because [reason].\" It must be something an experiment could prove or disprove."},
+   {q:"Difference between a control group and an experimental group?",a:"The <b>experimental group</b> gets the treatment being tested; the <b>control group</b> gets no treatment and stays normal — it is the baseline you compare against to see if your change did anything."},
+   {q:"What are sources of unavoidable error, and what are replicate groups (why needed)?",a:"<b>Unavoidable error</b> = small inaccuracies you cannot fully remove (tools, timing, slight differences). <b>Replicate groups</b> = repeating the test, so one odd result does not mislead you — it makes data reliable."},
+   {q:"An experiment tests how water temperature affects how fast sugar dissolves. Name the independent and dependent variables.",a:"<b>Independent</b> = water temperature (what you change). <b>Dependent</b> = how fast the sugar dissolves (what you measure). Controlled = amount of water/sugar, stirring, etc."},
+   {q:"When would you use a line graph instead of a bar graph?",a:"Use a <b>line graph</b> when showing how something changes over a continuous scale (like time) — it shows trends. Use a <b>bar graph</b> to compare separate categories."}
   ]
  },
  {
@@ -115,39 +118,37 @@ const UNITS = [
   title:"Unit 2 — The Biosphere",
   notes:`
     <h4>Biotic & abiotic</h4>
-    <ul>
-      <li><span class="key">Biotic</span> = living factors (animals, plants, bacteria). <span class="key">Abiotic</span> = non-living (sunlight, water, temperature, soil, air).</li>
-      <li>Abiotic factors <span class="key">control</span> biotic ones — e.g., low rainfall (abiotic) limits which plants (biotic) can grow.</li>
-    </ul>
+    <ul><li><span class="key">Biotic</span> = living factors; <span class="key">Abiotic</span> = non-living (sunlight, water, temperature, soil). Abiotic factors control which biotic ones can live somewhere.</li></ul>
     <h4>Levels of organization (small → large)</h4>
-    <ul>
-      <li><span class="key">Individual → Population → Community → Ecosystem → Biome → Biosphere</span>.</li>
-    </ul>
+    <ul><li><span class="key">Individual → Population → Community → Ecosystem → Biome → Biosphere</span>.</li></ul>
     <h4>Climate</h4>
     <ul>
-      <li>The Sun hits the <span class="key">equator directly</span> (hottest) and the <span class="key">poles at an angle</span> (coldest) → this creates the 3 climate zones: <span class="key">tropical (equator), temperate (middle), polar (poles)</span>.</li>
-      <li><span class="key">Latitude</span> (distance from equator) and <span class="key">altitude</span> (elevation) both affect temperature → higher latitude/altitude = colder.</li>
-      <li>Warmer <span class="key">ocean temps → more evaporation → more precipitation</span>, shaping nearby climate.</li>
-      <li><span class="key">Greenhouse gases</span> (CO₂, methane, water vapor) trap heat and raise Earth's temperature.</li>
-      <li><span class="key">Climate</span> = long-term temperature + precipitation of an area. <span class="key">Biome</span> = a large region defined by its climate and the life adapted to it.</li>
-      <li>A <span class="key">climatogram</span> plots temperature (line) and precipitation (bars) across the year.</li>
+      <li>Sun hits the <span class="key">equator directly</span> (hottest), <span class="key">poles at an angle</span> (coldest) → 3 zones: <span class="key">tropical, temperate, polar</span>.</li>
+      <li><span class="key">Latitude</span> and <span class="key">altitude</span>: higher = colder. Warm oceans → more evaporation → more precipitation.</li>
+      <li><span class="key">Greenhouse gases</span> (CO₂, methane, water vapor) trap heat.</li>
+      <li><span class="key">Climate</span> = long-term temp + precipitation. <span class="key">Biome</span> = large region defined by climate + its life. A <span class="key">climatogram</span> plots temp (line) + precipitation (bars).</li>
     </ul>
-    <h4>Ecological succession</h4>
-    <ul>
-      <li><span class="key">Primary</span> = starts on bare rock, NO soil (pioneer species like lichen/moss build soil). <span class="key">Secondary</span> = after a disturbance (fire) where soil remains — faster.</li>
-    </ul>`,
+    <h4>Succession</h4>
+    <ul><li><span class="key">Primary</span> = bare rock, NO soil (pioneers = lichen/moss). <span class="key">Secondary</span> = after a disturbance where soil remains (faster).</li></ul>`,
   mc:[
-   {q:"Which lists the levels of organization in the correct order (small to large)?",o:["Population → Individual → Community","Individual → Population → Community → Ecosystem → Biome → Biosphere","Biome → Ecosystem → Population","Community → Population → Individual"],a:1,e:"Individual → Population → Community → Ecosystem → Biome → Biosphere."},
-   {q:"Why is it hotter at the equator than at the poles?",o:["The equator is closer to the Sun","Sunlight hits the equator directly, the poles at an angle","The poles have no air","The equator has more plants"],a:1,e:"Direct (concentrated) sunlight at the equator vs. angled (spread-out) light at the poles."},
-   {q:"Primary succession differs from secondary because primary…",o:["happens after a fire","starts with no soil (bare rock)","is faster","needs no pioneer species"],a:1,e:"Primary begins where there is NO soil; secondary happens where soil already remains."},
-   {q:"A sunlight level is an example of a(n) ___ factor.",o:["biotic","abiotic","keystone","trophic"],a:1,e:"Sunlight is non-living = abiotic."}
+   {q:"Correct order of organization (small to large)?",o:["Population → Individual → Community","Individual → Population → Community → Ecosystem → Biome → Biosphere","Biome → Ecosystem → Population","Community → Population → Individual"],a:1,e:"Individual → Population → Community → Ecosystem → Biome → Biosphere."},
+   {q:"Why is it hotter at the equator than the poles?",o:["equator is closer to the Sun","sunlight hits the equator directly, poles at an angle","poles have no air","equator has more plants"],a:1,e:"Direct (concentrated) sunlight at the equator vs. angled light at the poles."},
+   {q:"Primary succession differs from secondary because primary…",o:["happens after a fire","starts with no soil (bare rock)","is faster","needs no pioneers"],a:1,e:"Primary begins where there is NO soil; secondary happens where soil remains."},
+   {q:"Sunlight is an example of a(n) ___ factor.",o:["biotic","abiotic","keystone","trophic"],a:1,e:"Sunlight is non-living = abiotic."},
+   {q:"Which are pioneer species in primary succession?",o:["oak trees","lichens and moss","wolves","grasses only"],a:1,e:"Lichen and moss colonize bare rock first and build soil."},
+   {q:"A biome is best defined by its…",o:["number of animals","climate and the community adapted to it","soil color","tallest tree"],a:1,e:"Climate (temp + precipitation) plus the organisms adapted to it."},
+   {q:"Which gas is a greenhouse gas that traps heat?",o:["oxygen","nitrogen","carbon dioxide","helium"],a:2,e:"CO₂ is a major greenhouse gas."},
+   {q:"As altitude (elevation) increases, temperature generally…",o:["increases","stays the same","decreases","doubles"],a:2,e:"Higher altitude = colder."},
+   {q:"Climate is different from weather because climate is…",o:["today's conditions","the long-term pattern of temp and precipitation","only wind","only rain"],a:1,e:"Climate = long-term average; weather = day-to-day."},
+   {q:"Chaparral (Southern California) is known for…",o:["cold wet summers","hot dry summers, mild wet winters, fire-adapted plants","permafrost","year-round rainforest"],a:1,e:"Hot dry summers, mild wet winters, plants adapted to fire."}
   ],
   sa:[
-   {q:"What are biotic and abiotic factors? Give an example of how an abiotic factor can influence a biotic factor.",a:"<b>Biotic</b> = living parts of an ecosystem (plants, animals, bacteria). <b>Abiotic</b> = non-living parts (sunlight, water, temperature, soil). Example: in a desert, the low <b>rainfall (abiotic)</b> limits which <b>plants (biotic)</b> can survive there — only drought-adapted plants like cacti grow, which then limits which animals can live there."},
-   {q:"Describe the relationship between the Sun's ray angle and global temperature, and name the 3 main climate zones.",a:"Where the Sun's rays hit <b>directly</b> (the equator), energy is concentrated → hottest. Where rays hit at a <b>low angle</b> (the poles), energy spreads out → coldest. This produces 3 zones: <b>tropical</b> (near the equator, warm), <b>temperate</b> (middle latitudes, mild), and <b>polar</b> (near the poles, cold)."},
-   {q:"How do latitude and altitude influence climate and biome distribution?",a:"<b>Latitude</b> = distance from the equator; the higher the latitude, the less direct sunlight, so the colder. <b>Altitude</b> = elevation; the higher you go, the colder (temperature drops with height). Both mean a mountaintop or a far-north region is cold even if nearby lowland/tropical areas are warm — so they determine which biome forms."},
-   {q:"What is the difference between climate and a biome?",a:"<b>Climate</b> is the long-term pattern of <b>temperature and precipitation</b> in an area. A <b>biome</b> is a large <b>region</b> defined by that climate plus the community of organisms adapted to it (e.g., desert, tropical rainforest, tundra). Climate is the conditions; the biome is the place-and-its-life shaped by those conditions."},
-   {q:"What is ecological succession? Difference between primary and secondary?",a:"<b>Succession</b> = the gradual change in a community over time toward a stable climax community. <b>Primary succession</b> starts on bare rock with <b>no soil</b> — pioneer species (lichen, moss) slowly build soil. <b>Secondary succession</b> happens after a disturbance (fire, flood) where <b>soil already remains</b>, so it's much faster."}
+   {q:"What are biotic and abiotic factors? Give an example of how an abiotic factor influences a biotic one.",a:"<b>Biotic</b> = living parts; <b>abiotic</b> = non-living parts. Example: low <b>rainfall (abiotic)</b> in a desert limits which <b>plants (biotic)</b> can grow, which then limits which animals can live there."},
+   {q:"Describe the relationship between the Sun's ray angle and global temperature, and name the 3 climate zones.",a:"Direct rays at the <b>equator</b> concentrate energy (hot); angled rays at the <b>poles</b> spread out (cold). Zones: <b>tropical</b> (equator), <b>temperate</b> (middle), <b>polar</b> (poles)."},
+   {q:"How do latitude and altitude affect climate and biome distribution?",a:"<b>Latitude</b> = distance from equator (higher = colder); <b>altitude</b> = elevation (higher = colder). Both determine which biome can form in a place."},
+   {q:"What is the difference between climate and a biome?",a:"<b>Climate</b> = the long-term temperature and precipitation of an area. A <b>biome</b> is a large region defined by that climate plus the community of life adapted to it."},
+   {q:"What is ecological succession? Difference between primary and secondary?",a:"<b>Succession</b> = gradual change in a community over time toward a climax community. <b>Primary</b> starts on bare rock with <b>no soil</b> (pioneers build it); <b>secondary</b> follows a disturbance where <b>soil remains</b>, so it is faster."},
+   {q:"How do greenhouse gases affect Earth's temperature?",a:"Greenhouse gases (CO₂, methane, water vapor) <b>trap heat</b> in the atmosphere, keeping Earth warm. Too much of them traps extra heat and raises global temperatures (global warming)."}
   ]
  },
  {
@@ -155,34 +156,29 @@ const UNITS = [
   title:"Unit 3 — Populations & Communities",
   notes:`
     <h4>Studying populations</h4>
-    <ul>
-      <li>Characteristics scientists study: <span class="key">size, density, distribution (spacing), and growth rate</span>.</li>
-      <li>Distribution types: <span class="key">clumped</span> (resources patchy/safety), <span class="key">uniform</span> (territory/competition), <span class="key">random</span> (resources even).</li>
-      <li>Population change factors: <span class="key">births, deaths, immigration (in), emigration (out)</span>.</li>
-    </ul>
+    <ul><li>Scientists study <span class="key">size, density, distribution (spacing), growth rate</span>. Distribution: <span class="key">clumped, uniform, random</span>. Change from <span class="key">births, deaths, immigration (in), emigration (out)</span>.</li></ul>
     <h4>Growth</h4>
-    <ul>
-      <li><span class="key">Exponential</span> = J-curve, unlimited resources, explodes. <span class="key">Logistic</span> = S-curve, slows and levels at the <span class="key">carrying capacity (K)</span>.</li>
-      <li><span class="key">Carrying capacity</span> = the max population an environment can support long-term.</li>
-      <li><span class="key">Density-dependent</span> limiting factors (worse when crowded): competition, predation, disease. <span class="key">Density-independent</span> (hit any size): weather, fire, natural disasters.</li>
-    </ul>
-    <h4>Community interactions (symbiosis)</h4>
-    <ul>
-      <li><span class="key">Mutualism</span> (+/+) · <span class="key">Commensalism</span> (+/0) · <span class="key">Parasitism</span> (+/−) · plus predation & competition.</li>
-      <li><span class="key">Niche</span> = a species' role/job. <span class="key">Niche partitioning</span> = similar species split resources to reduce competition.</li>
-      <li><span class="key">Invasive species</span> = non-native, spread fast, outcompete natives (often no natural predators).</li>
-    </ul>`,
+    <ul><li><span class="key">Exponential</span> = J-curve (unlimited). <span class="key">Logistic</span> = S-curve, levels at <span class="key">carrying capacity (K)</span> = max the environment supports.</li>
+    <li><span class="key">Density-dependent</span> (worse when crowded): competition, predation, disease. <span class="key">Density-independent</span> (any size): weather, fire, disasters.</li></ul>
+    <h4>Community interactions</h4>
+    <ul><li><span class="key">Mutualism</span> (+/+), <span class="key">commensalism</span> (+/0), <span class="key">parasitism</span> (+/−), predation, competition. <span class="key">Niche</span> = a species' role; <span class="key">niche partitioning</span> reduces competition. <span class="key">Invasive species</span> = non-native, spread fast, often no natural predators.</li></ul>`,
   mc:[
-   {q:"The maximum population an environment can support long-term is the…",o:["limiting factor","carrying capacity","niche","biome"],a:1,e:"Carrying capacity (K) — where a logistic/S-curve levels off."},
-   {q:"Which is a DENSITY-INDEPENDENT limiting factor?",o:["disease","competition for food","a wildfire","predation"],a:2,e:"A wildfire hits a population no matter its density. The others get worse when crowded."},
-   {q:"A clownfish and sea anemone both benefit from living together. This is…",o:["parasitism","commensalism","mutualism","competition"],a:2,e:"Both benefit = mutualism (+/+)."},
-   {q:"An exponential (J-shaped) curve shows a population that…",o:["grows without limits","levels off at carrying capacity","is going extinct","stays flat"],a:0,e:"J-curve = unlimited explosive growth; the S-curve is the one that levels off."}
+   {q:"The max population an environment can support long-term is the…",o:["limiting factor","carrying capacity","niche","biome"],a:1,e:"Carrying capacity (K) — where logistic growth levels off."},
+   {q:"Which is DENSITY-INDEPENDENT?",o:["disease","competition for food","a wildfire","predation"],a:2,e:"A wildfire hits a population no matter its density."},
+   {q:"A clownfish and sea anemone both benefit. This is…",o:["parasitism","commensalism","mutualism","competition"],a:2,e:"Both benefit = mutualism (+/+)."},
+   {q:"An exponential (J) curve shows a population that…",o:["grows without limits","levels off at K","is going extinct","stays flat"],a:0,e:"J-curve = unlimited growth; S-curve levels off."},
+   {q:"A tick feeding on a dog is…",o:["mutualism","commensalism","parasitism","predation"],a:2,e:"Parasite benefits, host harmed = parasitism (+/−)."},
+   {q:"Invasive species often succeed because they…",o:["have many predators here","grow slowly","have no natural predators in the new area","only eat each other"],a:2,e:"No natural predators lets them outcompete natives."},
+   {q:"A species' role or 'job' in its ecosystem is its…",o:["niche","biome","population","climax"],a:0,e:"Niche = the role/job of a species."},
+   {q:"Which factors INCREASE a population?",o:["deaths and emigration","births and immigration","fire and disease","predation"],a:1,e:"Births + immigration (moving in) increase it; deaths + emigration decrease it."},
+   {q:"Logistic growth levels off because of…",o:["unlimited food","limiting factors / carrying capacity","no predators","immigration only"],a:1,e:"Limiting factors stop growth at carrying capacity."}
   ],
   sa:[
-   {q:"What are the characteristics of populations that scientists study, and how do you measure a population?",a:"They study population <b>size</b> (how many), <b>density</b> (how many per area), <b>distribution/spacing</b> (clumped, uniform, or random), and <b>growth rate</b>. You measure/estimate a population with tools like <b>quadrat sampling</b> (count in sample plots and scale up) or <b>mark-and-recapture</b> (tag some, recapture later, use the ratio)."},
-   {q:"What are the main factors that cause a population to grow or decline?",a:"Populations grow with <b>births</b> and <b>immigration</b> (individuals moving in), and shrink with <b>deaths</b> and <b>emigration</b> (individuals moving out). Growth rate = (births + immigration) − (deaths + emigration)."},
-   {q:"Compare exponential and logistic growth. What is carrying capacity?",a:"<b>Exponential growth</b> is a <b>J-shaped curve</b> — unlimited resources, so the population grows faster and faster. <b>Logistic growth</b> is an <b>S-shaped curve</b> — growth slows as resources run low and <b>levels off</b> at the <b>carrying capacity (K)</b>, the maximum number the environment can support long-term."},
-   {q:"Explain the difference between density-dependent and density-independent limiting factors, with an example of each.",a:"<b>Density-dependent</b> factors get stronger as a population gets more crowded — e.g., <b>competition, predation, or disease</b> (disease spreads faster when animals are packed together). <b>Density-independent</b> factors affect a population regardless of its size — e.g., a <b>wildfire, flood, or cold snap</b> kills whether the population is large or small."}
+   {q:"What characteristics of populations do scientists study, and how do you measure a population?",a:"They study <b>size, density, distribution (spacing), and growth rate</b>. You estimate a population with <b>quadrat sampling</b> (count in plots, scale up) or <b>mark-and-recapture</b> (tag, recapture, use the ratio)."},
+   {q:"What causes a population to grow or decline?",a:"Grows from <b>births + immigration</b> (moving in); shrinks from <b>deaths + emigration</b> (moving out)."},
+   {q:"Compare exponential and logistic growth. What is carrying capacity?",a:"<b>Exponential</b> = J-curve, unlimited, speeds up. <b>Logistic</b> = S-curve, slows and <b>levels at carrying capacity (K)</b>, the max the environment can support."},
+   {q:"Explain density-dependent vs density-independent limiting factors, with an example of each.",a:"<b>Density-dependent</b> get stronger when crowded — competition, predation, disease. <b>Density-independent</b> affect any size population — wildfire, flood, cold snap."},
+   {q:"What is niche partitioning and how does it reduce competition?",a:"When similar species use resources <b>differently</b> (different foods, times, or areas), they avoid directly competing — so they can coexist. That is niche partitioning."}
   ]
  },
  {
@@ -190,79 +186,76 @@ const UNITS = [
   title:"Unit 4 — Ecosystem Dynamics",
   notes:`
     <h4>Feeding & energy</h4>
-    <ul>
-      <li><span class="key">Food chain</span>: producer → primary consumer → secondary → tertiary. Arrows point toward the eater (direction energy flows). A <span class="key">food web</span> = many connected chains.</li>
-      <li><span class="key">10% rule</span>: only ~10% of energy passes to the next level; ~90% is lost as <span class="key">heat</span>. So there's the most energy/biomass at the <span class="key">producer</span> level (energy pyramid) and chains are short.</li>
-      <li><span class="key">Energy FLOWS one way</span> (sun → producers → consumers). <span class="key">Matter CYCLES</span> and is reused.</li>
-    </ul>
+    <ul><li><span class="key">Food chain</span>: producer → primary → secondary → tertiary consumer; arrows point to the eater. <span class="key">10% rule</span>: ~10% of energy passes up, ~90% lost as heat → most energy at producers (energy pyramid).</li>
+    <li><span class="key">Energy FLOWS one way</span>; <span class="key">matter CYCLES</span>.</li></ul>
     <h4>Key ideas</h4>
-    <ul>
-      <li><span class="key">Biomagnification</span>: toxins (mercury, DDT) get more concentrated higher up the chain → top predators hit hardest.</li>
-      <li><span class="key">Keystone species</span>: huge impact relative to its numbers (sea otter, wolf). Remove it → ecosystem collapses (<span class="key">trophic cascade</span>).</li>
-    </ul>
-    <h4>Biogeochemical cycles (matter cycling)</h4>
-    <ul>
-      <li><span class="key">Carbon</span>: photosynthesis removes CO₂; respiration, decomposition & burning fuels return it.</li>
-      <li><span class="key">Nitrogen</span>: bacteria "fix" it into usable form; needed for proteins & DNA.</li>
-      <li><span class="key">Water</span>: evaporation → condensation → precipitation.</li>
-    </ul>`,
+    <ul><li><span class="key">Biomagnification</span>: toxins concentrate up the chain → top predators worst. <span class="key">Keystone species</span>: huge impact for its numbers (otter, wolf); remove it → collapse (<span class="key">trophic cascade</span>).</li></ul>
+    <h4>Biogeochemical cycles</h4>
+    <ul><li><span class="key">Carbon</span>: photosynthesis removes CO₂; respiration/decay/burning return it. <span class="key">Nitrogen</span>: bacteria fix it; needed for proteins/DNA. <span class="key">Water</span>: evaporation → condensation → precipitation.</li></ul>`,
   mc:[
-   {q:"About how much energy passes from one trophic level to the next?",o:["90%","50%","10%","100%"],a:2,e:"The 10% rule — ~90% is lost as heat at each level."},
-   {q:"In an ecosystem, energy ___ and matter ___.",o:["cycles / flows one way","flows one way / cycles","both cycle","both flow one way"],a:1,e:"Energy flows one way (lost as heat); matter cycles and is reused."},
-   {q:"Mercury becomes most concentrated in a top-predator shark. This is…",o:["succession","biomagnification","mutualism","the 10% rule"],a:1,e:"Biomagnification — toxins concentrate more at each higher level."},
-   {q:"Which process REMOVES carbon dioxide from the atmosphere?",o:["cellular respiration","burning fossil fuels","photosynthesis","decomposition"],a:2,e:"Photosynthesis pulls CO₂ out of the air to build glucose."}
+   {q:"About how much energy passes from one trophic level to the next?",o:["90%","50%","10%","100%"],a:2,e:"The 10% rule — ~90% lost as heat."},
+   {q:"Energy ___ and matter ___ in an ecosystem.",o:["cycles / flows one way","flows one way / cycles","both cycle","both flow one way"],a:1,e:"Energy flows one way (lost as heat); matter cycles and is reused."},
+   {q:"Mercury most concentrated in a top-predator shark is…",o:["succession","biomagnification","mutualism","the 10% rule"],a:1,e:"Biomagnification — toxins concentrate at higher levels."},
+   {q:"Which process REMOVES CO₂ from the air?",o:["respiration","burning fuel","photosynthesis","decomposition"],a:2,e:"Photosynthesis pulls CO₂ out to build glucose."},
+   {q:"In a food chain, the arrows show…",o:["who eats whom, pointing to the eater (energy flow)","the biggest animal","random order","where animals live"],a:0,e:"Arrows point in the direction energy flows — toward the consumer."},
+   {q:"Where is there the MOST energy/biomass in an energy pyramid?",o:["top predators","producers (bottom)","decomposers","the middle"],a:1,e:"Producers hold the most energy; it shrinks ~90% each level up."},
+   {q:"Removing sea otters lets urchins destroy kelp forests. Otters are a…",o:["pioneer species","keystone species","producer","decomposer"],a:1,e:"Keystone species — removing it collapses the ecosystem (trophic cascade)."},
+   {q:"Which organisms recycle dead material back into nutrients?",o:["producers","decomposers","primary consumers","keystone species"],a:1,e:"Decomposers (bacteria, fungi) break down dead matter and recycle nutrients."},
+   {q:"Bacteria that convert nitrogen into a usable form perform…",o:["photosynthesis","nitrogen fixation","biomagnification","respiration"],a:1,e:"Nitrogen fixation makes nitrogen usable; nitrogen is needed for proteins and DNA."},
+   {q:"A trophic cascade happens when…",o:["the sun gets brighter","a change in the top predator ripples down the food web","soil forms","a plant grows"],a:1,e:"Changing the top predator affects every level below it."}
   ],
   sa:[
-   {q:"Explain the 10% rule and why food chains have only a few levels.",a:"Only about <b>10% of the energy</b> at one trophic level is passed to the next level; the other <b>~90% is lost as heat</b> (and used for life processes). Because so little energy makes it up each step, there isn't enough to support many levels — so food chains are short and there are few top predators. This is why an <b>energy pyramid</b> is widest (most energy) at the producer level."},
-   {q:"How is energy flow through an ecosystem different from how matter moves?",a:"<b>Energy flows in ONE direction</b>: from the sun to producers to consumers, and it's constantly lost as heat, so it must be resupplied by the sun. <b>Matter cycles</b>: atoms of carbon, nitrogen, and water are used over and over, recycled between organisms and the environment (never \"lost\")."},
-   {q:"What is a keystone species? Describe what happens if one is removed.",a:"A <b>keystone species</b> has an effect on its ecosystem that is <b>much larger than its numbers</b> would suggest (e.g., sea otters, wolves). If it's removed, the ecosystem can <b>collapse</b> in a <b>trophic cascade</b> — e.g., remove sea otters → sea urchins explode → they eat all the kelp → the kelp-forest ecosystem is destroyed."},
-   {q:"Describe how carbon moves through the carbon cycle.",a:"<b>Photosynthesis</b> pulls <b>CO₂ out of the air</b> and stores the carbon in glucose (in plants). Carbon moves to animals when they eat plants. It returns to the atmosphere as CO₂ through <b>cellular respiration</b>, <b>decomposition</b> of dead organisms, and <b>burning fossil fuels</b>. So carbon cycles between the air, living things, and the ground."}
+   {q:"Explain the 10% rule and why food chains have only a few levels.",a:"Only ~<b>10%</b> of energy passes to the next level; ~<b>90% is lost as heat</b>. So there is not enough energy to support many levels — chains stay short and there are few top predators. An <b>energy pyramid</b> is widest at the producers."},
+   {q:"How is energy flow different from how matter moves through an ecosystem?",a:"<b>Energy flows one direction</b> (sun → producers → consumers) and is lost as heat, so it must be resupplied by the sun. <b>Matter cycles</b> — carbon, nitrogen, and water are reused over and over."},
+   {q:"What is a keystone species? What happens if one is removed?",a:"A species with an impact <b>far larger than its numbers</b> (otter, wolf). Remove it and the ecosystem can <b>collapse in a trophic cascade</b> — e.g., no otters → urchins boom → kelp forest destroyed."},
+   {q:"Describe how carbon moves through the carbon cycle.",a:"<b>Photosynthesis</b> removes CO₂ from the air into glucose (plants); animals get carbon by eating plants. It returns as CO₂ through <b>respiration, decomposition, and burning fossil fuels</b>."},
+   {q:"What is biomagnification, and why are top predators affected most?",a:"<b>Biomagnification</b> is the buildup of toxins (mercury, DDT) at higher concentrations each step up the food chain. Top predators eat many contaminated animals, so toxins <b>accumulate most</b> in them."},
+   {q:"Why are decomposers important to an ecosystem?",a:"Decomposers (bacteria, fungi) break down dead organisms and waste, <b>recycling nutrients</b> back into the soil and air so producers can reuse them. Without them, nutrients would stay locked in dead matter."}
   ]
  },
  {
   id:"u5", label:"5 · Carbon Compounds & Energy", tag:"weak",
   title:"Unit 5 — Carbon Compounds, Photosynthesis & Cellular Respiration",
   notes:`
-    <div class="box">This was your hardest unit on the tests, and it's a big part of the final — spend the most time here.</div>
-    <h4>The 4 organic molecules (biomolecules)</h4>
+    <div class="box">This was your hardest unit on the tests, and it is a big part of the final — spend the most time here.</div>
+    <h4>The 4 biomolecules</h4>
     <ul>
-      <li><span class="key">Carbohydrates</span> — monomer = <span class="key">monosaccharide (glucose)</span>. Quick energy + structure. (sugars, starch)</li>
-      <li><span class="key">Lipids</span> (fats/oils) — long-term energy storage + cell membranes.</li>
-      <li><span class="key">Proteins</span> — monomer = <span class="key">amino acids</span>. Do almost everything: enzymes, structure, transport.</li>
-      <li><span class="key">Nucleic acids</span> (DNA/RNA) — monomer = <span class="key">nucleotides</span>. Store genetic instructions.</li>
-      <li><span class="key">Monomer</span> = single building block; <span class="key">polymer</span> = many monomers linked in a chain.</li>
+      <li><span class="key">Carbohydrates</span> — monomer = <span class="key">monosaccharide (glucose)</span>; quick energy.</li>
+      <li><span class="key">Lipids</span> (fats/oils) — long-term energy + membranes.</li>
+      <li><span class="key">Proteins</span> — monomer = <span class="key">amino acids</span>; enzymes, structure, transport.</li>
+      <li><span class="key">Nucleic acids</span> (DNA/RNA) — monomer = <span class="key">nucleotides</span>; genetic info.</li>
+      <li><span class="key">Monomer</span> = single block; <span class="key">polymer</span> = chain of monomers.</li>
     </ul>
     <h4>Enzymes</h4>
-    <ul>
-      <li>Enzymes are <span class="key">proteins</span> that act as <span class="key">catalysts</span> — they speed up reactions by <span class="key">lowering activation energy</span> (and are not used up).</li>
-      <li><span class="key">Lock-and-key</span>: the <span class="key">substrate</span> fits the enzyme's <span class="key">active site</span>. Each enzyme is specific to its reaction.</li>
-      <li>Too much <span class="key">heat</span> or the wrong <span class="key">pH</span> makes an enzyme <span class="key">denature</span> (lose its shape) → it stops working.</li>
-    </ul>
+    <ul><li>Enzymes are <span class="key">proteins</span> / <span class="key">catalysts</span> that <span class="key">lower activation energy</span> (not used up). <span class="key">Lock-and-key</span>: substrate fits the <span class="key">active site</span>. Heat or wrong pH → <span class="key">denature</span> (lose shape) → stop working.</li></ul>
     <h4>Photosynthesis</h4>
-    <div class="box"><b>6CO₂ + 6H₂O + light → C₆H₁₂O₆ (glucose) + 6O₂</b></div>
-    <ul>
-      <li>Happens in <span class="key">chloroplasts</span> (green pigment = <span class="key">chlorophyll</span>, the "solar trap"). Converts <span class="key">light energy → chemical energy</span> (glucose). Releases <span class="key">oxygen</span>.</li>
-      <li>A plant gets most of its carbon from <span class="key">CO₂ in the air</span> (that's where its mass comes from) — not soil.</li>
-    </ul>
+    <div class="box"><b>6CO₂ + 6H₂O + light → C₆H₁₂O₆ + 6O₂</b></div>
+    <ul><li>In <span class="key">chloroplasts</span> (chlorophyll). Light energy → chemical energy (glucose); releases O₂. A plant's mass comes from <span class="key">CO₂ in the air</span>.</li></ul>
     <h4>Cellular respiration</h4>
     <div class="box"><b>C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ATP</b></div>
-    <ul>
-      <li>Happens in the <span class="key">mitochondria</span>. Releases energy from glucose as <span class="key">ATP</span> — the energy form <span class="key">all cells</span> use.</li>
-      <li>It's basically the <span class="key">reverse of photosynthesis</span> — plants and animals pass these materials back and forth (O₂ ↔ CO₂, glucose).</li>
-      <li><span class="key">Aerobic</span> = uses oxygen (lots of ATP). <span class="key">Anaerobic</span> = no oxygen (less ATP; fermentation).</li>
-    </ul>`,
+    <ul><li>In the <span class="key">mitochondria</span>; releases energy as <span class="key">ATP</span> (used by all cells). Opposite of photosynthesis. <span class="key">Aerobic</span> = with oxygen (more ATP); <span class="key">anaerobic</span> = without.</li></ul>`,
   mc:[
-   {q:"The monomer (building block) of a protein is…",o:["glucose","a nucleotide","an amino acid","a fatty acid"],a:2,e:"Proteins are built from amino acids."},
-   {q:"Enzymes speed up reactions by…",o:["raising activation energy","lowering activation energy","adding heat","becoming the product"],a:1,e:"Enzymes are catalysts that LOWER activation energy, and they aren't used up."},
-   {q:"Which is the correct equation for photosynthesis?",o:["glucose + O₂ → CO₂ + H₂O + energy","CO₂ + H₂O + light → glucose + O₂","glucose → CO₂ + water","O₂ + light → glucose"],a:1,e:"CO₂ + water + light → glucose + oxygen. (The first option is cellular respiration — its opposite.)"},
-   {q:"Cellular respiration takes place in the…",o:["chloroplast","nucleus","mitochondria","cell wall"],a:2,e:"Respiration is in the mitochondria and makes ATP. Photosynthesis is in the chloroplast."},
-   {q:"Which energy molecule is used by ALL cells?",o:["glucose","ATP","chlorophyll","DNA"],a:1,e:"ATP is the usable energy form every cell runs on; respiration releases it from glucose."}
+   {q:"The monomer of a protein is…",o:["glucose","a nucleotide","an amino acid","a fatty acid"],a:2,e:"Proteins are built from amino acids."},
+   {q:"The monomer of a carbohydrate is…",o:["amino acid","monosaccharide (like glucose)","nucleotide","fatty acid"],a:1,e:"Carbs are built from monosaccharides such as glucose."},
+   {q:"Enzymes speed up reactions by…",o:["raising activation energy","lowering activation energy","adding heat","becoming the product"],a:1,e:"Enzymes are catalysts that LOWER activation energy and are not used up."},
+   {q:"Which is the photosynthesis equation?",o:["glucose + O₂ → CO₂ + H₂O + energy","CO₂ + H₂O + light → glucose + O₂","glucose → CO₂ + water","O₂ + light → glucose"],a:1,e:"CO₂ + water + light → glucose + oxygen."},
+   {q:"Cellular respiration takes place in the…",o:["chloroplast","nucleus","mitochondria","cell wall"],a:2,e:"Respiration is in the mitochondria and makes ATP."},
+   {q:"Which energy molecule is used by ALL cells?",o:["glucose","ATP","chlorophyll","DNA"],a:1,e:"ATP is the usable energy form every cell runs on."},
+   {q:"Photosynthesis happens in the…",o:["mitochondria","chloroplast","ribosome","nucleus"],a:1,e:"Chloroplasts, using the green pigment chlorophyll."},
+   {q:"When an enzyme loses its shape from heat, it has…",o:["replicated","denatured","catalyzed","bonded"],a:1,e:"Heat or wrong pH denatures an enzyme so it stops working."},
+   {q:"Where does most of a tree's mass come from?",o:["soil minerals","water only","carbon from CO₂ in the air","sunlight itself"],a:2,e:"Photosynthesis builds mass from carbon in CO₂, not soil."},
+   {q:"Photosynthesis and cellular respiration are related because…",o:["they are the same","the products of one are the reactants of the other","both release O₂","neither uses energy"],a:1,e:"They are opposites that cycle together."},
+   {q:"The building block of DNA and RNA is the…",o:["amino acid","nucleotide","monosaccharide","enzyme"],a:1,e:"Nucleic acids are built from nucleotides."},
+   {q:"Which biomolecule stores long-term energy and makes cell membranes?",o:["carbohydrate","protein","lipid","nucleic acid"],a:2,e:"Lipids store long-term energy and form membranes."}
   ],
   sa:[
-   {q:"Name the 4 types of organic molecules and the building block (monomer) of each. Which store/provide energy?",a:"<b>Carbohydrates</b> (monomer = monosaccharide/glucose) — quick energy; <b>Lipids</b> (fatty acids + glycerol) — long-term energy storage & membranes; <b>Proteins</b> (amino acids) — enzymes, structure, transport; <b>Nucleic acids</b> (nucleotides) — store genetic info. Carbohydrates and lipids are the main energy molecules."},
-   {q:"What is an enzyme? Explain how its structure relates to its function, and what high temperature or the wrong pH does to it.",a:"An enzyme is a <b>protein</b> that acts as a <b>catalyst</b>, speeding up a reaction by <b>lowering activation energy</b>. Its specific 3-D <b>shape</b> (the <b>active site</b>) fits only its matching <b>substrate</b> — like a <b>lock and key</b> — which is why each enzyme works on one specific reaction. <b>High temperature or the wrong pH changes that shape (denatures it)</b>, so the substrate no longer fits and the enzyme stops working."},
-   {q:"Compare photosynthesis and cellular respiration: raw materials, products, where each happens, and how they relate.",a:"<b>Photosynthesis</b> (in the <b>chloroplast</b>): raw materials = <b>CO₂ + water + light</b> → products = <b>glucose + oxygen</b>; it stores energy as food. <b>Cellular respiration</b> (in the <b>mitochondria</b>): raw materials = <b>glucose + oxygen</b> → products = <b>CO₂ + water + ATP</b>; it releases usable energy. They are <b>opposites that cycle together</b> — the products of one are the raw materials of the other, which is how plants and animals exchange O₂ and CO₂."},
-   {q:"Where does a plant get most of its mass, and which molecule stores chemical energy as food versus provides it as ATP?",a:"A plant gets most of its mass from <b>carbon in CO₂ pulled from the air</b> during photosynthesis (not from soil). <b>Glucose</b> stores chemical energy as food; <b>ATP</b> is the usable energy form that cells actually spend to do work."}
+   {q:"Name the 4 organic molecules and the monomer of each. Which store/provide energy?",a:"<b>Carbohydrates</b> (monosaccharide/glucose) — quick energy; <b>Lipids</b> (fatty acids) — long-term energy + membranes; <b>Proteins</b> (amino acids) — enzymes/structure; <b>Nucleic acids</b> (nucleotides) — genetic info. Carbs and lipids are the main energy molecules."},
+   {q:"What is an enzyme? How does its structure relate to function, and what does heat/wrong pH do?",a:"An enzyme is a <b>protein catalyst</b> that lowers activation energy. Its specific <b>shape (active site)</b> fits only its matching <b>substrate</b> (lock-and-key), so it works on one reaction. <b>Heat or wrong pH denatures it</b> (changes the shape), so the substrate no longer fits and it stops working."},
+   {q:"Compare photosynthesis and cellular respiration: materials, products, location, and how they relate.",a:"<b>Photosynthesis</b> (chloroplast): CO₂ + water + light → <b>glucose + O₂</b> (stores energy). <b>Respiration</b> (mitochondria): glucose + O₂ → <b>CO₂ + water + ATP</b> (releases energy). They are <b>opposites</b> — products of one are reactants of the other — so plants and animals exchange O₂ and CO₂."},
+   {q:"Where does a plant get most of its mass, and which molecule stores energy as food vs provides it as ATP?",a:"Mostly from <b>carbon in CO₂ pulled from the air</b> (not soil). <b>Glucose</b> stores energy as food; <b>ATP</b> is the usable energy cells spend to do work."},
+   {q:"What is the difference between a monomer and a polymer?",a:"A <b>monomer</b> is a single building-block molecule; a <b>polymer</b> is many monomers linked in a chain. Example: glucose (monomer) links into starch (polymer)."},
+   {q:"What is the difference between aerobic and anaerobic respiration?",a:"<b>Aerobic</b> respiration <b>uses oxygen</b> and releases a lot of ATP. <b>Anaerobic</b> respiration (fermentation) happens <b>without oxygen</b> and releases much less ATP."},
+   {q:"Why is chlorophyll important, and what happens to leaves in fall?",a:"<b>Chlorophyll</b> is the green pigment that <b>captures light energy</b> for photosynthesis (the solar trap). In fall, chlorophyll breaks down, revealing the other pigments (yellow/orange) that were there all along."}
   ]
  },
  {
@@ -270,82 +263,99 @@ const UNITS = [
   title:"Unit 5.5 — Energy & Its Impact",
   notes:`
     <h4>Energy resources</h4>
-    <ul>
-      <li><span class="key">Fossil fuels</span> (coal, crude oil, natural gas): from ancient organisms; <span class="key">nonrenewable</span>; burning releases <span class="key">CO₂</span>.</li>
-      <li><span class="key">Nuclear</span>: energy from splitting atoms (fission); no CO₂, but radioactive waste.</li>
-      <li><span class="key">Renewable</span>: solar, wind, hydro, geothermal — won't run out.</li>
-    </ul>
+    <ul><li><span class="key">Fossil fuels</span> (coal, crude oil, gas): ancient organisms; <span class="key">nonrenewable</span>; burning releases <span class="key">CO₂</span>. <span class="key">Nuclear</span>: fission; no CO₂ but radioactive waste. <span class="key">Renewable</span>: solar, wind, hydro, geothermal.</li></ul>
     <h4>CO₂ & climate</h4>
-    <ul>
-      <li>Burning fossil fuels adds <span class="key">CO₂</span> (a greenhouse gas) → traps heat → <span class="key">global warming / climate change</span>.</li>
-      <li>This is humans speeding up the <span class="key">carbon cycle</span> — releasing stored carbon faster than it's removed.</li>
-    </ul>`,
+    <ul><li>Burning fuels adds <span class="key">CO₂</span> → greenhouse gas → traps heat → <span class="key">climate change</span>. Humans are speeding up the <span class="key">carbon cycle</span>.</li></ul>`,
   mc:[
-   {q:"Which is a NONRENEWABLE energy source?",o:["solar","wind","crude oil","geothermal"],a:2,e:"Crude oil (a fossil fuel) is nonrenewable."},
+   {q:"Which is NONRENEWABLE?",o:["solar","wind","crude oil","geothermal"],a:2,e:"Crude oil (a fossil fuel) is nonrenewable."},
    {q:"Burning fossil fuels drives climate change mainly by releasing…",o:["oxygen","carbon dioxide","nitrogen gas","water vapor only"],a:1,e:"CO₂ is a greenhouse gas that traps heat."},
-   {q:"An advantage of nuclear energy over fossil fuels is that it…",o:["produces no CO₂ while generating power","uses no fuel","makes no waste","is renewable"],a:0,e:"Nuclear fission emits no CO₂ — but it does create radioactive waste and isn't renewable."}
+   {q:"An advantage of nuclear energy over fossil fuels is that it…",o:["produces no CO₂ while generating power","uses no fuel","makes no waste","is renewable"],a:0,e:"Nuclear emits no CO₂ — but makes radioactive waste and is not renewable."},
+   {q:"Which is a RENEWABLE energy source?",o:["coal","natural gas","wind","crude oil"],a:2,e:"Wind is renewable; the others are fossil fuels."},
+   {q:"Nuclear energy is produced by…",o:["burning oil","splitting atoms (fission)","photosynthesis","wind turbines"],a:1,e:"Nuclear fission splits atoms to release energy."},
+   {q:"Fossil fuels formed from…",o:["rocks","ancient living organisms","sunlight","plastic"],a:1,e:"Coal, oil, and gas formed from ancient organisms over millions of years."}
   ],
   sa:[
-   {q:"Compare fossil fuels and nuclear energy (source, renewability, and effect on the environment).",a:"<b>Fossil fuels</b> (coal, oil, gas) form from ancient organisms, are <b>nonrenewable</b>, and <b>release CO₂</b> when burned, driving climate change. <b>Nuclear energy</b> comes from <b>splitting atoms (fission)</b>, releases <b>no CO₂</b>, but produces dangerous <b>radioactive waste</b> and its fuel is limited. Renewables (solar, wind, hydro) avoid both problems but can be weather/location dependent."},
-   {q:"How are humans changing the carbon cycle, and why does it matter?",a:"By <b>burning fossil fuels</b>, humans move carbon that was stored underground for millions of years back into the air as <b>CO₂ — faster than photosynthesis can remove it</b>. The extra CO₂ is a <b>greenhouse gas</b> that traps heat, raising Earth's temperature (global warming) and changing climate and ecosystems."}
+   {q:"Compare fossil fuels and nuclear energy (source, renewability, environmental effect).",a:"<b>Fossil fuels</b> (coal, oil, gas): from ancient organisms, <b>nonrenewable</b>, <b>release CO₂</b>. <b>Nuclear</b>: from splitting atoms, <b>no CO₂</b> but <b>radioactive waste</b> and limited fuel. Renewables (solar/wind/hydro) avoid both."},
+   {q:"How are humans changing the carbon cycle, and why does it matter?",a:"By <b>burning fossil fuels</b>, humans release stored carbon as <b>CO₂ faster than photosynthesis removes it</b>. Extra CO₂ traps heat (greenhouse effect), warming the planet and changing climate."},
+   {q:"What is the difference between renewable and nonrenewable energy? Give examples.",a:"<b>Renewable</b> sources will not run out (solar, wind, hydro, geothermal). <b>Nonrenewable</b> sources are limited and run out (coal, oil, natural gas, and nuclear fuel)."}
   ]
  }
 ];
 
 const FINAL_MC = [
- {q:"Which shows the correct direction of energy flow?",o:["consumer → producer → sun","sun → producer → consumer","consumer → decomposer → sun","producer → sun → consumer"],a:1,e:"Energy flows sun → producers → consumers."},
+ {q:"Which shows correct energy flow?",o:["consumer → producer → sun","sun → producer → consumer","consumer → decomposer → sun","producer → sun → consumer"],a:1,e:"Sun → producers → consumers."},
  {q:"Only ~10% of energy moves up each level because the rest is…",o:["stored as fat","lost as heat","turned into oxygen","eaten by producers"],a:1,e:"The 10% rule — ~90% lost as heat."},
  {q:"A hypothesis must be…",o:["correct","testable","long","about animals"],a:1,e:"Testable and predictive."},
- {q:"Primary succession begins…",o:["after a fire with soil left","on bare rock with no soil","in a full forest","in the ocean only"],a:1,e:"Primary = no soil; pioneer species build it."},
- {q:"Carrying capacity is…",o:["the fastest a population grows","the max a habitat can support","a type of symbiosis","a greenhouse gas"],a:1,e:"The maximum sustainable population (K)."},
- {q:"A wildfire is a ___ limiting factor.",o:["density-dependent","density-independent","mutualistic","keystone"],a:1,e:"It affects a population regardless of density."},
+ {q:"The independent variable is…",o:["what you measure","what you change","the control","the error"],a:1,e:"What you change on purpose."},
+ {q:"Primary succession begins…",o:["after a fire with soil left","on bare rock with no soil","in a full forest","in the ocean"],a:1,e:"No soil; pioneers build it."},
+ {q:"Order of organization (small→large):",o:["community, population, individual","individual, population, community, ecosystem","ecosystem, biome, population","biome, community, individual"],a:1,e:"Individual → population → community → ecosystem → biome → biosphere."},
+ {q:"Carrying capacity is…",o:["the fastest growth","the max a habitat supports","a symbiosis","a gas"],a:1,e:"Maximum sustainable population (K)."},
+ {q:"A wildfire is a ___ limiting factor.",o:["density-dependent","density-independent","mutualistic","keystone"],a:1,e:"Affects a population regardless of density."},
  {q:"Both organisms benefit in…",o:["parasitism","commensalism","mutualism","predation"],a:2,e:"Mutualism = both benefit (+/+)."},
- {q:"Toxins concentrating up a food chain is…",o:["biomagnification","succession","niche partitioning","fixation"],a:0,e:"Biomagnification — top predators accumulate the most."},
- {q:"Removing a keystone species usually…",o:["has no effect","collapses the ecosystem","adds oxygen","starts primary succession"],a:1,e:"A trophic cascade collapses the ecosystem."},
- {q:"Photosynthesis happens in the…",o:["mitochondria","chloroplast","nucleus","ribosome"],a:1,e:"Chloroplasts, using chlorophyll."},
- {q:"Cellular respiration releases energy as…",o:["glucose","ATP","CO₂ only","light"],a:1,e:"ATP, the usable energy form."},
- {q:"The building block of proteins is the…",o:["nucleotide","amino acid","monosaccharide","fatty acid"],a:1,e:"Proteins are chains of amino acids."},
- {q:"Enzymes work by…",o:["raising activation energy","lowering activation energy","adding heat","freezing reactions"],a:1,e:"They lower activation energy (catalysts)."},
+ {q:"One benefits, the other is harmed in…",o:["mutualism","commensalism","parasitism","neutralism"],a:2,e:"Parasitism = +/−."},
+ {q:"Toxins concentrating up a food chain is…",o:["biomagnification","succession","niche partitioning","fixation"],a:0,e:"Biomagnification."},
+ {q:"Removing a keystone species usually…",o:["has no effect","collapses the ecosystem","adds oxygen","starts succession"],a:1,e:"Trophic cascade / collapse."},
+ {q:"Photosynthesis happens in the…",o:["mitochondria","chloroplast","nucleus","ribosome"],a:1,e:"Chloroplast (chlorophyll)."},
+ {q:"Cellular respiration happens in the…",o:["chloroplast","mitochondria","cell wall","nucleus"],a:1,e:"Mitochondria — makes ATP."},
+ {q:"Cellular respiration releases energy as…",o:["glucose","ATP","CO₂ only","light"],a:1,e:"ATP."},
+ {q:"The building block of proteins is the…",o:["nucleotide","amino acid","monosaccharide","fatty acid"],a:1,e:"Amino acids."},
+ {q:"The building block of carbohydrates is the…",o:["amino acid","monosaccharide","nucleotide","lipid"],a:1,e:"Monosaccharide (glucose)."},
+ {q:"Enzymes work by…",o:["raising activation energy","lowering activation energy","adding heat","freezing reactions"],a:1,e:"Lower activation energy (catalysts)."},
  {q:"Reactants of photosynthesis are…",o:["glucose + oxygen","CO₂ + water + light","ATP + water","nitrogen + CO₂"],a:1,e:"CO₂ + water + light → glucose + oxygen."},
- {q:"Which REMOVES CO₂ from the air?",o:["respiration","burning fuel","photosynthesis","decomposition"],a:2,e:"Photosynthesis pulls CO₂ out of the air."},
+ {q:"Products of cellular respiration are…",o:["glucose + oxygen","CO₂ + water + ATP","light + glucose","nitrogen"],a:1,e:"CO₂ + water + ATP."},
+ {q:"Which REMOVES CO₂ from the air?",o:["respiration","burning fuel","photosynthesis","decomposition"],a:2,e:"Photosynthesis."},
  {q:"Energy ___ ; matter ___.",o:["cycles / flows","flows one way / cycles","both cycle","both flow"],a:1,e:"Energy flows one way; matter cycles."},
- {q:"A plant's mass comes mostly from…",o:["soil minerals","CO₂ in the air","water only","sunlight"],a:1,e:"Carbon from CO₂ builds its mass."},
- {q:"An enzyme that loses its shape from heat has…",o:["replicated","denatured","dissolved","catalyzed"],a:1,e:"Heat/wrong pH denatures enzymes."},
- {q:"The S-shaped curve that levels off is…",o:["exponential","logistic","linear","decay"],a:1,e:"Logistic growth levels at carrying capacity."},
- {q:"ATP is used by…",o:["only plants","only animals","all cells","no cells"],a:2,e:"Every cell runs on ATP."}
+ {q:"A plant's mass comes mostly from…",o:["soil minerals","CO₂ in the air","water only","sunlight"],a:1,e:"Carbon from CO₂."},
+ {q:"An enzyme that loses its shape from heat has…",o:["replicated","denatured","dissolved","catalyzed"],a:1,e:"Denatured."},
+ {q:"The S-shaped curve that levels off is…",o:["exponential","logistic","linear","decay"],a:1,e:"Logistic growth at carrying capacity."},
+ {q:"The J-shaped curve of unlimited growth is…",o:["logistic","exponential","flat","decreasing"],a:1,e:"Exponential growth."},
+ {q:"ATP is used by…",o:["only plants","only animals","all cells","no cells"],a:2,e:"Every cell runs on ATP."},
+ {q:"Pioneer species in primary succession are usually…",o:["trees","lichens and moss","wolves","fish"],a:1,e:"Lichen/moss build the first soil."},
+ {q:"Sunlight, water, and temperature are ___ factors.",o:["biotic","abiotic","keystone","trophic"],a:1,e:"Non-living = abiotic."},
+ {q:"It is hottest at the equator because sunlight there is…",o:["angled","direct","blocked","reflected"],a:1,e:"Direct, concentrated rays."},
+ {q:"As latitude increases (toward the poles), temperature…",o:["increases","decreases","stays same","doubles"],a:1,e:"Higher latitude = colder."},
+ {q:"Which recycles dead material into nutrients?",o:["producers","decomposers","herbivores","keystone species"],a:1,e:"Decomposers."},
+ {q:"Nitrogen is made usable by…",o:["photosynthesis","nitrogen-fixing bacteria","burning","evaporation"],a:1,e:"Nitrogen fixation by bacteria."},
+ {q:"A climatogram shows…",o:["only animals","temperature and precipitation over a year","soil types","ocean depth"],a:1,e:"Temp (line) + precipitation (bars)."},
+ {q:"Which is a greenhouse gas?",o:["oxygen","nitrogen gas","carbon dioxide","argon"],a:2,e:"CO₂ traps heat."},
+ {q:"Fossil fuels are…",o:["renewable","nonrenewable","made of water","greenhouse-free"],a:1,e:"Nonrenewable; burning releases CO₂."},
+ {q:"Lipids mainly function to…",o:["store genetic info","store long-term energy and build membranes","act as enzymes","cycle nitrogen"],a:1,e:"Lipids = long-term energy + membranes."},
+ {q:"DNA is which type of biomolecule?",o:["carbohydrate","lipid","protein","nucleic acid"],a:3,e:"DNA is a nucleic acid (monomer = nucleotide)."},
+ {q:"Invasive species often spread because they…",o:["have many predators","have no natural predators here","grow slowly","cannot reproduce"],a:1,e:"No natural predators in the new area."},
+ {q:"A niche is best described as a species'…",o:["size","role or job in the ecosystem","color","population"],a:1,e:"Its role/job."}
 ];
 
 const FINAL_SA = [
- {q:"Describe the difference between a control group and an experimental group, and why a controlled experiment matters.",a:"The <b>experimental group</b> gets the variable being tested; the <b>control group</b> gets no treatment as a baseline. A controlled experiment changes only <b>one variable</b> at a time so you can be sure that variable — not something else — caused the result."},
- {q:"Explain how the Sun's uneven heating creates climate zones, and how latitude and altitude affect temperature.",a:"Direct sunlight at the <b>equator</b> concentrates energy (hot); angled sunlight at the <b>poles</b> spreads it out (cold), creating <b>tropical, temperate, and polar</b> zones. Higher <b>latitude</b> (farther from equator) and higher <b>altitude</b> (elevation) both mean colder temperatures."},
- {q:"Compare exponential and logistic growth, and explain density-dependent vs density-independent limiting factors.",a:"<b>Exponential</b> = J-curve, unlimited growth; <b>logistic</b> = S-curve that levels at <b>carrying capacity</b>. <b>Density-dependent</b> factors (competition, predation, disease) get worse when crowded; <b>density-independent</b> factors (fire, weather) affect a population no matter its size."},
- {q:"Explain the 10% rule, and the difference between how energy and matter move through an ecosystem.",a:"Only ~<b>10%</b> of energy passes to each next trophic level (~90% lost as heat), so chains stay short. <b>Energy flows one way</b> (sun → producers → consumers, lost as heat); <b>matter cycles</b> and is reused (carbon, nitrogen, water)."},
- {q:"Explain how an enzyme's shape relates to its job, and what denaturing does.",a:"An enzyme's specific <b>shape (active site)</b> fits only its matching <b>substrate</b> (lock-and-key), so it speeds up one specific reaction by lowering activation energy. <b>Denaturing</b> (from heat or wrong pH) changes that shape so the substrate no longer fits and the enzyme stops working."},
- {q:"Compare photosynthesis and cellular respiration (materials, products, location) and explain how they connect plants and animals.",a:"<b>Photosynthesis</b> (chloroplast): CO₂ + water + light → <b>glucose + oxygen</b> (stores energy). <b>Respiration</b> (mitochondria): glucose + oxygen → <b>CO₂ + water + ATP</b> (releases energy). They're opposites: the products of one are the reactants of the other, so plants and animals continually exchange <b>oxygen and CO₂</b>."},
- {q:"How are humans affecting the carbon cycle and climate?",a:"Burning <b>fossil fuels</b> releases stored carbon as <b>CO₂</b> faster than photosynthesis removes it. Extra CO₂ (a <b>greenhouse gas</b>) traps heat, warming the planet and changing climate and ecosystems."}
+ {q:"Explain the difference between a control group and an experimental group, and why a controlled experiment matters.",a:"The <b>experimental group</b> gets the tested variable; the <b>control group</b> gets none (baseline). A controlled experiment changes only <b>one variable</b> so you know that variable caused the result."},
+ {q:"Explain how the Sun's uneven heating creates climate zones, and how latitude and altitude affect temperature.",a:"Direct sunlight at the <b>equator</b> (hot) vs angled at the <b>poles</b> (cold) creates <b>tropical, temperate, and polar</b> zones. Higher <b>latitude</b> and <b>altitude</b> both mean colder."},
+ {q:"Compare exponential and logistic growth, and explain density-dependent vs density-independent limiting factors.",a:"<b>Exponential</b> = J-curve (unlimited); <b>logistic</b> = S-curve that levels at <b>carrying capacity</b>. <b>Density-dependent</b> (competition, disease) worsen when crowded; <b>density-independent</b> (fire, weather) affect any size."},
+ {q:"Explain the 10% rule and the difference between how energy and matter move through an ecosystem.",a:"Only ~<b>10%</b> of energy passes up each level (~90% lost as heat), so chains are short. <b>Energy flows one way</b>; <b>matter cycles</b> (carbon, nitrogen, water)."},
+ {q:"Explain how an enzyme's shape relates to its job, and what denaturing does.",a:"An enzyme's <b>active site</b> fits only its matching <b>substrate</b> (lock-and-key), lowering activation energy for one reaction. <b>Denaturing</b> (heat/wrong pH) changes that shape so it stops working."},
+ {q:"Compare photosynthesis and cellular respiration (materials, products, location) and how they connect plants and animals.",a:"<b>Photosynthesis</b> (chloroplast): CO₂ + water + light → <b>glucose + O₂</b>. <b>Respiration</b> (mitochondria): glucose + O₂ → <b>CO₂ + water + ATP</b>. Opposites — products of one feed the other — so plants and animals exchange O₂ and CO₂."},
+ {q:"Name the 4 biomolecules and their monomers, and what each does.",a:"<b>Carbohydrates</b> (monosaccharides) — quick energy; <b>lipids</b> (fatty acids) — long-term energy + membranes; <b>proteins</b> (amino acids) — enzymes/structure; <b>nucleic acids</b> (nucleotides) — genetic info."},
+ {q:"Describe how carbon moves through the carbon cycle, and how humans are changing it.",a:"<b>Photosynthesis</b> removes CO₂; <b>respiration, decay, and burning fuels</b> return it. Humans burn <b>fossil fuels</b>, adding CO₂ faster than it is removed, which warms the planet."},
+ {q:"What is a keystone species, and what happens if it is removed? Give an example.",a:"A species with impact far greater than its numbers. Remove it → <b>trophic cascade/collapse</b>. Example: remove sea otters → urchins boom → kelp forest destroyed."},
+ {q:"What is the difference between primary and secondary succession?",a:"<b>Primary</b> starts on bare rock with <b>no soil</b> (pioneers build it, slow). <b>Secondary</b> follows a disturbance where <b>soil remains</b>, so it is faster."},
+ {q:"Explain biomagnification and why top predators are affected most.",a:"Toxins concentrate more at each higher trophic level. Top predators eat many contaminated prey, so toxins <b>build up most</b> in them."},
+ {q:"What is the difference between renewable and nonrenewable energy, with examples, and why does burning fossil fuels matter?",a:"<b>Renewable</b> (solar, wind, hydro) will not run out; <b>nonrenewable</b> (coal, oil, gas) will. Burning fossil fuels releases <b>CO₂</b>, a greenhouse gas that traps heat and drives climate change."}
 ];
 
-/* ====== engine ====== */
+/* engine */
 const encourage=["Nice — locked in. 💪","Yes! You have got this.","Correct — keep rolling.","That is right. 🎯","Exactly right."];
 const kind=["Not quite — but now you will remember it:","Close! Here is the key:","No worries — common mix-up:","Almost — here is the why:"];
-
 function makeMC(questions, host, collector){
   let answered=0, correct=0; const total=questions.length;
   if(collector){ collector.missed=[]; collector.total=total; }
   questions.forEach((item,qi)=>{
     const wrap=document.createElement('div'); wrap.className='quiz';
     const q=document.createElement('p'); q.className='q'; q.textContent=(qi+1)+'. '+item.q; wrap.appendChild(q);
-    const ul=document.createElement('ul'); ul.className='opts';
-    const fb=document.createElement('div'); fb.className='fb';
-    item.o.forEach((opt,oi)=>{
-      const li=document.createElement('li'); const b=document.createElement('button'); b.textContent=opt;
-      b.onclick=()=>{ if(b.disabled) return;
-        Array.from(ul.querySelectorAll('button')).forEach(x=>x.disabled=true); answered++;
+    const ul=document.createElement('ul'); ul.className='opts'; const fb=document.createElement('div'); fb.className='fb';
+    item.o.forEach((opt,oi)=>{ const li=document.createElement('li'); const b=document.createElement('button'); b.textContent=opt;
+      b.onclick=()=>{ if(b.disabled) return; Array.from(ul.querySelectorAll('button')).forEach(x=>x.disabled=true); answered++;
         if(oi===item.a){ b.classList.add('correct'); correct++; fb.className='fb ok show'; fb.textContent='✅ '+encourage[Math.floor(Math.random()*encourage.length)]+' '+item.e; }
         else{ b.classList.add('wrong'); ul.querySelectorAll('button')[item.a].classList.add('correct'); fb.className='fb no show'; fb.textContent='💡 '+kind[Math.floor(Math.random()*kind.length)]+' '+item.e; if(collector) collector.missed.push(item.q); }
         updateScore(); };
-      li.appendChild(b); ul.appendChild(li);
-    });
+      li.appendChild(b); ul.appendChild(li); });
     wrap.appendChild(ul); wrap.appendChild(fb); host.appendChild(wrap);
   });
   const sc=document.createElement('div'); sc.className='score'; host.appendChild(sc);
@@ -366,34 +376,25 @@ function makeSA(items, host, collector){
     const model=document.createElement('div'); model.className='model'; model.innerHTML='<b>Model answer:</b> '+item.a;
     btn.onclick=()=>{ model.classList.toggle('show'); btn.textContent = model.classList.contains('show')?'Hide model answer':'Show model answer'; };
     wrap.appendChild(btn); wrap.appendChild(model);
-    if(collector){
-      const rate=document.createElement('div'); rate.className='rate';
+    if(collector){ const rate=document.createElement('div'); rate.className='rate';
       const lbl=document.createElement('span'); lbl.className='ratelbl'; lbl.textContent='How did you do?'; rate.appendChild(lbl);
-      [["Got it","got"],["Shaky","shaky"],["Missed it","missed"]].forEach(pair=>{
-        const rb=document.createElement('button'); rb.className='ratebtn'; rb.textContent=pair[0];
-        rb.onclick=()=>{ collector.sa[i]={q:item.q, r:pair[1]}; Array.from(rate.querySelectorAll('.ratebtn')).forEach(x=>x.classList.remove('sel')); rb.classList.add('sel'); };
-        rate.appendChild(rb);
-      });
-      wrap.appendChild(rate);
-    }
+      [["Got it","got"],["Shaky","shaky"],["Missed it","missed"]].forEach(pair=>{ const rb=document.createElement('button'); rb.className='ratebtn'; rb.textContent=pair[0];
+        rb.onclick=()=>{ collector.sa[i]={q:item.q, r:pair[1]}; Array.from(rate.querySelectorAll('.ratebtn')).forEach(x=>x.classList.remove('sel')); rb.classList.add('sel'); }; rate.appendChild(rb); });
+      wrap.appendChild(rate); }
     host.appendChild(wrap);
   });
 }
-
 const nav=document.getElementById('nav'), content=document.getElementById('content');
 function show(id){ document.querySelectorAll('#content section').forEach(s=>s.classList.toggle('show', s.id==='sec-'+id));
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active', b.dataset.id===id)); window.scrollTo({top:0,behavior:'smooth'}); }
-
 UNITS.forEach(u=>{
   const b=document.createElement('button'); b.textContent = u.tag==='weak'? u.label+' ⚠️' : u.label; b.dataset.id=u.id; b.onclick=()=>show(u.id); nav.appendChild(b);
   const sec=document.createElement('section'); sec.id='sec-'+u.id;
   const tag=u.tag==='weak'?'<span class="tag weak">focus here</span>':u.tag==='strong'?'<span class="tag strong">your strong unit</span>':'';
   sec.innerHTML='<h2>'+u.title+tag+'</h2>'+
     '<details open><summary>📖 Study notes (tap to open/close)</summary>'+u.notes+'</details>'+
-    '<h3 class="sub">✍️ Explain-it practice (your teacher\'s style)</h3>'+
-    '<p class="hint">Answer in your own words, then reveal the model answer to check yourself.</p>'+
-    '<div id="sa-'+u.id+'"></div>'+
-    '<h3 class="sub">⚡ Quick multiple-choice check</h3><div id="mc-'+u.id+'"></div>';
+    '<h3 class="sub">✍️ Explain-it practice ('+u.sa.length+')</h3><p class="hint">Answer in your own words, then reveal the model answer.</p><div id="sa-'+u.id+'"></div>'+
+    '<h3 class="sub">⚡ Multiple-choice practice ('+u.mc.length+')</h3><div id="mc-'+u.id+'"></div>';
   content.appendChild(sec);
   makeSA(u.sa, document.getElementById('sa-'+u.id));
   makeMC(u.mc, document.getElementById('mc-'+u.id));
@@ -401,10 +402,10 @@ UNITS.forEach(u=>{
 const fbtn=document.createElement('button'); fbtn.textContent='🎯 Practice Final'; fbtn.className='final'; fbtn.dataset.id='final'; fbtn.onclick=()=>show('final'); nav.appendChild(fbtn);
 const fsec=document.createElement('section'); fsec.id='sec-final';
 fsec.innerHTML='<h2>🎯 Practice Final Exam</h2>'+
-  '<p class="hint">Built to match the whole semester and your teacher\'s style: short-answer "explain it" questions plus a multiple-choice section. Do it, check yourself, and retake until you feel confident.</p>'+
-  '<p class="note">This is practice I wrote from your teacher\'s review sheet — not his actual exam. The real make-up final will be worded differently, but it covers these same ideas.</p>'+
-  '<h3 class="sub">✍️ Short answer (explain in your own words)</h3><div id="sa-final"></div>'+
-  '<h3 class="sub">⚡ Multiple choice</h3><div id="mc-final"></div>';
+  '<p class="hint">A big cumulative test in your teacher\'s style: '+FINAL_SA.length+' short-answer "explain it" questions and '+FINAL_MC.length+' multiple choice. The real final is long, so treat this like the real thing.</p>'+
+  '<p class="note">This is practice written from your teacher\'s review sheet — not his actual exam. The real make-up will be worded differently but covers these same ideas.</p>'+
+  '<h3 class="sub">✍️ Short answer ('+FINAL_SA.length+')</h3><div id="sa-final"></div>'+
+  '<h3 class="sub">⚡ Multiple choice ('+FINAL_MC.length+')</h3><div id="mc-final"></div>';
 content.appendChild(fsec);
 const finalMC={missed:[],total:0}, finalSA={sa:[]};
 makeSA(FINAL_SA, document.getElementById('sa-final'), finalSA);
@@ -429,7 +430,6 @@ function buildShare(){
   box.appendChild(btn); box.appendChild(copy); box.appendChild(out); sec.appendChild(box);
 }
 buildShare();
-
 show('u1');
 </script>
 </body>
